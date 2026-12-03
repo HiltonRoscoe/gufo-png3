@@ -1,0 +1,21 @@
+x5-7-1-general	SHOULD	All chunks, private and public, SHOULD be listed at [ PNG-EXTENSIONS ].
+x5-7-2-defining-public-chunks	SHALL	A proposed public chunk type SHALL not be used in publicly available software or datastreams until defined as such.
+x5-7-3-defining-private-chunks	MAY	Organizations and applications MAY define private chunks for private and experimental use.
+x5-7-3-defining-private-chunks	SHOULD NOT	A private chunk SHOULD NOT be defined merely to carry textual information of interest to a human user.
+x5-7-3-defining-private-chunks	SHOULD	Instead iTXt chunk SHOULD BE used and corresponding keyword SHOULD BE used and a suitable keyword defined.
+x5-7-3-defining-private-chunks	SHOULD	If a private chunk type is used, additional identifying information SHOULD BE be stored at the beginning of the chunk data to further reduce the risk of conflicts.
+x5-7-3-defining-private-chunks	SHOULD	An ancillary chunk type, not a critical chunk type, SHOULD be used for all private chunks that store information that is not absolutely essential to view the image.
+x5-7-3-defining-private-chunks	SHOULD NOT	Private critical chunks SHOULD NOT be defined because PNG datastreams containing such chunks are not portable, and SHOULD NOT be used in publicly available software or datastreams.
+x5-7-3-defining-private-chunks	SHOULD	If a private critical chunk is essential for an application, it SHOULD appear near the start of the datastream, so that a standard decoder need not read very far before discovering that it cannot handle the datastream.
+x5-8-private-field-values	MAY	Private field values MAY be used for experimental or private semantics.
+x5-8-private-field-values	SHOULD NOT	Private field values SHOULD NOT appear in publicly available software or datastreams since they can result in datastreams that are unreadable by PNG decoders as detailed at 13.
+x11-3-2-6-cicp-coding-independent-code-points-for-video-signal-type-identification	SHOULD	The video format signaling SHOULD be used when processing the image, including by a decoder or when rendering the image.
+x11-3-2-6-cicp-coding-independent-code-points-for-video-signal-type-identification	MUST	This is done as follows: out = sign(in) * TransferFunction(abs(in)) The cICP chunk MUST come before the PLTE and IDAT chunks.
+x11-3-2-7-mdcv-mastering-display-color-volume	MUST	The mDCV chunk MUST come before the PLTE and IDAT chunks.
+x11-3-3-1-keywords-and-text-strings	MAY	Other keywords MAY be defined by any application for private or general interest.
+x11-3-3-1-keywords-and-text-strings	SHOULD	Keywords SHOULD be .
+x11-3-3-1-keywords-and-text-strings	SHOULD	Keywords of general interest SHOULD be listed in [ PNG-EXTENSIONS ].
+x11-3-3-1-keywords-and-text-strings	SHOULD	For the Creation Time keyword, the date format SHOULD be in the RFC 3339 [ rfc3339 ] date-time format or in the date format defined in section&nbsp;5.2.14 of RFC 1123 [ rfc1123 ].
+x12-10-1-use-of-private-chunks	MAY	Encoders MAY use private chunks to carry information that need not be understood by other applications.
+x12-10-2-use-of-non-reserved-field-values	MAY	Encoders MAY use non-reserved field values for experimental or private use.
+x15-conformance	MAY	The key words MAY , MUST , SHALL , SHOULD , and SHOULD NOT in this document are to be interpreted as described in BCP 14 [ RFC2119 ] [ RFC8174 ] when, and only when, they appear in all capitals, as shown here.

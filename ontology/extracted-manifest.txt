@@ -1,0 +1,210 @@
+FILE references/REC-png-3-20250624.html
+SECTIONS
+title		Portable Network Graphics (PNG) Specification (Third Edition)
+abstract	title	Abstract
+sotd	title	Status of This Document
+table-of-contents	title	Table of Contents
+Introduction	title	 1.  Introduction
+1Scope	title	 2.  Scope
+3Defsandabbrevs	title	 3.  Terms, definitions, and abbreviated terms
+4Concepts	title	 4.  Concepts
+x4-1-static-and-animated-images	4Concepts	 4.1  Static and Animated images
+4Concepts.Sourceimage	4Concepts	 4.2  Images
+x4-3-color-spaces	4Concepts	 4.3  Color spaces
+x4-4-reference-image-to-png-image-transformation	4Concepts	 4.4  Reference image to PNG image transformation
+introduction-1	4Concepts	Introduction
+x4-4-1-alpha-separation	introduction-1	 4.4.1   Alpha separation 
+x4-4-2-indexing	introduction-1	 4.4.2  Indexing
+x4-4-3-rgb-merging	introduction-1	 4.4.3   RGB merging          
+x4-4-4-alpha-compaction	introduction-1	 4.4.4   Alpha compaction 
+x4-4-5-sample-depth-scaling	introduction-1	 4.4.5   Sample depth scaling          
+x4-5-png-image	4Concepts	 4.5  PNG image
+x4-6-encoding-the-png-image	4Concepts	 4.6  Encoding the PNG image
+introduction-2	4Concepts	Introduction
+x4-6-1-pass-extraction	introduction-2	 4.6.1  Pass extraction
+x4-6-2-scanline-serialization	introduction-2	 4.6.2  Scanline serialization
+x4-6-3-filtering	introduction-2	 4.6.3  Filtering
+x4-6-4-compression	introduction-2	 4.6.4  Compression
+x4-6-5-chunking	introduction-2	 4.6.5  Chunking
+x4-7-additional-information	4Concepts	 4.7  Additional information
+x4-8-png-datastream	4Concepts	 4.8  PNG datastream
+x4-8-1-chunks	x4-8-png-datastream	 4.8.1  Chunks
+x4-8-2-chunk-types	x4-8-png-datastream	 4.8.2  Chunk types
+x4-9-apng-frame-based-animation	4Concepts	 4.9   APNG : frame-based animation
+introduction-3	4Concepts	Introduction
+x4-9-1-structure	introduction-3	 4.9.1  Structure
+x4-9-2-sequence-numbers	introduction-3	 4.9.2  Sequence numbers
+x4-9-3-output-buffer	introduction-3	 4.9.3  Output buffer
+x4-9-4-canvas	introduction-3	 4.9.4  Canvas
+x4-10-error-handling	4Concepts	 4.10  Error handling
+x4-11-extensions	4Concepts	 4.11  Extensions
+x5-datastream-structure	title	 5.  Datastream structure
+x5-1-png-datastream	x5-datastream-structure	 5.1  PNG datastream
+3PNGsignature	x5-datastream-structure	 5.2  PNG signature
+x5-3-chunk-layout	x5-datastream-structure	 5.3  Chunk layout
+x5-4-chunk-naming-conventions	x5-datastream-structure	 5.4  Chunk naming conventions
+x5-5-crc-algorithm	x5-datastream-structure	 5.5   CRC  algorithm
+x5-6-chunk-ordering	x5-datastream-structure	 5.6  Chunk ordering
+x5-7-defining-chunks	x5-datastream-structure	 5.7  Defining chunks
+x5-7-1-general	x5-7-defining-chunks	 5.7.1  General
+x5-7-2-defining-public-chunks	x5-7-defining-chunks	 5.7.2  Defining public chunks
+x5-7-3-defining-private-chunks	x5-7-defining-chunks	 5.7.3  Defining private chunks
+x5-8-private-field-values	x5-datastream-structure	 5.8  Private field values
+x6-reference-image-to-png-image-transformation	title	 6.  Reference image to PNG image transformation
+x6-1-color-types-and-values	x6-reference-image-to-png-image-transformation	 6.1  Color types and values
+x6-2-alpha-representation	x6-reference-image-to-png-image-transformation	 6.2  Alpha representation
+x7-encoding-the-png-image-as-a-png-datastream	title	 7.  Encoding the PNG image as a PNG datastream
+x7-1-integers-and-byte-order	x7-encoding-the-png-image-as-a-png-datastream	 7.1  Integers and byte order
+x7-2-scanlines	x7-encoding-the-png-image-as-a-png-datastream	 7.2  Scanlines
+x7-3-filtering	x7-encoding-the-png-image-as-a-png-datastream	 7.3  Filtering
+x8-interlacing-and-pass-extraction	title	 8.  Interlacing and pass extraction
+introduction-4	x8-interlacing-and-pass-extraction	Introduction
+x8-1-interlace-methods	x8-interlacing-and-pass-extraction	 8.1  Interlace methods
+x9-filtering	title	 9.  Filtering
+x9-1-filter-methods-and-filter-types	x9-filtering	 9.1  Filter methods and filter types
+x9-2-filter-types-for-filter-method-0	x9-filtering	 9.2  Filter types for filter method 0
+x9-3-filter-type-3-average	x9-filtering	 9.3  Filter type 3: Average
+x9-4-filter-type-4-paeth	x9-filtering	 9.4  Filter type 4: Paeth
+x10-compression	title	 10.  Compression
+x10-1-compression-method-0	x10-compression	 10.1  Compression method 0
+x10-2-compression-of-the-sequence-of-filtered-scanlines	x10-compression	 10.2  Compression of the sequence of filtered scanlines
+x10-3-other-uses-of-compression	x10-compression	 10.3  Other uses of compression
+x11-chunk-specifications	title	 11.  Chunk specifications
+x11-1-general	x11-chunk-specifications	 11.1  General
+x11-2-critical-chunks	x11-chunk-specifications	 11.2  Critical chunks
+introduction-5	x11-chunk-specifications	Introduction
+x11-2-1-ihdr-image-header	introduction-5	 11.2.1   IHDR  Image header
+x11-2-2-plte-palette	introduction-5	 11.2.2   PLTE  Palette
+x11-2-3-idat-image-data	introduction-5	 11.2.3   IDAT  Image data
+x11-2-4-iend-image-trailer	introduction-5	 11.2.4   IEND  Image trailer
+x11-3-ancillary-chunks	x11-chunk-specifications	 11.3  Ancillary chunks
+introduction-6	x11-chunk-specifications	Introduction
+x11-3-1-transparency-information	introduction-6	 11.3.1  Transparency information
+x11-3-1-1-trns-transparency	x11-3-1-transparency-information	 11.3.1.1   tRNS  Transparency
+x11-3-2-color-space-information	introduction-6	 11.3.2  Color space information
+x11-3-2-1-chrm-primary-chromaticities-and-white-point	x11-3-2-color-space-information	 11.3.2.1   cHRM  Primary chromaticities and white point
+x11-3-2-2-gama-image-gamma	x11-3-2-color-space-information	 11.3.2.2   gAMA  Image gamma
+x11-3-2-3-iccp-embedded-icc-profile	x11-3-2-color-space-information	 11.3.2.3   iCCP  Embedded ICC profile
+x11-3-2-4-sbit-significant-bits	x11-3-2-color-space-information	 11.3.2.4   sBIT  Significant bits
+srgb-standard-colour-space	x11-3-2-color-space-information	 11.3.2.5   sRGB  Standard RGB color space
+x11-3-2-6-cicp-coding-independent-code-points-for-video-signal-type-identification	x11-3-2-color-space-information	 11.3.2.6   cICP  Coding-independent code points for video signal type identification
+x11-3-2-7-mdcv-mastering-display-color-volume	x11-3-2-color-space-information	 11.3.2.7   mDCV  Mastering Display Color Volume
+x11-3-2-8-clli-content-light-level-information	x11-3-2-color-space-information	 11.3.2.8   cLLI  Content Light Level Information
+x11-3-3-textual-information	introduction-6	 11.3.3  Textual information
+introduction-7	x11-chunk-specifications	Introduction
+x11-3-3-1-keywords-and-text-strings	introduction-7	 11.3.3.1  Keywords and text strings
+x11-3-3-2-text-textual-data	introduction-7	 11.3.3.2   tEXt  Textual data
+x11-3-3-3-ztxt-compressed-textual-data	introduction-7	 11.3.3.3   zTXt  Compressed textual data
+x11-3-3-4-itxt-international-textual-data	introduction-7	 11.3.3.4   iTXt  International textual data
+x11-3-4-miscellaneous-information	introduction-7	 11.3.4  Miscellaneous information
+x11-3-4-1-bkgd-background-color	x11-3-4-miscellaneous-information	 11.3.4.1   bKGD  Background color
+x11-3-4-2-hist-image-histogram	x11-3-4-miscellaneous-information	 11.3.4.2   hIST  Image histogram
+x11-3-4-3-phys-physical-pixel-dimensions	x11-3-4-miscellaneous-information	 11.3.4.3   pHYs  Physical pixel dimensions
+x11-3-4-4-splt-suggested-palette	x11-3-4-miscellaneous-information	 11.3.4.4   sPLT  Suggested palette
+x11-3-4-5-exif-exchangeable-image-file-exif-profile	x11-3-4-miscellaneous-information	 11.3.4.5   eXIf  Exchangeable Image File (Exif) Profile
+x11-3-4-5-1-exif-general-recommendations	x11-3-4-5-exif-exchangeable-image-file-exif-profile	 11.3.4.5.1   eXIf  General Recommendations
+x11-3-4-5-2-exif-recommendations-for-decoders	x11-3-4-5-exif-exchangeable-image-file-exif-profile	 11.3.4.5.2   eXIf  Recommendations for Decoders
+x11-3-4-5-3-exif-recommendations-for-encoders	x11-3-4-5-exif-exchangeable-image-file-exif-profile	 11.3.4.5.3   eXIf  Recommendations for Encoders
+x11-3-5-time-stamp-information	introduction-7	 11.3.5  Time stamp information
+x11-3-5-1-time-image-last-modification-time	x11-3-5-time-stamp-information	 11.3.5.1   tIME  Image last-modification time
+x11-3-6-animation-information	introduction-7	 11.3.6  Animation information
+x11-3-6-1-actl-animation-control-chunk	x11-3-6-animation-information	 11.3.6.1   acTL  Animation Control Chunk
+x11-3-6-2-fctl-frame-control-chunk	x11-3-6-animation-information	 11.3.6.2   fcTL  Frame Control Chunk
+x11-3-6-3-fdat-frame-data-chunk	x11-3-6-animation-information	 11.3.6.3   fdAT  Frame Data Chunk
+x12-png-encoders	title	 12.  PNG Encoders
+introduction-8	x12-png-encoders	Introduction
+x12-1-encoder-gamma-handling	x12-png-encoders	 12.1  Encoder gamma handling
+x12-2-encoder-color-handling	x12-png-encoders	 12.2  Encoder color handling
+x12-3-alpha-channel-creation	x12-png-encoders	 12.3  Alpha channel creation
+x12-4-sample-depth-scaling	x12-png-encoders	 12.4  Sample depth scaling
+x12-5-suggested-palettes	x12-png-encoders	 12.5  Suggested palettes
+x12-6-interlacing	x12-png-encoders	 12.6  Interlacing
+x12-7-filter-selection	x12-png-encoders	 12.7  Filter selection
+x12-8-compression	x12-png-encoders	 12.8  Compression
+x12-9-text-chunk-processing	x12-png-encoders	 12.9  Text chunk processing
+x12-10-chunking	x12-png-encoders	 12.10  Chunking
+x12-10-1-use-of-private-chunks	x12-10-chunking	 12.10.1  Use of private chunks
+x12-10-2-use-of-non-reserved-field-values	x12-10-chunking	 12.10.2  Use of non-reserved field values
+x12-10-3-ancillary-chunks	x12-10-chunking	 12.10.3  Ancillary chunks
+x13-png-decoders-and-viewers	title	 13.  PNG decoders and viewers
+introduction-9	title	Introduction
+13Decoders.Errors	introduction-9	 13.1  Error handling
+x13-2-error-checking	introduction-9	 13.2  Error checking
+x13-3-security-considerations	introduction-9	 13.3  Security considerations
+x13-4-privacy-considerations	introduction-9	 13.4  Privacy considerations
+x13-5-chunking	introduction-9	 13.5  Chunking
+x13-6-pixel-dimensions	introduction-9	 13.6  Pixel dimensions
+x13-7-text-chunk-processing	introduction-9	 13.7  Text chunk processing
+x13-8-decompression	introduction-9	 13.8  Decompression
+x13-9-filtering	introduction-9	 13.9  Filtering
+x13-10-interlacing-and-progressive-display	introduction-9	 13.10  Interlacing and progressive display
+x13-11-truecolor-image-handling	introduction-9	 13.11  Truecolor image handling
+x13-12-sample-depth-rescaling	introduction-9	 13.12  Sample depth rescaling
+x13-13-decoder-gamma-handling	introduction-9	 13.13  Decoder gamma handling
+x13-14-decoder-color-handling	introduction-9	 13.14  Decoder color handling
+x13-15-background-color	introduction-9	 13.15  Background color
+x13-16-alpha-channel-processing	introduction-9	 13.16  Alpha channel processing
+x13-17-histogram-and-suggested-palette-usage	introduction-9	 13.17  Histogram and suggested palette usage
+x14-editors	title	 14.  Editors
+x14-1-additional-chunk-types	x14-editors	 14.1  Additional chunk types
+x14-2-behavior-of-png-editors	x14-editors	 14.2  Behavior of PNG editors
+x14-3-ordering-of-chunks	x14-editors	 14.3  Ordering of chunks
+x14-3-1-ordering-of-critical-chunks	x14-3-ordering-of-chunks	 14.3.1  Ordering of critical chunks
+x14-3-2-ordering-of-ancillary-chunks	x14-3-ordering-of-chunks	 14.3.2  Ordering of ancillary chunks
+x15-conformance	title	 15.  Conformance
+x15-1-conformance	x15-conformance	 15.1  Conformance
+x15-2-introduction	x15-conformance	 15.2  Introduction
+x15-2-1-objectives	x15-2-introduction	 15.2.1  Objectives
+x15-2-2-scope	x15-2-introduction	 15.2.2  Scope
+x15-3-conformance-conditions	x15-conformance	 15.3  Conformance conditions
+x15-3-1-conformance-of-png-datastreams	x15-3-conformance-conditions	 15.3.1  Conformance of PNG datastreams
+x15-3-2-conformance-of-png-encoders	x15-3-conformance-conditions	 15.3.2  Conformance of PNG encoders
+x15-3-3-conformance-of-png-decoders	x15-3-conformance-conditions	 15.3.3  Conformance of PNG decoders
+x15-3-4-conformance-of-png-editors	x15-3-conformance-conditions	 15.3.4  Conformance of PNG editors
+IANA-registrations	title	 A.  Internet Media Types
+A-Media-type	IANA-registrations	 A.1  image/png
+a-2-image-apng	IANA-registrations	 A.2  image/apng
+newchunks	title	 B.  Guidelines for private chunk types
+gammachromaticity	title	 C.  Gamma and chromaticity
+samplecrc	title	 D.  Sample  CRC  implementation
+onlineresources	title	 E.  Online resources
+introduction-10	onlineresources	Introduction
+e-1-icc-profile-specifications	onlineresources	 E.1  ICC profile specifications
+e-2-png-web-site	onlineresources	 E.2  PNG web site
+e-3-sample-implementation-and-test-images	onlineresources	 E.3  Sample implementation and test images
+f-changes	title	 F.  Changes
+changes-20250515	f-changes	 F.1  Changes since the  Proposed Recommendation of 15 May 2025 
+changes-20250313	f-changes	 F.2  Changes since the  Candidate Recommendation Snapshot of 13 March 2025 
+changes-20250121/	f-changes	 F.3  Changes since the  Candidate Recommendation Draft of 21 January 2025 (Third Edition) 
+changes-20240718	f-changes	 F.4  Changes since the  Candidate Recommendation Draft of 18 July 2024 (Third Edition) 
+changes-20230921	f-changes	 F.5  Changes since the  Candidate Recommendation Snapshot of 21 September 2023 (Third Edition) 
+changes-20230720	f-changes	 F.6  Changes since the         Working Draft of 20 July 2023 (Third Edition) 
+changes-20221025	f-changes	 F.7  Changes since the         First Public Working Draft of 25 October 2022 (Third Edition) 
+changes-20031110	f-changes	 F.8  Changes since the   W3C  Recommendation of 10 November 2003  (PNG     Second Edition)
+f-8-changes-between-first-and-second-editions	f-changes	 F.9  Changes between First and Second Editions
+g-references	title	 G.  References
+g-1-normative-references	g-references	 G.1  Normative references
+g-2-informative-references	g-references	 G.2  Informative references
+PRODUCTIONS
+PROVISIONS
+x5-7-1-general	SHOULD	All chunks, private and public, SHOULD be listed at [ PNG-EXTENSIONS ].
+x5-7-2-defining-public-chunks	SHALL	A proposed public chunk type SHALL not be used in publicly available software or datastreams until defined as such.
+x5-7-3-defining-private-chunks	MAY	Organizations and applications MAY define private chunks for private and experimental use.
+x5-7-3-defining-private-chunks	SHOULD NOT	A private chunk SHOULD NOT be defined merely to carry textual information of interest to a human user.
+x5-7-3-defining-private-chunks	SHOULD	Instead iTXt chunk SHOULD BE used and corresponding keyword SHOULD BE used and a suitable keyword defined.
+x5-7-3-defining-private-chunks	SHOULD	If a private chunk type is used, additional identifying information SHOULD BE be stored at the beginning of the chunk data to further reduce the risk of conflicts.
+x5-7-3-defining-private-chunks	SHOULD	An ancillary chunk type, not a critical chunk type, SHOULD be used for all private chunks that store information that is not absolutely essential to view the image.
+x5-7-3-defining-private-chunks	SHOULD NOT	Private critical chunks SHOULD NOT be defined because PNG datastreams containing such chunks are not portable, and SHOULD NOT be used in publicly available software or datastreams.
+x5-7-3-defining-private-chunks	SHOULD	If a private critical chunk is essential for an application, it SHOULD appear near the start of the datastream, so that a standard decoder need not read very far before discovering that it cannot handle the datastream.
+x5-8-private-field-values	MAY	Private field values MAY be used for experimental or private semantics.
+x5-8-private-field-values	SHOULD NOT	Private field values SHOULD NOT appear in publicly available software or datastreams since they can result in datastreams that are unreadable by PNG decoders as detailed at 13.
+x11-3-2-6-cicp-coding-independent-code-points-for-video-signal-type-identification	SHOULD	The video format signaling SHOULD be used when processing the image, including by a decoder or when rendering the image.
+x11-3-2-6-cicp-coding-independent-code-points-for-video-signal-type-identification	MUST	This is done as follows: out = sign(in) * TransferFunction(abs(in)) The cICP chunk MUST come before the PLTE and IDAT chunks.
+x11-3-2-7-mdcv-mastering-display-color-volume	MUST	The mDCV chunk MUST come before the PLTE and IDAT chunks.
+x11-3-3-1-keywords-and-text-strings	MAY	Other keywords MAY be defined by any application for private or general interest.
+x11-3-3-1-keywords-and-text-strings	SHOULD	Keywords SHOULD be .
+x11-3-3-1-keywords-and-text-strings	SHOULD	Keywords of general interest SHOULD be listed in [ PNG-EXTENSIONS ].
+x11-3-3-1-keywords-and-text-strings	SHOULD	For the Creation Time keyword, the date format SHOULD be in the RFC 3339 [ rfc3339 ] date-time format or in the date format defined in section&nbsp;5.2.14 of RFC 1123 [ rfc1123 ].
+x12-10-1-use-of-private-chunks	MAY	Encoders MAY use private chunks to carry information that need not be understood by other applications.
+x12-10-2-use-of-non-reserved-field-values	MAY	Encoders MAY use non-reserved field values for experimental or private use.
+x15-conformance	MAY	The key words MAY , MUST , SHALL , SHOULD , and SHOULD NOT in this document are to be interpreted as described in BCP 14 [ RFC2119 ] [ RFC8174 ] when, and only when, they appear in all capitals, as shown here.

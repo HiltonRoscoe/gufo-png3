@@ -1,0 +1,222 @@
+@prefix png: <https://hiltonroscoe.com/ns/gufo/png#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix utf8: <https://hiltonroscoe.com/ns/gufo/utf8#> .
+@prefix bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any chunk axiom. The full table is docs/clause-map.md.
+# T4. Extension chunk types are defined in PNG extensions 1.6.0 (2021),
+# cited as png:pngExtensions. They are not classes here.
+# T4. eXIf carries a CIPA DC-008 Exif 2.32 (2019-05-17) profile. The profile
+# is not a class here. iCCP carries an ICC.1:2022 profile. That profile is
+# not a class here. cICP carries ITU-T H.273 (2024-07-14) code points.
+# Those code points are not classes here.
+# No wave-10 sibling is imported.
+
+<https://hiltonroscoe.com/ns/gufo/png#chunks> a owl:Ontology ;
+    dc:title "gUFO-PNG chunk types"@en ;
+    rdfs:comment "Chunk classes of the 24 June 2025 recommendation. Each class is a png:ChunkType and a direct subclass of png:Chunk. This module does not import the spine. The gate unions it with ontology/foundational.ttl."@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+png:IndexedDatastream a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf png:Datastream ,
+        [ a owl:Restriction ;
+          owl:onProperty png:hasChunk ;
+          owl:someValuesFrom png:PlteChunk ] ,
+        [ a owl:Restriction ;
+          owl:onProperty png:carriesImage ;
+          owl:someValuesFrom png:IndexedImage ] ;
+    rdfs:label "indexed datastream"@en ;
+    skos:definition "A PNG datastream that carries an indexed image and a palette chunk. It may be a static datastream or an animated datastream."@en ;
+    rdfs:comment "Particular: object, through png:Datastream. Stereotype: gufo:SubKind. The sample datastream is truecolor and is not this class."@en ;
+    cov:clauseNumber "x11-2-2-plte-palette" .
+
+png:IhdrChunk a owl:Class , gufo:SubKind , png:ChunkType ;
+    rdfs:subClassOf png:Chunk, png:CriticalChunk, png:PublicChunk, png:UnsafeToCopyChunk ;
+    rdfs:label "IHDR chunk"@en ;
+    skos:definition "A chunk whose four-byte type code is IHDR."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind. Direct subclass of png:Chunk, the base categorized by png:ChunkType."@en ;
+    cov:clauseNumber "x11-2-1-ihdr-image-header" ;
+    cov:clauseNumber "x13-6-pixel-dimensions" .
+
+png:PlteChunk a owl:Class , gufo:SubKind , png:ChunkType ;
+    rdfs:subClassOf png:Chunk, png:CriticalChunk, png:PublicChunk, png:UnsafeToCopyChunk ;
+    rdfs:label "PLTE chunk"@en ;
+    skos:definition "A chunk whose four-byte type code is PLTE."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind. Direct subclass of png:Chunk, the base categorized by png:ChunkType."@en ;
+    cov:clauseNumber "x11-2-2-plte-palette" .
+
+png:IdatChunk a owl:Class , gufo:SubKind , png:ChunkType ;
+    rdfs:subClassOf png:Chunk, png:CriticalChunk, png:PublicChunk, png:UnsafeToCopyChunk ;
+    rdfs:label "IDAT chunk"@en ;
+    skos:definition "A chunk whose four-byte type code is IDAT."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind. Direct subclass of png:Chunk, the base categorized by png:ChunkType."@en ;
+    cov:clauseNumber "x11-2-3-idat-image-data" .
+
+png:IendChunk a owl:Class , gufo:SubKind , png:ChunkType ;
+    rdfs:subClassOf png:Chunk, png:CriticalChunk, png:PublicChunk, png:UnsafeToCopyChunk ;
+    rdfs:label "IEND chunk"@en ;
+    skos:definition "A chunk whose four-byte type code is IEND."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind. Direct subclass of png:Chunk, the base categorized by png:ChunkType."@en ;
+    cov:clauseNumber "x11-2-4-iend-image-trailer" .
+
+png:TrnsChunk a owl:Class , gufo:SubKind , png:ChunkType ;
+    rdfs:subClassOf png:Chunk, png:AncillaryChunk, png:PublicChunk, png:UnsafeToCopyChunk ;
+    rdfs:label "tRNS chunk"@en ;
+    skos:definition "A chunk whose four-byte type code is tRNS."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind. Direct subclass of png:Chunk, the base categorized by png:ChunkType."@en ;
+    cov:clauseNumber "x11-3-1-1-trns-transparency" .
+
+png:ChrmChunk a owl:Class , gufo:SubKind , png:ChunkType ;
+    rdfs:subClassOf png:Chunk, png:AncillaryChunk, png:PublicChunk, png:UnsafeToCopyChunk ;
+    rdfs:label "cHRM chunk"@en ;
+    skos:definition "A chunk whose four-byte type code is cHRM."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind. Direct subclass of png:Chunk, the base categorized by png:ChunkType."@en ;
+    cov:clauseNumber "x11-3-2-1-chrm-primary-chromaticities-and-white-point" .
+
+png:GamaChunk a owl:Class , gufo:SubKind , png:ChunkType ;
+    rdfs:subClassOf png:Chunk, png:AncillaryChunk, png:PublicChunk, png:UnsafeToCopyChunk ;
+    rdfs:label "gAMA chunk"@en ;
+    skos:definition "A chunk whose four-byte type code is gAMA."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind. Direct subclass of png:Chunk, the base categorized by png:ChunkType."@en ;
+    cov:clauseNumber "x11-3-2-2-gama-image-gamma" .
+
+png:IccpChunk a owl:Class , gufo:SubKind , png:ChunkType ;
+    rdfs:subClassOf png:Chunk, png:AncillaryChunk, png:PublicChunk, png:UnsafeToCopyChunk ;
+    rdfs:label "iCCP chunk"@en ;
+    skos:definition "A chunk whose four-byte type code is iCCP."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind. Direct subclass of png:Chunk, the base categorized by png:ChunkType."@en ;
+    cov:clauseNumber "x11-3-2-3-iccp-embedded-icc-profile" .
+
+png:SbitChunk a owl:Class , gufo:SubKind , png:ChunkType ;
+    rdfs:subClassOf png:Chunk, png:AncillaryChunk, png:PublicChunk, png:UnsafeToCopyChunk ;
+    rdfs:label "sBIT chunk"@en ;
+    skos:definition "A chunk whose four-byte type code is sBIT."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind. Direct subclass of png:Chunk, the base categorized by png:ChunkType."@en ;
+    cov:clauseNumber "x11-3-2-4-sbit-significant-bits" .
+
+png:SrgbChunk a owl:Class , gufo:SubKind , png:ChunkType ;
+    rdfs:subClassOf png:Chunk, png:AncillaryChunk, png:PublicChunk, png:UnsafeToCopyChunk ;
+    rdfs:label "sRGB chunk"@en ;
+    skos:definition "A chunk whose four-byte type code is sRGB."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind. Direct subclass of png:Chunk, the base categorized by png:ChunkType."@en ;
+    cov:clauseNumber "srgb-standard-colour-space" .
+
+png:CicpChunk a owl:Class , gufo:SubKind , png:ChunkType ;
+    rdfs:subClassOf png:Chunk, png:AncillaryChunk, png:PublicChunk, png:UnsafeToCopyChunk ;
+    rdfs:label "cICP chunk"@en ;
+    skos:definition "A chunk whose four-byte type code is cICP."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind. Direct subclass of png:Chunk, the base categorized by png:ChunkType."@en ;
+    cov:clauseNumber "x11-3-2-6-cicp-coding-independent-code-points-for-video-signal-type-identification" .
+
+png:MdcvChunk a owl:Class , gufo:SubKind , png:ChunkType ;
+    rdfs:subClassOf png:Chunk, png:AncillaryChunk, png:PublicChunk, png:UnsafeToCopyChunk ;
+    rdfs:label "mDCV chunk"@en ;
+    skos:definition "A chunk whose four-byte type code is mDCV."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind. Direct subclass of png:Chunk, the base categorized by png:ChunkType."@en ;
+    cov:clauseNumber "x11-3-2-7-mdcv-mastering-display-color-volume" .
+
+png:ClliChunk a owl:Class , gufo:SubKind , png:ChunkType ;
+    rdfs:subClassOf png:Chunk, png:AncillaryChunk, png:PublicChunk, png:UnsafeToCopyChunk ;
+    rdfs:label "cLLI chunk"@en ;
+    skos:definition "A chunk whose four-byte type code is cLLI."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind. Direct subclass of png:Chunk, the base categorized by png:ChunkType."@en ;
+    cov:clauseNumber "x11-3-2-8-clli-content-light-level-information" .
+
+png:TextChunk a owl:Class , gufo:SubKind , png:ChunkType ;
+    rdfs:subClassOf png:Chunk, png:AncillaryChunk, png:PublicChunk, png:SafeToCopyChunk ;
+    rdfs:label "tEXt chunk"@en ;
+    skos:definition "A chunk whose four-byte type code is tEXt."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind. Direct subclass of png:Chunk, the base categorized by png:ChunkType."@en ;
+    cov:clauseNumber "x11-3-3-2-text-textual-data" .
+
+png:ZtxtChunk a owl:Class , gufo:SubKind , png:ChunkType ;
+    rdfs:subClassOf png:Chunk, png:AncillaryChunk, png:PublicChunk, png:SafeToCopyChunk ;
+    rdfs:label "zTXt chunk"@en ;
+    skos:definition "A chunk whose four-byte type code is zTXt."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind. Direct subclass of png:Chunk, the base categorized by png:ChunkType."@en ;
+    cov:clauseNumber "x11-3-3-3-ztxt-compressed-textual-data" .
+
+png:ItxtChunk a owl:Class , gufo:SubKind , png:ChunkType ;
+    rdfs:subClassOf png:Chunk, png:AncillaryChunk, png:PublicChunk, png:SafeToCopyChunk ;
+    rdfs:label "iTXt chunk"@en ;
+    skos:definition "A chunk whose four-byte type code is iTXt."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind. Direct subclass of png:Chunk, the base categorized by png:ChunkType."@en ;
+    cov:clauseNumber "x11-3-3-4-itxt-international-textual-data" .
+
+png:BkgdChunk a owl:Class , gufo:SubKind , png:ChunkType ;
+    rdfs:subClassOf png:Chunk, png:AncillaryChunk, png:PublicChunk, png:UnsafeToCopyChunk ;
+    rdfs:label "bKGD chunk"@en ;
+    skos:definition "A chunk whose four-byte type code is bKGD."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind. Direct subclass of png:Chunk, the base categorized by png:ChunkType."@en ;
+    cov:clauseNumber "x11-3-4-1-bkgd-background-color" ;
+    cov:clauseNumber "x13-15-background-color" .
+
+png:HistChunk a owl:Class , gufo:SubKind , png:ChunkType ;
+    rdfs:subClassOf png:Chunk, png:AncillaryChunk, png:PublicChunk, png:UnsafeToCopyChunk ;
+    rdfs:label "hIST chunk"@en ;
+    skos:definition "A chunk whose four-byte type code is hIST."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind. Direct subclass of png:Chunk, the base categorized by png:ChunkType."@en ;
+    cov:clauseNumber "x11-3-4-2-hist-image-histogram" ;
+    cov:clauseNumber "x13-17-histogram-and-suggested-palette-usage" .
+
+png:PhysChunk a owl:Class , gufo:SubKind , png:ChunkType ;
+    rdfs:subClassOf png:Chunk, png:AncillaryChunk, png:PublicChunk, png:SafeToCopyChunk ;
+    rdfs:label "pHYs chunk"@en ;
+    skos:definition "A chunk whose four-byte type code is pHYs."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind. Direct subclass of png:Chunk, the base categorized by png:ChunkType."@en ;
+    cov:clauseNumber "x11-3-4-3-phys-physical-pixel-dimensions" .
+
+png:SpltChunk a owl:Class , gufo:SubKind , png:ChunkType ;
+    rdfs:subClassOf png:Chunk, png:AncillaryChunk, png:PublicChunk, png:UnsafeToCopyChunk ;
+    rdfs:label "sPLT chunk"@en ;
+    skos:definition "A chunk whose four-byte type code is sPLT."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind. Direct subclass of png:Chunk, the base categorized by png:ChunkType."@en ;
+    cov:clauseNumber "x11-3-4-4-splt-suggested-palette" .
+
+png:ExifChunk a owl:Class , gufo:SubKind , png:ChunkType ;
+    rdfs:subClassOf png:Chunk, png:AncillaryChunk, png:PublicChunk, png:SafeToCopyChunk ;
+    rdfs:label "eXIf chunk"@en ;
+    skos:definition "A chunk whose four-byte type code is eXIf."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind. Direct subclass of png:Chunk, the base categorized by png:ChunkType."@en ;
+    cov:clauseNumber "x11-3-4-5-1-exif-general-recommendations" .
+
+png:TimeChunk a owl:Class , gufo:SubKind , png:ChunkType ;
+    rdfs:subClassOf png:Chunk, png:AncillaryChunk, png:PublicChunk, png:UnsafeToCopyChunk ;
+    rdfs:label "tIME chunk"@en ;
+    skos:definition "A chunk whose four-byte type code is tIME."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind. Direct subclass of png:Chunk, the base categorized by png:ChunkType."@en ;
+    cov:clauseNumber "x11-3-5-1-time-image-last-modification-time" .
+
+png:ActlChunk a owl:Class , gufo:SubKind , png:ChunkType ;
+    rdfs:subClassOf png:Chunk, png:AncillaryChunk, png:PrivateChunk, png:UnsafeToCopyChunk ;
+    rdfs:label "acTL chunk"@en ;
+    skos:definition "A chunk whose four-byte type code is acTL. The second byte is lowercase, which sets the private case bit. This recommendation defines that code."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind. Direct subclass of png:Chunk, the base categorized by png:ChunkType."@en ;
+    cov:clauseNumber "x11-3-6-1-actl-animation-control-chunk" .
+
+png:FctlChunk a owl:Class , gufo:SubKind , png:ChunkType ;
+    rdfs:subClassOf png:Chunk, png:AncillaryChunk, png:PrivateChunk, png:UnsafeToCopyChunk ;
+    rdfs:label "fcTL chunk"@en ;
+    skos:definition "A chunk whose four-byte type code is fcTL. The second byte is lowercase, which sets the private case bit. This recommendation defines that code."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind. Direct subclass of png:Chunk, the base categorized by png:ChunkType."@en ;
+    cov:clauseNumber "x11-3-6-2-fctl-frame-control-chunk" .
+
+png:FdatChunk a owl:Class , gufo:SubKind , png:ChunkType ;
+    rdfs:subClassOf png:Chunk, png:AncillaryChunk, png:PrivateChunk, png:UnsafeToCopyChunk ;
+    rdfs:label "fdAT chunk"@en ;
+    skos:definition "A chunk whose four-byte type code is fdAT. The second byte is lowercase, which sets the private case bit. This recommendation defines that code."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind. Direct subclass of png:Chunk, the base categorized by png:ChunkType."@en ;
+    cov:clauseNumber "x11-3-6-3-fdat-frame-data-chunk" .
+
+[ a owl:AllDisjointClasses ;
+  owl:members ( png:IhdrChunk png:PlteChunk png:IdatChunk png:IendChunk png:TrnsChunk png:ChrmChunk png:GamaChunk png:IccpChunk png:SbitChunk png:SrgbChunk png:CicpChunk png:MdcvChunk png:ClliChunk png:TextChunk png:ZtxtChunk png:ItxtChunk png:BkgdChunk png:HistChunk png:PhysChunk png:SpltChunk png:ExifChunk png:TimeChunk png:ActlChunk png:FctlChunk png:FdatChunk ) ] .

@@ -1,0 +1,155 @@
+@prefix png: <https://hiltonroscoe.com/ns/gufo/png#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix utf8: <https://hiltonroscoe.com/ns/gufo/utf8#> .
+@prefix bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom.
+# T4. Frame timing and dispose and blend codes are defined in this recommendation.
+# The animation type codes keep the private case bit. They are not imported
+# from a sibling. No other animation document is imported.
+
+<https://hiltonroscoe.com/ns/gufo/png#animation> a owl:Ontology ;
+    dc:title "gUFO-PNG animation"@en ;
+    rdfs:comment "Animation sequence, frames, and the sequence-number and delay qualities. This module does not import the spine. The gate unions it with the spine."@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+png:AnimationSequence a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FixedCollection ;
+    rdfs:label "animation sequence"@en ;
+    skos:definition "The fixed collection of frames a datastream stores. Membership is fixed for that datastream. The datastream that stores the frames is a separate object."@en ;
+    rdfs:comment "Particular: object, through gufo:FixedCollection. Stereotype: gufo:Kind. Not a functional complex."@en ;
+    cov:clauseNumber "x4-9-apng-frame-based-animation" ;
+    cov:clauseNumber "x4-9-1-structure" .
+
+png:AnimationFrame a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "animation frame"@en ;
+    skos:definition "One frame in an animation sequence, with its own control chunk and pixel data."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind."@en ;
+    cov:clauseNumber "x4-9-1-structure" ;
+    cov:clauseNumber "x11-3-6-2-fctl-frame-control-chunk" .
+
+png:OutputBuffer a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "output buffer"@en ;
+    skos:definition "The buffer a decoder updates while it presents frames. It is not the canvas and not the datastream."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind."@en ;
+    cov:clauseNumber "x4-9-3-output-buffer" .
+
+png:Canvas a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    owl:disjointWith png:OutputBuffer ;
+    rdfs:label "canvas"@en ;
+    skos:definition "The display region in which frames are placed. It is not the output buffer."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind."@en ;
+    cov:clauseNumber "x4-9-4-canvas" .
+
+png:SequenceNumber a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Quality ;
+    rdfs:label "sequence number"@en ;
+    skos:definition "The ordering number carried by an animation chunk. The number orders chunks. OWL 2 DL does not place the chunks in a sequence position."@en ;
+    rdfs:comment "Particular: quality. Stereotype: gufo:Kind."@en ;
+    cov:clauseNumber "x4-9-2-sequence-numbers" .
+
+png:sequenceValue a owl:DatatypeProperty ;
+    rdfs:subPropertyOf gufo:hasQualityValue ;
+    rdfs:domain png:SequenceNumber ;
+    rdfs:range xsd:nonNegativeInteger ;
+    rdfs:label "sequence value"@en ;
+    skos:definition "The integer magnitude of a sequence number."@en ;
+    cov:clauseNumber "x4-9-2-sequence-numbers" .
+
+png:FrameDelay a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Quality ;
+    rdfs:label "frame delay"@en ;
+    skos:definition "How long a frame is shown, as a tick count and a timescale. The two numbers are magnitudes of this one quality."@en ;
+    rdfs:comment "Particular: quality. Stereotype: gufo:Kind."@en ;
+    cov:clauseNumber "x11-3-6-2-fctl-frame-control-chunk" .
+
+png:delayTicks a owl:DatatypeProperty ;
+    rdfs:subPropertyOf gufo:hasQualityValue ;
+    rdfs:domain png:FrameDelay ;
+    rdfs:range xsd:nonNegativeInteger ;
+    rdfs:label "delay ticks"@en ;
+    skos:definition "The numerator of a frame delay."@en ;
+    cov:clauseNumber "x11-3-6-2-fctl-frame-control-chunk" .
+
+png:delayTimescale a owl:DatatypeProperty ;
+    rdfs:subPropertyOf gufo:hasQualityValue ;
+    rdfs:domain png:FrameDelay ;
+    rdfs:range xsd:positiveInteger ;
+    rdfs:label "delay timescale"@en ;
+    skos:definition "The denominator of a frame delay."@en ;
+    cov:clauseNumber "x11-3-6-2-fctl-frame-control-chunk" .
+
+png:DisposeOp a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( png:disposeNone png:disposeBackground png:disposePrevious ) ] ;
+    rdfs:label "dispose operation"@en ;
+    skos:definition "What a decoder does with the output buffer after a frame: leave it, clear it to the background, or restore the previous contents. Which code the first frame uses is not a cardinality."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Closed enumeration."@en ;
+    cov:clauseNumber "x11-3-6-2-fctl-frame-control-chunk" .
+
+png:disposeNone a owl:NamedIndividual , png:DisposeOp ;
+    rdfs:label "dispose none"@en .
+png:disposeBackground a owl:NamedIndividual , png:DisposeOp ;
+    rdfs:label "dispose background"@en .
+png:disposePrevious a owl:NamedIndividual , png:DisposeOp ;
+    rdfs:label "dispose previous"@en .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( png:disposeNone png:disposeBackground png:disposePrevious ) .
+
+png:BlendOp a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( png:blendSource png:blendOver ) ] ;
+    rdfs:label "blend operation"@en ;
+    skos:definition "Whether a frame overwrites its output-buffer region or is composited over the current contents."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Closed enumeration."@en ;
+    cov:clauseNumber "x11-3-6-2-fctl-frame-control-chunk" .
+
+png:blendSource a owl:NamedIndividual , png:BlendOp ;
+    rdfs:label "blend source"@en .
+png:blendOver a owl:NamedIndividual , png:BlendOp ;
+    rdfs:label "blend over"@en .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( png:blendSource png:blendOver ) .
+
+png:FramePresentation a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "frame presentation"@en ;
+    skos:definition "An event in which a decoder shows one frame from the output buffer."@en ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. The decoder that runs the event is a separate object."@en ;
+    cov:clauseNumber "x4-9-4-canvas" .
+
+png:hasDisposeOp a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain png:AnimationFrame ;
+    rdfs:range png:DisposeOp ;
+    rdfs:label "has dispose operation"@en ;
+    skos:definition "Links a frame to its one dispose operation."@en ;
+    cov:clauseNumber "x11-3-6-2-fctl-frame-control-chunk" .
+
+png:hasBlendOp a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain png:AnimationFrame ;
+    rdfs:range png:BlendOp ;
+    rdfs:label "has blend operation"@en ;
+    skos:definition "Links a frame to its one blend operation."@en ;
+    cov:clauseNumber "x11-3-6-2-fctl-frame-control-chunk" .
+
+png:hasFrame a owl:ObjectProperty ;
+    rdfs:domain png:AnimationSequence ;
+    rdfs:range png:AnimationFrame ;
+    rdfs:label "has frame"@en ;
+    skos:definition "Links an animation sequence to a frame it contains. The property does not order the frames."@en ;
+    cov:clauseNumber "x4-9-1-structure" .
