@@ -1,0 +1,1312 @@
+@prefix png: <https://hiltonroscoe.com/ns/gufo/png#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix utf8: <https://hiltonroscoe.com/ns/gufo/utf8#> .
+@prefix bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/png#clauses> a owl:Ontology ;
+    dc:title "gUFO-PNG clause manifest"@en ;
+    rdfs:comment "Sections of the PNG recommendation of 24 June 2025. A leaf is a section with no child section. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+png:Clause-title a cov:Clause ;
+    cov:clauseNumber "title" ;
+    cov:clauseTitle "Portable Network Graphics (PNG) Specification (Third Edition)"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "title"@en .
+png:Clause-abstract a cov:Clause ;
+    cov:clauseNumber "abstract" ;
+    cov:clauseTitle "Abstract"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "abstract"@en .
+png:Clause-sotd a cov:Clause ;
+    cov:clauseNumber "sotd" ;
+    cov:clauseTitle "Status of This Document"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "sotd"@en .
+png:Clause-table-of-contents a cov:Clause ;
+    cov:clauseNumber "table-of-contents" ;
+    cov:clauseTitle "Table of Contents"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "table-of-contents"@en .
+png:Clause-Introduction a cov:Clause ;
+    cov:clauseNumber "Introduction" ;
+    cov:clauseTitle "1. Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "Introduction"@en .
+png:Clause-1Scope a cov:Clause ;
+    cov:clauseNumber "1Scope" ;
+    cov:clauseTitle "2. Scope"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "1Scope"@en .
+png:Clause-3Defsandabbrevs a cov:Clause ;
+    cov:clauseNumber "3Defsandabbrevs" ;
+    cov:clauseTitle "3. Terms, definitions, and abbreviated terms"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3Defsandabbrevs"@en .
+png:Clause-4Concepts a cov:Clause ;
+    cov:clauseNumber "4Concepts" ;
+    cov:clauseTitle "4. Concepts"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "4Concepts"@en .
+png:Clause-x4-1-static-and-animated-images a cov:Clause ;
+    cov:clauseNumber "x4-1-static-and-animated-images" ;
+    cov:clauseTitle "4.1 Static and Animated images"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x4-1-static-and-animated-images"@en .
+png:Clause-4Concepts-Sourceimage a cov:Clause ;
+    cov:clauseNumber "4Concepts.Sourceimage" ;
+    cov:clauseTitle "4.2 Images"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "4Concepts-Sourceimage"@en .
+png:Clause-x4-3-color-spaces a cov:Clause ;
+    cov:clauseNumber "x4-3-color-spaces" ;
+    cov:clauseTitle "4.3 Color spaces"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x4-3-color-spaces"@en .
+png:Clause-x4-4-reference-image-to-png-image-transformation a cov:Clause ;
+    cov:clauseNumber "x4-4-reference-image-to-png-image-transformation" ;
+    cov:clauseTitle "4.4 Reference image to PNG image transformation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x4-4-reference-image-to-png-image-transformation"@en .
+png:Clause-introduction-1 a cov:Clause ;
+    cov:clauseNumber "introduction-1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "introduction-1"@en .
+png:Clause-x4-4-1-alpha-separation a cov:Clause ;
+    cov:clauseNumber "x4-4-1-alpha-separation" ;
+    cov:clauseTitle "4.4.1 Alpha separation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x4-4-1-alpha-separation"@en .
+png:Clause-x4-4-2-indexing a cov:Clause ;
+    cov:clauseNumber "x4-4-2-indexing" ;
+    cov:clauseTitle "4.4.2 Indexing"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x4-4-2-indexing"@en .
+png:Clause-x4-4-3-rgb-merging a cov:Clause ;
+    cov:clauseNumber "x4-4-3-rgb-merging" ;
+    cov:clauseTitle "4.4.3 RGB merging"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x4-4-3-rgb-merging"@en .
+png:Clause-x4-4-4-alpha-compaction a cov:Clause ;
+    cov:clauseNumber "x4-4-4-alpha-compaction" ;
+    cov:clauseTitle "4.4.4 Alpha compaction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x4-4-4-alpha-compaction"@en .
+png:Clause-x4-4-5-sample-depth-scaling a cov:Clause ;
+    cov:clauseNumber "x4-4-5-sample-depth-scaling" ;
+    cov:clauseTitle "4.4.5 Sample depth scaling"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x4-4-5-sample-depth-scaling"@en .
+png:Clause-x4-5-png-image a cov:Clause ;
+    cov:clauseNumber "x4-5-png-image" ;
+    cov:clauseTitle "4.5 PNG image"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x4-5-png-image"@en .
+png:Clause-x4-6-encoding-the-png-image a cov:Clause ;
+    cov:clauseNumber "x4-6-encoding-the-png-image" ;
+    cov:clauseTitle "4.6 Encoding the PNG image"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x4-6-encoding-the-png-image"@en .
+png:Clause-introduction-2 a cov:Clause ;
+    cov:clauseNumber "introduction-2" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "introduction-2"@en .
+png:Clause-x4-6-1-pass-extraction a cov:Clause ;
+    cov:clauseNumber "x4-6-1-pass-extraction" ;
+    cov:clauseTitle "4.6.1 Pass extraction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x4-6-1-pass-extraction"@en .
+png:Clause-x4-6-2-scanline-serialization a cov:Clause ;
+    cov:clauseNumber "x4-6-2-scanline-serialization" ;
+    cov:clauseTitle "4.6.2 Scanline serialization"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x4-6-2-scanline-serialization"@en .
+png:Clause-x4-6-3-filtering a cov:Clause ;
+    cov:clauseNumber "x4-6-3-filtering" ;
+    cov:clauseTitle "4.6.3 Filtering"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x4-6-3-filtering"@en .
+png:Clause-x4-6-4-compression a cov:Clause ;
+    cov:clauseNumber "x4-6-4-compression" ;
+    cov:clauseTitle "4.6.4 Compression"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x4-6-4-compression"@en .
+png:Clause-x4-6-5-chunking a cov:Clause ;
+    cov:clauseNumber "x4-6-5-chunking" ;
+    cov:clauseTitle "4.6.5 Chunking"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x4-6-5-chunking"@en .
+png:Clause-x4-7-additional-information a cov:Clause ;
+    cov:clauseNumber "x4-7-additional-information" ;
+    cov:clauseTitle "4.7 Additional information"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x4-7-additional-information"@en .
+png:Clause-x4-8-png-datastream a cov:Clause ;
+    cov:clauseNumber "x4-8-png-datastream" ;
+    cov:clauseTitle "4.8 PNG datastream"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "x4-8-png-datastream"@en .
+png:Clause-x4-8-1-chunks a cov:Clause ;
+    cov:clauseNumber "x4-8-1-chunks" ;
+    cov:clauseTitle "4.8.1 Chunks"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x4-8-1-chunks"@en .
+png:Clause-x4-8-2-chunk-types a cov:Clause ;
+    cov:clauseNumber "x4-8-2-chunk-types" ;
+    cov:clauseTitle "4.8.2 Chunk types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x4-8-2-chunk-types"@en .
+png:Clause-x4-9-apng-frame-based-animation a cov:Clause ;
+    cov:clauseNumber "x4-9-apng-frame-based-animation" ;
+    cov:clauseTitle "4.9 APNG : frame-based animation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "x4-9-apng-frame-based-animation"@en .
+png:Clause-introduction-3 a cov:Clause ;
+    cov:clauseNumber "introduction-3" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "introduction-3"@en .
+png:Clause-x4-9-1-structure a cov:Clause ;
+    cov:clauseNumber "x4-9-1-structure" ;
+    cov:clauseTitle "4.9.1 Structure"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "x4-9-1-structure"@en .
+png:Clause-x4-9-2-sequence-numbers a cov:Clause ;
+    cov:clauseNumber "x4-9-2-sequence-numbers" ;
+    cov:clauseTitle "4.9.2 Sequence numbers"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "x4-9-2-sequence-numbers"@en .
+png:Clause-x4-9-3-output-buffer a cov:Clause ;
+    cov:clauseNumber "x4-9-3-output-buffer" ;
+    cov:clauseTitle "4.9.3 Output buffer"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "x4-9-3-output-buffer"@en .
+png:Clause-x4-9-4-canvas a cov:Clause ;
+    cov:clauseNumber "x4-9-4-canvas" ;
+    cov:clauseTitle "4.9.4 Canvas"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "x4-9-4-canvas"@en .
+png:Clause-x4-10-error-handling a cov:Clause ;
+    cov:clauseNumber "x4-10-error-handling" ;
+    cov:clauseTitle "4.10 Error handling"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x4-10-error-handling"@en .
+png:Clause-x4-11-extensions a cov:Clause ;
+    cov:clauseNumber "x4-11-extensions" ;
+    cov:clauseTitle "4.11 Extensions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x4-11-extensions"@en .
+png:Clause-x5-datastream-structure a cov:Clause ;
+    cov:clauseNumber "x5-datastream-structure" ;
+    cov:clauseTitle "5. Datastream structure"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "x5-datastream-structure"@en .
+png:Clause-x5-1-png-datastream a cov:Clause ;
+    cov:clauseNumber "x5-1-png-datastream" ;
+    cov:clauseTitle "5.1 PNG datastream"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x5-1-png-datastream"@en .
+png:Clause-3PNGsignature a cov:Clause ;
+    cov:clauseNumber "3PNGsignature" ;
+    cov:clauseTitle "5.2 PNG signature"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "3PNGsignature"@en .
+png:Clause-x5-3-chunk-layout a cov:Clause ;
+    cov:clauseNumber "x5-3-chunk-layout" ;
+    cov:clauseTitle "5.3 Chunk layout"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x5-3-chunk-layout"@en .
+png:Clause-x5-4-chunk-naming-conventions a cov:Clause ;
+    cov:clauseNumber "x5-4-chunk-naming-conventions" ;
+    cov:clauseTitle "5.4 Chunk naming conventions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x5-4-chunk-naming-conventions"@en .
+png:Clause-x5-5-crc-algorithm a cov:Clause ;
+    cov:clauseNumber "x5-5-crc-algorithm" ;
+    cov:clauseTitle "5.5 CRC algorithm"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x5-5-crc-algorithm"@en .
+png:Clause-x5-6-chunk-ordering a cov:Clause ;
+    cov:clauseNumber "x5-6-chunk-ordering" ;
+    cov:clauseTitle "5.6 Chunk ordering"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x5-6-chunk-ordering"@en .
+png:Clause-x5-7-defining-chunks a cov:Clause ;
+    cov:clauseNumber "x5-7-defining-chunks" ;
+    cov:clauseTitle "5.7 Defining chunks"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "x5-7-defining-chunks"@en .
+png:Clause-x5-7-1-general a cov:Clause ;
+    cov:clauseNumber "x5-7-1-general" ;
+    cov:clauseTitle "5.7.1 General"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x5-7-1-general"@en .
+png:Clause-x5-7-2-defining-public-chunks a cov:Clause ;
+    cov:clauseNumber "x5-7-2-defining-public-chunks" ;
+    cov:clauseTitle "5.7.2 Defining public chunks"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x5-7-2-defining-public-chunks"@en .
+png:Clause-x5-7-3-defining-private-chunks a cov:Clause ;
+    cov:clauseNumber "x5-7-3-defining-private-chunks" ;
+    cov:clauseTitle "5.7.3 Defining private chunks"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x5-7-3-defining-private-chunks"@en .
+png:Clause-x5-8-private-field-values a cov:Clause ;
+    cov:clauseNumber "x5-8-private-field-values" ;
+    cov:clauseTitle "5.8 Private field values"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x5-8-private-field-values"@en .
+png:Clause-x6-reference-image-to-png-image-transformation a cov:Clause ;
+    cov:clauseNumber "x6-reference-image-to-png-image-transformation" ;
+    cov:clauseTitle "6. Reference image to PNG image transformation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "x6-reference-image-to-png-image-transformation"@en .
+png:Clause-x6-1-color-types-and-values a cov:Clause ;
+    cov:clauseNumber "x6-1-color-types-and-values" ;
+    cov:clauseTitle "6.1 Color types and values"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x6-1-color-types-and-values"@en .
+png:Clause-x6-2-alpha-representation a cov:Clause ;
+    cov:clauseNumber "x6-2-alpha-representation" ;
+    cov:clauseTitle "6.2 Alpha representation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x6-2-alpha-representation"@en .
+png:Clause-x7-encoding-the-png-image-as-a-png-datastream a cov:Clause ;
+    cov:clauseNumber "x7-encoding-the-png-image-as-a-png-datastream" ;
+    cov:clauseTitle "7. Encoding the PNG image as a PNG datastream"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "x7-encoding-the-png-image-as-a-png-datastream"@en .
+png:Clause-x7-1-integers-and-byte-order a cov:Clause ;
+    cov:clauseNumber "x7-1-integers-and-byte-order" ;
+    cov:clauseTitle "7.1 Integers and byte order"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x7-1-integers-and-byte-order"@en .
+png:Clause-x7-2-scanlines a cov:Clause ;
+    cov:clauseNumber "x7-2-scanlines" ;
+    cov:clauseTitle "7.2 Scanlines"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x7-2-scanlines"@en .
+png:Clause-x7-3-filtering a cov:Clause ;
+    cov:clauseNumber "x7-3-filtering" ;
+    cov:clauseTitle "7.3 Filtering"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x7-3-filtering"@en .
+png:Clause-x8-interlacing-and-pass-extraction a cov:Clause ;
+    cov:clauseNumber "x8-interlacing-and-pass-extraction" ;
+    cov:clauseTitle "8. Interlacing and pass extraction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "x8-interlacing-and-pass-extraction"@en .
+png:Clause-introduction-4 a cov:Clause ;
+    cov:clauseNumber "introduction-4" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "introduction-4"@en .
+png:Clause-x8-1-interlace-methods a cov:Clause ;
+    cov:clauseNumber "x8-1-interlace-methods" ;
+    cov:clauseTitle "8.1 Interlace methods"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x8-1-interlace-methods"@en .
+png:Clause-x9-filtering a cov:Clause ;
+    cov:clauseNumber "x9-filtering" ;
+    cov:clauseTitle "9. Filtering"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "x9-filtering"@en .
+png:Clause-x9-1-filter-methods-and-filter-types a cov:Clause ;
+    cov:clauseNumber "x9-1-filter-methods-and-filter-types" ;
+    cov:clauseTitle "9.1 Filter methods and filter types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x9-1-filter-methods-and-filter-types"@en .
+png:Clause-x9-2-filter-types-for-filter-method-0 a cov:Clause ;
+    cov:clauseNumber "x9-2-filter-types-for-filter-method-0" ;
+    cov:clauseTitle "9.2 Filter types for filter method 0"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x9-2-filter-types-for-filter-method-0"@en .
+png:Clause-x9-3-filter-type-3-average a cov:Clause ;
+    cov:clauseNumber "x9-3-filter-type-3-average" ;
+    cov:clauseTitle "9.3 Filter type 3: Average"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x9-3-filter-type-3-average"@en .
+png:Clause-x9-4-filter-type-4-paeth a cov:Clause ;
+    cov:clauseNumber "x9-4-filter-type-4-paeth" ;
+    cov:clauseTitle "9.4 Filter type 4: Paeth"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x9-4-filter-type-4-paeth"@en .
+png:Clause-x10-compression a cov:Clause ;
+    cov:clauseNumber "x10-compression" ;
+    cov:clauseTitle "10. Compression"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "x10-compression"@en .
+png:Clause-x10-1-compression-method-0 a cov:Clause ;
+    cov:clauseNumber "x10-1-compression-method-0" ;
+    cov:clauseTitle "10.1 Compression method 0"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x10-1-compression-method-0"@en .
+png:Clause-x10-2-compression-of-the-sequence-of-filtered-scanlines a cov:Clause ;
+    cov:clauseNumber "x10-2-compression-of-the-sequence-of-filtered-scanlines" ;
+    cov:clauseTitle "10.2 Compression of the sequence of filtered scanlines"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x10-2-compression-of-the-sequence-of-filtered-scanlines"@en .
+png:Clause-x10-3-other-uses-of-compression a cov:Clause ;
+    cov:clauseNumber "x10-3-other-uses-of-compression" ;
+    cov:clauseTitle "10.3 Other uses of compression"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x10-3-other-uses-of-compression"@en .
+png:Clause-x11-chunk-specifications a cov:Clause ;
+    cov:clauseNumber "x11-chunk-specifications" ;
+    cov:clauseTitle "11. Chunk specifications"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "x11-chunk-specifications"@en .
+png:Clause-x11-1-general a cov:Clause ;
+    cov:clauseNumber "x11-1-general" ;
+    cov:clauseTitle "11.1 General"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-1-general"@en .
+png:Clause-x11-2-critical-chunks a cov:Clause ;
+    cov:clauseNumber "x11-2-critical-chunks" ;
+    cov:clauseTitle "11.2 Critical chunks"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-2-critical-chunks"@en .
+png:Clause-introduction-5 a cov:Clause ;
+    cov:clauseNumber "introduction-5" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "introduction-5"@en .
+png:Clause-x11-2-1-ihdr-image-header a cov:Clause ;
+    cov:clauseNumber "x11-2-1-ihdr-image-header" ;
+    cov:clauseTitle "11.2.1 IHDR Image header"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-2-1-ihdr-image-header"@en .
+png:Clause-x11-2-2-plte-palette a cov:Clause ;
+    cov:clauseNumber "x11-2-2-plte-palette" ;
+    cov:clauseTitle "11.2.2 PLTE Palette"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-2-2-plte-palette"@en .
+png:Clause-x11-2-3-idat-image-data a cov:Clause ;
+    cov:clauseNumber "x11-2-3-idat-image-data" ;
+    cov:clauseTitle "11.2.3 IDAT Image data"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-2-3-idat-image-data"@en .
+png:Clause-x11-2-4-iend-image-trailer a cov:Clause ;
+    cov:clauseNumber "x11-2-4-iend-image-trailer" ;
+    cov:clauseTitle "11.2.4 IEND Image trailer"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-2-4-iend-image-trailer"@en .
+png:Clause-x11-3-ancillary-chunks a cov:Clause ;
+    cov:clauseNumber "x11-3-ancillary-chunks" ;
+    cov:clauseTitle "11.3 Ancillary chunks"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-3-ancillary-chunks"@en .
+png:Clause-introduction-6 a cov:Clause ;
+    cov:clauseNumber "introduction-6" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "introduction-6"@en .
+png:Clause-x11-3-1-transparency-information a cov:Clause ;
+    cov:clauseNumber "x11-3-1-transparency-information" ;
+    cov:clauseTitle "11.3.1 Transparency information"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "x11-3-1-transparency-information"@en .
+png:Clause-x11-3-1-1-trns-transparency a cov:Clause ;
+    cov:clauseNumber "x11-3-1-1-trns-transparency" ;
+    cov:clauseTitle "11.3.1.1 tRNS Transparency"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-3-1-1-trns-transparency"@en .
+png:Clause-x11-3-2-color-space-information a cov:Clause ;
+    cov:clauseNumber "x11-3-2-color-space-information" ;
+    cov:clauseTitle "11.3.2 Color space information"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "x11-3-2-color-space-information"@en .
+png:Clause-x11-3-2-1-chrm-primary-chromaticities-and-white-point a cov:Clause ;
+    cov:clauseNumber "x11-3-2-1-chrm-primary-chromaticities-and-white-point" ;
+    cov:clauseTitle "11.3.2.1 cHRM Primary chromaticities and white point"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-3-2-1-chrm-primary-chromaticities-and-white-point"@en .
+png:Clause-x11-3-2-2-gama-image-gamma a cov:Clause ;
+    cov:clauseNumber "x11-3-2-2-gama-image-gamma" ;
+    cov:clauseTitle "11.3.2.2 gAMA Image gamma"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-3-2-2-gama-image-gamma"@en .
+png:Clause-x11-3-2-3-iccp-embedded-icc-profile a cov:Clause ;
+    cov:clauseNumber "x11-3-2-3-iccp-embedded-icc-profile" ;
+    cov:clauseTitle "11.3.2.3 iCCP Embedded ICC profile"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-3-2-3-iccp-embedded-icc-profile"@en .
+png:Clause-x11-3-2-4-sbit-significant-bits a cov:Clause ;
+    cov:clauseNumber "x11-3-2-4-sbit-significant-bits" ;
+    cov:clauseTitle "11.3.2.4 sBIT Significant bits"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-3-2-4-sbit-significant-bits"@en .
+png:Clause-srgb-standard-colour-space a cov:Clause ;
+    cov:clauseNumber "srgb-standard-colour-space" ;
+    cov:clauseTitle "11.3.2.5 sRGB Standard RGB color space"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "srgb-standard-colour-space"@en .
+png:Clause-x11-3-2-6-cicp-coding-independent-code-points-for-video-signal-type-identification a cov:Clause ;
+    cov:clauseNumber "x11-3-2-6-cicp-coding-independent-code-points-for-video-signal-type-identification" ;
+    cov:clauseTitle "11.3.2.6 cICP Coding-independent code points for video signal type identification"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-3-2-6-cicp-coding-independent-code-points-for-video-signal-type-identification"@en .
+png:Clause-x11-3-2-7-mdcv-mastering-display-color-volume a cov:Clause ;
+    cov:clauseNumber "x11-3-2-7-mdcv-mastering-display-color-volume" ;
+    cov:clauseTitle "11.3.2.7 mDCV Mastering Display Color Volume"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-3-2-7-mdcv-mastering-display-color-volume"@en .
+png:Clause-x11-3-2-8-clli-content-light-level-information a cov:Clause ;
+    cov:clauseNumber "x11-3-2-8-clli-content-light-level-information" ;
+    cov:clauseTitle "11.3.2.8 cLLI Content Light Level Information"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-3-2-8-clli-content-light-level-information"@en .
+png:Clause-x11-3-3-textual-information a cov:Clause ;
+    cov:clauseNumber "x11-3-3-textual-information" ;
+    cov:clauseTitle "11.3.3 Textual information"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-3-3-textual-information"@en .
+png:Clause-introduction-7 a cov:Clause ;
+    cov:clauseNumber "introduction-7" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "introduction-7"@en .
+png:Clause-x11-3-3-1-keywords-and-text-strings a cov:Clause ;
+    cov:clauseNumber "x11-3-3-1-keywords-and-text-strings" ;
+    cov:clauseTitle "11.3.3.1 Keywords and text strings"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-3-3-1-keywords-and-text-strings"@en .
+png:Clause-x11-3-3-2-text-textual-data a cov:Clause ;
+    cov:clauseNumber "x11-3-3-2-text-textual-data" ;
+    cov:clauseTitle "11.3.3.2 tEXt Textual data"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-3-3-2-text-textual-data"@en .
+png:Clause-x11-3-3-3-ztxt-compressed-textual-data a cov:Clause ;
+    cov:clauseNumber "x11-3-3-3-ztxt-compressed-textual-data" ;
+    cov:clauseTitle "11.3.3.3 zTXt Compressed textual data"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-3-3-3-ztxt-compressed-textual-data"@en .
+png:Clause-x11-3-3-4-itxt-international-textual-data a cov:Clause ;
+    cov:clauseNumber "x11-3-3-4-itxt-international-textual-data" ;
+    cov:clauseTitle "11.3.3.4 iTXt International textual data"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-3-3-4-itxt-international-textual-data"@en .
+png:Clause-x11-3-4-miscellaneous-information a cov:Clause ;
+    cov:clauseNumber "x11-3-4-miscellaneous-information" ;
+    cov:clauseTitle "11.3.4 Miscellaneous information"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "x11-3-4-miscellaneous-information"@en .
+png:Clause-x11-3-4-1-bkgd-background-color a cov:Clause ;
+    cov:clauseNumber "x11-3-4-1-bkgd-background-color" ;
+    cov:clauseTitle "11.3.4.1 bKGD Background color"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-3-4-1-bkgd-background-color"@en .
+png:Clause-x11-3-4-2-hist-image-histogram a cov:Clause ;
+    cov:clauseNumber "x11-3-4-2-hist-image-histogram" ;
+    cov:clauseTitle "11.3.4.2 hIST Image histogram"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-3-4-2-hist-image-histogram"@en .
+png:Clause-x11-3-4-3-phys-physical-pixel-dimensions a cov:Clause ;
+    cov:clauseNumber "x11-3-4-3-phys-physical-pixel-dimensions" ;
+    cov:clauseTitle "11.3.4.3 pHYs Physical pixel dimensions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-3-4-3-phys-physical-pixel-dimensions"@en .
+png:Clause-x11-3-4-4-splt-suggested-palette a cov:Clause ;
+    cov:clauseNumber "x11-3-4-4-splt-suggested-palette" ;
+    cov:clauseTitle "11.3.4.4 sPLT Suggested palette"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-3-4-4-splt-suggested-palette"@en .
+png:Clause-x11-3-4-5-exif-exchangeable-image-file-exif-profile a cov:Clause ;
+    cov:clauseNumber "x11-3-4-5-exif-exchangeable-image-file-exif-profile" ;
+    cov:clauseTitle "11.3.4.5 eXIf Exchangeable Image File (Exif) Profile"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "x11-3-4-5-exif-exchangeable-image-file-exif-profile"@en .
+png:Clause-x11-3-4-5-1-exif-general-recommendations a cov:Clause ;
+    cov:clauseNumber "x11-3-4-5-1-exif-general-recommendations" ;
+    cov:clauseTitle "11.3.4.5.1 eXIf General Recommendations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-3-4-5-1-exif-general-recommendations"@en .
+png:Clause-x11-3-4-5-2-exif-recommendations-for-decoders a cov:Clause ;
+    cov:clauseNumber "x11-3-4-5-2-exif-recommendations-for-decoders" ;
+    cov:clauseTitle "11.3.4.5.2 eXIf Recommendations for Decoders"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-3-4-5-2-exif-recommendations-for-decoders"@en .
+png:Clause-x11-3-4-5-3-exif-recommendations-for-encoders a cov:Clause ;
+    cov:clauseNumber "x11-3-4-5-3-exif-recommendations-for-encoders" ;
+    cov:clauseTitle "11.3.4.5.3 eXIf Recommendations for Encoders"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-3-4-5-3-exif-recommendations-for-encoders"@en .
+png:Clause-x11-3-5-time-stamp-information a cov:Clause ;
+    cov:clauseNumber "x11-3-5-time-stamp-information" ;
+    cov:clauseTitle "11.3.5 Time stamp information"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "x11-3-5-time-stamp-information"@en .
+png:Clause-x11-3-5-1-time-image-last-modification-time a cov:Clause ;
+    cov:clauseNumber "x11-3-5-1-time-image-last-modification-time" ;
+    cov:clauseTitle "11.3.5.1 tIME Image last-modification time"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-3-5-1-time-image-last-modification-time"@en .
+png:Clause-x11-3-6-animation-information a cov:Clause ;
+    cov:clauseNumber "x11-3-6-animation-information" ;
+    cov:clauseTitle "11.3.6 Animation information"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf false ;
+    rdfs:label "x11-3-6-animation-information"@en .
+png:Clause-x11-3-6-1-actl-animation-control-chunk a cov:Clause ;
+    cov:clauseNumber "x11-3-6-1-actl-animation-control-chunk" ;
+    cov:clauseTitle "11.3.6.1 acTL Animation Control Chunk"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-3-6-1-actl-animation-control-chunk"@en .
+png:Clause-x11-3-6-2-fctl-frame-control-chunk a cov:Clause ;
+    cov:clauseNumber "x11-3-6-2-fctl-frame-control-chunk" ;
+    cov:clauseTitle "11.3.6.2 fcTL Frame Control Chunk"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-3-6-2-fctl-frame-control-chunk"@en .
+png:Clause-x11-3-6-3-fdat-frame-data-chunk a cov:Clause ;
+    cov:clauseNumber "x11-3-6-3-fdat-frame-data-chunk" ;
+    cov:clauseTitle "11.3.6.3 fdAT Frame Data Chunk"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P4" ;
+    cov:isLeaf true ;
+    rdfs:label "x11-3-6-3-fdat-frame-data-chunk"@en .
+png:Clause-x12-png-encoders a cov:Clause ;
+    cov:clauseNumber "x12-png-encoders" ;
+    cov:clauseTitle "12. PNG Encoders"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "x12-png-encoders"@en .
+png:Clause-introduction-8 a cov:Clause ;
+    cov:clauseNumber "introduction-8" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "introduction-8"@en .
+png:Clause-x12-1-encoder-gamma-handling a cov:Clause ;
+    cov:clauseNumber "x12-1-encoder-gamma-handling" ;
+    cov:clauseTitle "12.1 Encoder gamma handling"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x12-1-encoder-gamma-handling"@en .
+png:Clause-x12-2-encoder-color-handling a cov:Clause ;
+    cov:clauseNumber "x12-2-encoder-color-handling" ;
+    cov:clauseTitle "12.2 Encoder color handling"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x12-2-encoder-color-handling"@en .
+png:Clause-x12-3-alpha-channel-creation a cov:Clause ;
+    cov:clauseNumber "x12-3-alpha-channel-creation" ;
+    cov:clauseTitle "12.3 Alpha channel creation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x12-3-alpha-channel-creation"@en .
+png:Clause-x12-4-sample-depth-scaling a cov:Clause ;
+    cov:clauseNumber "x12-4-sample-depth-scaling" ;
+    cov:clauseTitle "12.4 Sample depth scaling"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x12-4-sample-depth-scaling"@en .
+png:Clause-x12-5-suggested-palettes a cov:Clause ;
+    cov:clauseNumber "x12-5-suggested-palettes" ;
+    cov:clauseTitle "12.5 Suggested palettes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x12-5-suggested-palettes"@en .
+png:Clause-x12-6-interlacing a cov:Clause ;
+    cov:clauseNumber "x12-6-interlacing" ;
+    cov:clauseTitle "12.6 Interlacing"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x12-6-interlacing"@en .
+png:Clause-x12-7-filter-selection a cov:Clause ;
+    cov:clauseNumber "x12-7-filter-selection" ;
+    cov:clauseTitle "12.7 Filter selection"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x12-7-filter-selection"@en .
+png:Clause-x12-8-compression a cov:Clause ;
+    cov:clauseNumber "x12-8-compression" ;
+    cov:clauseTitle "12.8 Compression"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x12-8-compression"@en .
+png:Clause-x12-9-text-chunk-processing a cov:Clause ;
+    cov:clauseNumber "x12-9-text-chunk-processing" ;
+    cov:clauseTitle "12.9 Text chunk processing"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x12-9-text-chunk-processing"@en .
+png:Clause-x12-10-chunking a cov:Clause ;
+    cov:clauseNumber "x12-10-chunking" ;
+    cov:clauseTitle "12.10 Chunking"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "x12-10-chunking"@en .
+png:Clause-x12-10-1-use-of-private-chunks a cov:Clause ;
+    cov:clauseNumber "x12-10-1-use-of-private-chunks" ;
+    cov:clauseTitle "12.10.1 Use of private chunks"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x12-10-1-use-of-private-chunks"@en .
+png:Clause-x12-10-2-use-of-non-reserved-field-values a cov:Clause ;
+    cov:clauseNumber "x12-10-2-use-of-non-reserved-field-values" ;
+    cov:clauseTitle "12.10.2 Use of non-reserved field values"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x12-10-2-use-of-non-reserved-field-values"@en .
+png:Clause-x12-10-3-ancillary-chunks a cov:Clause ;
+    cov:clauseNumber "x12-10-3-ancillary-chunks" ;
+    cov:clauseTitle "12.10.3 Ancillary chunks"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x12-10-3-ancillary-chunks"@en .
+png:Clause-x13-png-decoders-and-viewers a cov:Clause ;
+    cov:clauseNumber "x13-png-decoders-and-viewers" ;
+    cov:clauseTitle "13. PNG decoders and viewers"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x13-png-decoders-and-viewers"@en .
+png:Clause-introduction-9 a cov:Clause ;
+    cov:clauseNumber "introduction-9" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "introduction-9"@en .
+png:Clause-13Decoders-Errors a cov:Clause ;
+    cov:clauseNumber "13Decoders.Errors" ;
+    cov:clauseTitle "13.1 Error handling"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "13Decoders-Errors"@en .
+png:Clause-x13-2-error-checking a cov:Clause ;
+    cov:clauseNumber "x13-2-error-checking" ;
+    cov:clauseTitle "13.2 Error checking"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x13-2-error-checking"@en .
+png:Clause-x13-3-security-considerations a cov:Clause ;
+    cov:clauseNumber "x13-3-security-considerations" ;
+    cov:clauseTitle "13.3 Security considerations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x13-3-security-considerations"@en .
+png:Clause-x13-4-privacy-considerations a cov:Clause ;
+    cov:clauseNumber "x13-4-privacy-considerations" ;
+    cov:clauseTitle "13.4 Privacy considerations"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x13-4-privacy-considerations"@en .
+png:Clause-x13-5-chunking a cov:Clause ;
+    cov:clauseNumber "x13-5-chunking" ;
+    cov:clauseTitle "13.5 Chunking"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x13-5-chunking"@en .
+png:Clause-x13-6-pixel-dimensions a cov:Clause ;
+    cov:clauseNumber "x13-6-pixel-dimensions" ;
+    cov:clauseTitle "13.6 Pixel dimensions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x13-6-pixel-dimensions"@en .
+png:Clause-x13-7-text-chunk-processing a cov:Clause ;
+    cov:clauseNumber "x13-7-text-chunk-processing" ;
+    cov:clauseTitle "13.7 Text chunk processing"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x13-7-text-chunk-processing"@en .
+png:Clause-x13-8-decompression a cov:Clause ;
+    cov:clauseNumber "x13-8-decompression" ;
+    cov:clauseTitle "13.8 Decompression"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x13-8-decompression"@en .
+png:Clause-x13-9-filtering a cov:Clause ;
+    cov:clauseNumber "x13-9-filtering" ;
+    cov:clauseTitle "13.9 Filtering"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x13-9-filtering"@en .
+png:Clause-x13-10-interlacing-and-progressive-display a cov:Clause ;
+    cov:clauseNumber "x13-10-interlacing-and-progressive-display" ;
+    cov:clauseTitle "13.10 Interlacing and progressive display"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x13-10-interlacing-and-progressive-display"@en .
+png:Clause-x13-11-truecolor-image-handling a cov:Clause ;
+    cov:clauseNumber "x13-11-truecolor-image-handling" ;
+    cov:clauseTitle "13.11 Truecolor image handling"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x13-11-truecolor-image-handling"@en .
+png:Clause-x13-12-sample-depth-rescaling a cov:Clause ;
+    cov:clauseNumber "x13-12-sample-depth-rescaling" ;
+    cov:clauseTitle "13.12 Sample depth rescaling"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x13-12-sample-depth-rescaling"@en .
+png:Clause-x13-13-decoder-gamma-handling a cov:Clause ;
+    cov:clauseNumber "x13-13-decoder-gamma-handling" ;
+    cov:clauseTitle "13.13 Decoder gamma handling"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x13-13-decoder-gamma-handling"@en .
+png:Clause-x13-14-decoder-color-handling a cov:Clause ;
+    cov:clauseNumber "x13-14-decoder-color-handling" ;
+    cov:clauseTitle "13.14 Decoder color handling"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x13-14-decoder-color-handling"@en .
+png:Clause-x13-15-background-color a cov:Clause ;
+    cov:clauseNumber "x13-15-background-color" ;
+    cov:clauseTitle "13.15 Background color"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x13-15-background-color"@en .
+png:Clause-x13-16-alpha-channel-processing a cov:Clause ;
+    cov:clauseNumber "x13-16-alpha-channel-processing" ;
+    cov:clauseTitle "13.16 Alpha channel processing"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x13-16-alpha-channel-processing"@en .
+png:Clause-x13-17-histogram-and-suggested-palette-usage a cov:Clause ;
+    cov:clauseNumber "x13-17-histogram-and-suggested-palette-usage" ;
+    cov:clauseTitle "13.17 Histogram and suggested palette usage"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "x13-17-histogram-and-suggested-palette-usage"@en .
+png:Clause-x14-editors a cov:Clause ;
+    cov:clauseNumber "x14-editors" ;
+    cov:clauseTitle "14. Editors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf false ;
+    rdfs:label "x14-editors"@en .
+png:Clause-x14-1-additional-chunk-types a cov:Clause ;
+    cov:clauseNumber "x14-1-additional-chunk-types" ;
+    cov:clauseTitle "14.1 Additional chunk types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "x14-1-additional-chunk-types"@en .
+png:Clause-x14-2-behavior-of-png-editors a cov:Clause ;
+    cov:clauseNumber "x14-2-behavior-of-png-editors" ;
+    cov:clauseTitle "14.2 Behavior of PNG editors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "x14-2-behavior-of-png-editors"@en .
+png:Clause-x14-3-ordering-of-chunks a cov:Clause ;
+    cov:clauseNumber "x14-3-ordering-of-chunks" ;
+    cov:clauseTitle "14.3 Ordering of chunks"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf false ;
+    rdfs:label "x14-3-ordering-of-chunks"@en .
+png:Clause-x14-3-1-ordering-of-critical-chunks a cov:Clause ;
+    cov:clauseNumber "x14-3-1-ordering-of-critical-chunks" ;
+    cov:clauseTitle "14.3.1 Ordering of critical chunks"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "x14-3-1-ordering-of-critical-chunks"@en .
+png:Clause-x14-3-2-ordering-of-ancillary-chunks a cov:Clause ;
+    cov:clauseNumber "x14-3-2-ordering-of-ancillary-chunks" ;
+    cov:clauseTitle "14.3.2 Ordering of ancillary chunks"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "x14-3-2-ordering-of-ancillary-chunks"@en .
+png:Clause-x15-conformance a cov:Clause ;
+    cov:clauseNumber "x15-conformance" ;
+    cov:clauseTitle "15. Conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf false ;
+    rdfs:label "x15-conformance"@en .
+png:Clause-x15-1-conformance a cov:Clause ;
+    cov:clauseNumber "x15-1-conformance" ;
+    cov:clauseTitle "15.1 Conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "x15-1-conformance"@en .
+png:Clause-x15-2-introduction a cov:Clause ;
+    cov:clauseNumber "x15-2-introduction" ;
+    cov:clauseTitle "15.2 Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf false ;
+    rdfs:label "x15-2-introduction"@en .
+png:Clause-x15-2-1-objectives a cov:Clause ;
+    cov:clauseNumber "x15-2-1-objectives" ;
+    cov:clauseTitle "15.2.1 Objectives"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "x15-2-1-objectives"@en .
+png:Clause-x15-2-2-scope a cov:Clause ;
+    cov:clauseNumber "x15-2-2-scope" ;
+    cov:clauseTitle "15.2.2 Scope"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "x15-2-2-scope"@en .
+png:Clause-x15-3-conformance-conditions a cov:Clause ;
+    cov:clauseNumber "x15-3-conformance-conditions" ;
+    cov:clauseTitle "15.3 Conformance conditions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf false ;
+    rdfs:label "x15-3-conformance-conditions"@en .
+png:Clause-x15-3-1-conformance-of-png-datastreams a cov:Clause ;
+    cov:clauseNumber "x15-3-1-conformance-of-png-datastreams" ;
+    cov:clauseTitle "15.3.1 Conformance of PNG datastreams"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "x15-3-1-conformance-of-png-datastreams"@en .
+png:Clause-x15-3-2-conformance-of-png-encoders a cov:Clause ;
+    cov:clauseNumber "x15-3-2-conformance-of-png-encoders" ;
+    cov:clauseTitle "15.3.2 Conformance of PNG encoders"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "x15-3-2-conformance-of-png-encoders"@en .
+png:Clause-x15-3-3-conformance-of-png-decoders a cov:Clause ;
+    cov:clauseNumber "x15-3-3-conformance-of-png-decoders" ;
+    cov:clauseTitle "15.3.3 Conformance of PNG decoders"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "x15-3-3-conformance-of-png-decoders"@en .
+png:Clause-x15-3-4-conformance-of-png-editors a cov:Clause ;
+    cov:clauseNumber "x15-3-4-conformance-of-png-editors" ;
+    cov:clauseTitle "15.3.4 Conformance of PNG editors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "x15-3-4-conformance-of-png-editors"@en .
+png:Clause-IANA-registrations a cov:Clause ;
+    cov:clauseNumber "IANA-registrations" ;
+    cov:clauseTitle "A. Internet Media Types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "IANA-registrations"@en .
+png:Clause-A-Media-type a cov:Clause ;
+    cov:clauseNumber "A-Media-type" ;
+    cov:clauseTitle "A.1 image/png"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "A-Media-type"@en .
+png:Clause-a-2-image-apng a cov:Clause ;
+    cov:clauseNumber "a-2-image-apng" ;
+    cov:clauseTitle "A.2 image/apng"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P5" ;
+    cov:isLeaf true ;
+    rdfs:label "a-2-image-apng"@en .
+png:Clause-newchunks a cov:Clause ;
+    cov:clauseNumber "newchunks" ;
+    cov:clauseTitle "B. Guidelines for private chunk types"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "newchunks"@en .
+png:Clause-gammachromaticity a cov:Clause ;
+    cov:clauseNumber "gammachromaticity" ;
+    cov:clauseTitle "C. Gamma and chromaticity"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "gammachromaticity"@en .
+png:Clause-samplecrc a cov:Clause ;
+    cov:clauseNumber "samplecrc" ;
+    cov:clauseTitle "D. Sample CRC implementation"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "samplecrc"@en .
+png:Clause-onlineresources a cov:Clause ;
+    cov:clauseNumber "onlineresources" ;
+    cov:clauseTitle "E. Online resources"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "onlineresources"@en .
+png:Clause-introduction-10 a cov:Clause ;
+    cov:clauseNumber "introduction-10" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "introduction-10"@en .
+png:Clause-e-1-icc-profile-specifications a cov:Clause ;
+    cov:clauseNumber "e-1-icc-profile-specifications" ;
+    cov:clauseTitle "E.1 ICC profile specifications"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "e-1-icc-profile-specifications"@en .
+png:Clause-e-2-png-web-site a cov:Clause ;
+    cov:clauseNumber "e-2-png-web-site" ;
+    cov:clauseTitle "E.2 PNG web site"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "e-2-png-web-site"@en .
+png:Clause-e-3-sample-implementation-and-test-images a cov:Clause ;
+    cov:clauseNumber "e-3-sample-implementation-and-test-images" ;
+    cov:clauseTitle "E.3 Sample implementation and test images"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "e-3-sample-implementation-and-test-images"@en .
+png:Clause-f-changes a cov:Clause ;
+    cov:clauseNumber "f-changes" ;
+    cov:clauseTitle "F. Changes"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "f-changes"@en .
+png:Clause-changes-20250515 a cov:Clause ;
+    cov:clauseNumber "changes-20250515" ;
+    cov:clauseTitle "F.1 Changes since the Proposed Recommendation of 15 May 2025"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "changes-20250515"@en .
+png:Clause-changes-20250313 a cov:Clause ;
+    cov:clauseNumber "changes-20250313" ;
+    cov:clauseTitle "F.2 Changes since the Candidate Recommendation Snapshot of 13 March 2025"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "changes-20250313"@en .
+png:Clause-changes-20250121-slash a cov:Clause ;
+    cov:clauseNumber "changes-20250121/" ;
+    cov:clauseTitle "F.3 Changes since the Candidate Recommendation Draft of 21 January 2025 (Third Edition)"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "changes-20250121-slash"@en .
+png:Clause-changes-20240718 a cov:Clause ;
+    cov:clauseNumber "changes-20240718" ;
+    cov:clauseTitle "F.4 Changes since the Candidate Recommendation Draft of 18 July 2024 (Third Edition)"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "changes-20240718"@en .
+png:Clause-changes-20230921 a cov:Clause ;
+    cov:clauseNumber "changes-20230921" ;
+    cov:clauseTitle "F.5 Changes since the Candidate Recommendation Snapshot of 21 September 2023 (Third Edition)"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "changes-20230921"@en .
+png:Clause-changes-20230720 a cov:Clause ;
+    cov:clauseNumber "changes-20230720" ;
+    cov:clauseTitle "F.6 Changes since the Working Draft of 20 July 2023 (Third Edition)"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "changes-20230720"@en .
+png:Clause-changes-20221025 a cov:Clause ;
+    cov:clauseNumber "changes-20221025" ;
+    cov:clauseTitle "F.7 Changes since the First Public Working Draft of 25 October 2022 (Third Edition)"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "changes-20221025"@en .
+png:Clause-changes-20031110 a cov:Clause ;
+    cov:clauseNumber "changes-20031110" ;
+    cov:clauseTitle "F.8 Changes since the W3C Recommendation of 10 November 2003 (PNG Second Edition)"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "changes-20031110"@en .
+png:Clause-f-8-changes-between-first-and-second-editions a cov:Clause ;
+    cov:clauseNumber "f-8-changes-between-first-and-second-editions" ;
+    cov:clauseTitle "F.9 Changes between First and Second Editions"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "f-8-changes-between-first-and-second-editions"@en .
+png:Clause-g-references a cov:Clause ;
+    cov:clauseNumber "g-references" ;
+    cov:clauseTitle "G. References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf false ;
+    rdfs:label "g-references"@en .
+png:Clause-g-1-normative-references a cov:Clause ;
+    cov:clauseNumber "g-1-normative-references" ;
+    cov:clauseTitle "G.1 Normative references"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "g-1-normative-references"@en .
+png:Clause-g-2-informative-references a cov:Clause ;
+    cov:clauseNumber "g-2-informative-references" ;
+    cov:clauseTitle "G.2 Informative references"@en ;
+    cov:isNormative false ;
+    cov:owningPhase "P1" ;
+    cov:isLeaf true ;
+    rdfs:label "g-2-informative-references"@en .

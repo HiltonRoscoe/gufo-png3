@@ -1,0 +1,9 @@
+# Pinned upstreams. Refs are SHAs, never branches.
+# gufo-coverage and gufo-harness are Maven-installed by CI.
+# gufo-markup, gufo-rfc3629-utf8, and gufo-bcp47-langtags are sibling checkouts.
+# bcp47 is pinned for the T2 edition comparison. The reasoned modules do not import it.
+gufo-coverage=85512ad5ce92036805fe01902e0a60c92e3c9dd5
+gufo-harness=2fb9970004267e5fd6c5433afe807700f6a50060
+gufo-markup=ae845411f87cdc6988e77c43f369ccbaedc8d140
+gufo-rfc3629-utf8=63ae79ea116f5f7d5968b0e9afcda5fdd82bd7d5
+gufo-bcp47-langtags=fc0f8f4dd6559600a76ecf1dbda43442e57b1fb4

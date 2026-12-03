@@ -1,0 +1,290 @@
+@prefix png: <https://hiltonroscoe.com/ns/gufo/png#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix utf8: <https://hiltonroscoe.com/ns/gufo/utf8#> .
+@prefix bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+
+# Citation bookkeeping. Not a reasoned module. The gate does not load this file.
+# T5 records use one edition string on both cit:citedEdition and cit:modeledEdition.
+# T2 records the BCP 47 edition difference and does not import that ontology.
+# T4 records have no modeledBy. No class of a cited document is declared.
+# gUFO and markup are not rows. Wave-10 siblings are not imported.
+
+<https://hiltonroscoe.com/ns/gufo/png#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-PNG citations"@en ;
+    rdfs:comment "Bibliographic individuals for the 24 June 2025 recommendation. Edition labels are the bibliography's labels."@en .
+
+
+png:bcp14 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 2119, March 1997, and RFC 8174, May 2017" ;
+    rdfs:label "RFC 2119 and RFC 8174"@en ;
+    rdfs:comment "Requirement levels. Same edition string as the imported module. No second level class."@en .
+
+png:bcp14 cit:modeledBy <https://hiltonroscoe.com/ns/gufo/markup#requirement-levels> .
+<https://hiltonroscoe.com/ns/gufo/markup#requirement-levels> cit:modeledEdition "RFC 2119, March 1997, and RFC 8174, May 2017" .
+
+png:rfc3629 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 3629, November 2003" ;
+    rdfs:label "RFC 3629"@en ;
+    rdfs:comment "UTF-8. Same edition string as the imported well-formedness module. png:NullFreeUtf8Text narrows that class."@en .
+
+png:rfc3629 cit:modeledBy <https://hiltonroscoe.com/ns/gufo/utf8#well-formedness> .
+<https://hiltonroscoe.com/ns/gufo/utf8#well-formedness> cit:modeledEdition "RFC 3629, November 2003" .
+
+png:bcp47 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 5646, September 2009" ;
+    rdfs:label "BCP 47"@en ;
+    rdfs:comment "Language tags. The modeled edition also includes RFC 4647, so the strings differ. Citation and alignment only."@en .
+
+png:bcp47 cit:modeledBy <https://hiltonroscoe.com/ns/gufo/bcp47#> .
+<https://hiltonroscoe.com/ns/gufo/bcp47#> cit:modeledEdition "RFC 5646 (September 2009) and RFC 4647 (September 2006)" .
+
+png:cipaDc008 a markup:ReferencedPublication ;
+    cit:citedEdition "Exif Version 2.32, 2019-05-17" ;
+    rdfs:label "CIPA DC-008"@en ;
+    rdfs:comment "Exif profile carried by eXIf. No class of that profile."@en .
+
+png:cie015 a markup:ReferencedPublication ;
+    cit:citedEdition "CIE 015:2018" ;
+    rdfs:label "CIE 015:2018"@en ;
+    rdfs:comment "Colorimetry, fourth edition, 2018. No class."@en .
+
+png:displayP3 a markup:ReferencedPublication ;
+    cit:citedEdition "Display P3, 2022-02" ;
+    rdfs:label "Display P3"@en ;
+    rdfs:comment "Display P3 color space. No class."@en .
+
+png:whatwgEncoding a markup:ReferencedPublication ;
+    cit:citedEdition "WHATWG Encoding, Living Standard" ;
+    rdfs:label "WHATWG Encoding"@en ;
+    rdfs:comment "Undated living standard. Latest is not an edition match. No class."@en .
+
+png:icc1 a markup:ReferencedPublication ;
+    cit:citedEdition "ICC.1:2022, May 2022" ;
+    rdfs:label "ICC.1:2022"@en ;
+    rdfs:comment "ICC profile version 4.4.0.0 carried by iCCP. No class."@en .
+
+png:icc2 a markup:ReferencedPublication ;
+    cit:citedEdition "ICC.2:2019" ;
+    rdfs:label "ICC.2:2019"@en ;
+    rdfs:comment "iccMAX profile version 5. No class."@en .
+
+png:iso15076 a markup:ReferencedPublication ;
+    cit:citedEdition "ISO 15076-1:2010" ;
+    rdfs:label "ISO 15076-1:2010"@en ;
+    rdfs:comment "Image technology colour management based on ICC.1:2010. No class."@en .
+
+png:iso8859 a markup:ReferencedPublication ;
+    cit:citedEdition "ISO/IEC 8859-1:1998" ;
+    rdfs:label "ISO/IEC 8859-1:1998"@en ;
+    rdfs:comment "Latin-1, the octet repertoire of a tEXt or zTXt keyword. png:TextKeyword is not a class of this character set."@en .
+
+png:iso9899 a markup:ReferencedPublication ;
+    cit:citedEdition "ISO/IEC 9899:2018" ;
+    rdfs:label "ISO/IEC 9899:2018"@en ;
+    rdfs:comment "C programming language, cited by the recommendation. No class."@en .
+
+png:iso3309 a markup:ReferencedPublication ;
+    cit:citedEdition "ISO/IEC 3309:1993" ;
+    rdfs:label "ISO/IEC 3309:1993"@en ;
+    rdfs:comment "HDLC frame structure cited for the checksum polynomial. The byte update is not a class. png:ChunkChecksum is the value."@en .
+
+png:iso646 a markup:ReferencedPublication ;
+    cit:citedEdition "ISO/IEC 646, December 1991" ;
+    rdfs:label "ISO/IEC 646"@en ;
+    rdfs:comment "7-bit coded character set. No class."@en .
+
+png:bt2100 a markup:ReferencedPublication ;
+    cit:citedEdition "ITU-R BT.2100, 2018-07" ;
+    rdfs:label "ITU-R BT.2100"@en ;
+    rdfs:comment "HDR television parameters. No class."@en .
+
+png:bt709 a markup:ReferencedPublication ;
+    cit:citedEdition "ITU-R BT.709, 2015-06" ;
+    rdfs:label "ITU-R BT.709"@en ;
+    rdfs:comment "HDTV parameters. No class."@en .
+
+png:h273 a markup:ReferencedPublication ;
+    cit:citedEdition "ITU-T H.273, 2024-07-14" ;
+    rdfs:label "ITU-T H.273"@en ;
+    rdfs:comment "Coding-independent code points carried by cICP. The code points are not classes."@en .
+
+png:hSupp19 a markup:ReferencedPublication ;
+    cit:citedEdition "ITU-T Series H Supplement 19, 2021-04" ;
+    rdfs:label "ITU-T Series H Supplement 19"@en ;
+    rdfs:comment "Usage of video signal type code points. No class."@en .
+
+png:v42 a markup:ReferencedPublication ;
+    cit:citedEdition "ITU-T V.42, 2002-03-29" ;
+    rdfs:label "ITU-T V.42"@en ;
+    rdfs:comment "Error-correcting procedures cited with the checksum. No class."@en .
+
+png:jfif a markup:ReferencedPublication ;
+    cit:citedEdition "JPEG File Interchange Format, September 1992" ;
+    rdfs:label "JFIF"@en ;
+    rdfs:comment "JPEG interchange format. No class."@en .
+
+png:paeth1991 a markup:ReferencedPublication ;
+    cit:citedEdition "Graphics Gems II, Paeth, 1991" ;
+    rdfs:label "Paeth 1991"@en ;
+    rdfs:comment "Source of the Paeth predictor. png:filterPaeth names the filter. The arithmetic is not a class."@en .
+
+png:pngExtensions a markup:ReferencedPublication ;
+    cit:citedEdition "PNG extensions, Version 1.6.0, 2021" ;
+    rdfs:label "PNG extensions 1.6.0"@en ;
+    rdfs:comment "Extension chunk types. They are not classes in this ontology."@en .
+
+png:rfc1123 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 1123, October 1989" ;
+    rdfs:label "RFC 1123"@en ;
+    rdfs:comment "Date format cited for a keyword. No class."@en .
+
+png:rfc1950 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 1950, May 1996" ;
+    rdfs:label "RFC 1950"@en ;
+    rdfs:comment "zlib wrapper around deflate. png:deflateCompression names the method. The wrapper is not re-axiomatized."@en .
+
+png:rfc1951 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 1951, May 1996" ;
+    rdfs:label "RFC 1951"@en ;
+    rdfs:comment "DEFLATE bitstream. Not re-axiomatized."@en .
+
+png:rfc1952 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 1952, May 1996" ;
+    rdfs:label "RFC 1952"@en ;
+    rdfs:comment "gzip file format cited by the recommendation. No class."@en .
+
+png:rfc3339 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 3339, July 2002" ;
+    rdfs:label "RFC 3339"@en ;
+    rdfs:comment "Date-time format cited for a keyword. No class."@en .
+
+png:smpte170m a markup:ReferencedPublication ;
+    cit:citedEdition "SMPTE ST 170M, 2004-11-30" ;
+    rdfs:label "SMPTE ST 170M"@en ;
+    rdfs:comment "Composite analog video. No class."@en .
+
+png:smpte2086 a markup:ReferencedPublication ;
+    cit:citedEdition "SMPTE ST 2086, 27 April 2018" ;
+    rdfs:label "SMPTE ST 2086"@en ;
+    rdfs:comment "Mastering display color volume metadata cited by mDCV. No class."@en .
+
+png:iecSrgb a markup:ReferencedPublication ;
+    cit:citedEdition "IEC sRGB, Part 2-1, no date in the bibliography" ;
+    rdfs:label "IEC sRGB"@en ;
+    rdfs:comment "Default RGB colour space. The bibliography gives no date. No class."@en .
+
+png:xmp a markup:ReferencedPublication ;
+    cit:citedEdition "XMP Part 1, April 2019" ;
+    rdfs:label "XMP Part 1"@en ;
+    rdfs:comment "Extensible metadata platform. No class."@en .
+
+png:zivLempel a markup:ReferencedPublication ;
+    cit:citedEdition "Ziv and Lempel, IEEE Trans. IT, 1977-05" ;
+    rdfs:label "Ziv-Lempel 1977"@en ;
+    rdfs:comment "Universal compression algorithm. No class."@en .
+
+png:pngSecondEdition a markup:ReferencedPublication ;
+    cit:citedEdition "W3C Recommendation 10 November 2003" ;
+    rdfs:label "PNG Second Edition"@en ;
+    rdfs:comment "Previous edition. History only. markup:amends is not used."@en .
+
+png:pngSecondEditionErrata a markup:ReferencedPublication ;
+    cit:citedEdition "PNG Second Edition errata, incorporated by the Third Edition" ;
+    rdfs:label "PNG Second Edition errata"@en ;
+    rdfs:comment "Errata list incorporated into this edition. Not typed as markup:Erratum and not linked by markup:amends."@en .
+
+png:colorFaq a markup:ReferencedPublication ;
+    cit:citedEdition "Poynton, Color FAQ, 2009-10-19" ;
+    rdfs:label "Color FAQ"@en ;
+    rdfs:comment "Informative. No class."@en .
+
+png:cta861 a markup:ReferencedPublication ;
+    cit:citedEdition "CTA-861.3-A, 2015-01" ;
+    rdfs:label "CTA-861.3-A"@en ;
+    rdfs:comment "Informative. No class."@en .
+
+png:ebuR103 a markup:ReferencedPublication ;
+    cit:citedEdition "EBU R 103, 2020-05" ;
+    rdfs:label "EBU R 103"@en ;
+    rdfs:comment "Informative. No class."@en .
+
+png:gammaFaq a markup:ReferencedPublication ;
+    cit:citedEdition "Poynton, Gamma FAQ, 1998-08-04" ;
+    rdfs:label "Gamma FAQ"@en ;
+    rdfs:comment "Informative. No class."@en .
+
+png:gif89a a markup:ReferencedPublication ;
+    cit:citedEdition "GIF, 31 July 1990" ;
+    rdfs:label "GIF"@en ;
+    rdfs:comment "Informative. No class."@en .
+
+png:hdrStaticMeta a markup:ReferencedPublication ;
+    cit:citedEdition "Smith and Zink, 2021-08-05" ;
+    rdfs:label "HDR static metadata note"@en ;
+    rdfs:comment "Informative. No class."@en .
+
+png:hdr10 a markup:ReferencedPublication ;
+    cit:citedEdition "HDR10 Media Profile, undated in the bibliography" ;
+    rdfs:label "HDR10"@en ;
+    rdfs:comment "Informative. No class."@en .
+
+png:hill1997 a markup:ReferencedPublication ;
+    cit:citedEdition "Hill, Roger, and Vorhagen, 1997-04" ;
+    rdfs:label "Hill 1997"@en ;
+    rdfs:comment "Informative. No class."@en .
+
+png:bt2020 a markup:ReferencedPublication ;
+    cit:citedEdition "ITU-R BT.2020, no date in the bibliography" ;
+    rdfs:label "ITU-R BT.2020"@en ;
+    rdfs:comment "Informative. No class."@en .
+
+png:bt2390 a markup:ReferencedPublication ;
+    cit:citedEdition "ITU-R BT.2390, report dated 2023 in the link" ;
+    rdfs:label "ITU-R BT.2390"@en ;
+    rdfs:comment "Informative. No class."@en .
+
+png:kasson1992 a markup:ReferencedPublication ;
+    cit:citedEdition "Kasson and Plouffe, 1992" ;
+    rdfs:label "Kasson 1992"@en ;
+    rdfs:comment "Informative. No class."@en .
+
+png:postscript a markup:ReferencedPublication ;
+    cit:citedEdition "PostScript Language Reference Manual, 1990" ;
+    rdfs:label "PostScript"@en ;
+    rdfs:comment "Informative. No class."@en .
+
+png:roelofs a markup:ReferencedPublication ;
+    cit:citedEdition "Roelofs, 1999-06-11" ;
+    rdfs:label "PNG: The Definitive Guide"@en ;
+    rdfs:comment "Informative. No class."@en .
+
+png:smpteRp177 a markup:ReferencedPublication ;
+    cit:citedEdition "SMPTE RP 177, 1 November 1993" ;
+    rdfs:label "SMPTE RP 177"@en ;
+    rdfs:comment "Informative. No class."@en .
+
+png:smpteRp2077 a markup:ReferencedPublication ;
+    cit:citedEdition "SMPTE RP 2077, 2013-01-01" ;
+    rdfs:label "SMPTE RP 2077"@en ;
+    rdfs:comment "Informative. No class."@en .
+
+png:smpte2067 a markup:ReferencedPublication ;
+    cit:citedEdition "SMPTE ST 2067-21, 2023-02-20" ;
+    rdfs:label "SMPTE ST 2067-21"@en ;
+    rdfs:comment "Informative. No class."@en .
+
+png:tiff6 a markup:ReferencedPublication ;
+    cit:citedEdition "TIFF Revision 6.0, 3 June 1992" ;
+    rdfs:label "TIFF 6.0"@en ;
+    rdfs:comment "Informative. No class."@en .

@@ -1,0 +1,767 @@
+@prefix png: <https://hiltonroscoe.com/ns/gufo/png#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix utf8: <https://hiltonroscoe.com/ns/gufo/utf8#> .
+@prefix bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/png#coverage> a owl:Ontology ;
+    dc:title "gUFO-PNG clause coverage"@en ;
+    rdfs:comment "One registry entry per leaf. encoded names a term in the reasoned modules. recorded names the expressivity limit. Not part of the reasoned ontology."@en .
+
+png:Coverage-abstract a cov:ClauseCoverage ;
+    cov:clauseNumber "abstract" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is the abstract of the 24 June 2025 recommendation. The publication individual is png:thirdEdition. The abstract defines no datastream construct."@en ;
+    rdfs:label "abstract coverage"@en .
+png:Coverage-sotd a cov:ClauseCoverage ;
+    cov:clauseNumber "sotd" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is the status of the 24 June 2025 recommendation. The publication individual is png:thirdEdition. The status defines no datastream construct."@en ;
+    rdfs:label "sotd coverage"@en .
+png:Coverage-table-of-contents a cov:ClauseCoverage ;
+    cov:clauseNumber "table-of-contents" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is the table of contents. It defines no datastream construct. The publication individual is png:thirdEdition."@en ;
+    rdfs:label "table-of-contents coverage"@en .
+png:Coverage-Introduction a cov:ClauseCoverage ;
+    cov:clauseNumber "Introduction" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:PngLanguage ;
+    rdfs:label "Introduction coverage"@en .
+png:Coverage-1Scope a cov:ClauseCoverage ;
+    cov:clauseNumber "1Scope" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:Datastream ;
+    rdfs:label "1Scope coverage"@en .
+png:Coverage-3Defsandabbrevs a cov:ClauseCoverage ;
+    cov:clauseNumber "3Defsandabbrevs" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:Datastream ;
+    rdfs:label "3Defsandabbrevs coverage"@en .
+png:Coverage-x4-1-static-and-animated-images a cov:ClauseCoverage ;
+    cov:clauseNumber "x4-1-static-and-animated-images" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:StaticDatastream ;
+    rdfs:label "x4-1-static-and-animated-images coverage"@en .
+png:Coverage-4Concepts-Sourceimage a cov:ClauseCoverage ;
+    cov:clauseNumber "4Concepts.Sourceimage" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:ReferenceImage ;
+    rdfs:label "4Concepts-Sourceimage coverage"@en .
+png:Coverage-x4-3-color-spaces a cov:ClauseCoverage ;
+    cov:clauseNumber "x4-3-color-spaces" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:ColorType ;
+    rdfs:label "x4-3-color-spaces coverage"@en .
+png:Coverage-x4-4-reference-image-to-png-image-transformation a cov:ClauseCoverage ;
+    cov:clauseNumber "x4-4-reference-image-to-png-image-transformation" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:PngImage ;
+    rdfs:label "x4-4-reference-image-to-png-image-transformation coverage"@en .
+png:Coverage-x4-4-1-alpha-separation a cov:ClauseCoverage ;
+    cov:clauseNumber "x4-4-1-alpha-separation" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:AlphaSeparation ;
+    rdfs:label "x4-4-1-alpha-separation coverage"@en .
+png:Coverage-x4-4-2-indexing a cov:ClauseCoverage ;
+    cov:clauseNumber "x4-4-2-indexing" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:IndexedImage ;
+    rdfs:label "x4-4-2-indexing coverage"@en .
+png:Coverage-x4-4-3-rgb-merging a cov:ClauseCoverage ;
+    cov:clauseNumber "x4-4-3-rgb-merging" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:RgbMerging ;
+    rdfs:label "x4-4-3-rgb-merging coverage"@en .
+png:Coverage-x4-4-4-alpha-compaction a cov:ClauseCoverage ;
+    cov:clauseNumber "x4-4-4-alpha-compaction" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:AlphaCompaction ;
+    rdfs:label "x4-4-4-alpha-compaction coverage"@en .
+png:Coverage-x4-4-5-sample-depth-scaling a cov:ClauseCoverage ;
+    cov:clauseNumber "x4-4-5-sample-depth-scaling" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:SampleDepth ;
+    rdfs:label "x4-4-5-sample-depth-scaling coverage"@en .
+png:Coverage-x4-5-png-image a cov:ClauseCoverage ;
+    cov:clauseNumber "x4-5-png-image" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:PngImage ;
+    rdfs:label "x4-5-png-image coverage"@en .
+png:Coverage-x4-6-encoding-the-png-image a cov:ClauseCoverage ;
+    cov:clauseNumber "x4-6-encoding-the-png-image" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:Encoding ;
+    rdfs:label "x4-6-encoding-the-png-image coverage"@en .
+png:Coverage-x4-6-1-pass-extraction a cov:ClauseCoverage ;
+    cov:clauseNumber "x4-6-1-pass-extraction" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Interlace methods are png:noInterlace and png:adam7. Pass coordinates are arithmetic. OWL 2 DL does not state those coordinates as a class axiom."@en ;
+    rdfs:label "x4-6-1-pass-extraction coverage"@en .
+png:Coverage-x4-6-2-scanline-serialization a cov:ClauseCoverage ;
+    cov:clauseNumber "x4-6-2-scanline-serialization" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:Scanline ;
+    rdfs:label "x4-6-2-scanline-serialization coverage"@en .
+png:Coverage-x4-6-3-filtering a cov:ClauseCoverage ;
+    cov:clauseNumber "x4-6-3-filtering" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:FilterType ;
+    rdfs:label "x4-6-3-filtering coverage"@en .
+png:Coverage-x4-6-4-compression a cov:ClauseCoverage ;
+    cov:clauseNumber "x4-6-4-compression" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:CompressionMethod ;
+    rdfs:label "x4-6-4-compression coverage"@en .
+png:Coverage-x4-6-5-chunking a cov:ClauseCoverage ;
+    cov:clauseNumber "x4-6-5-chunking" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:Chunk ;
+    rdfs:label "x4-6-5-chunking coverage"@en .
+png:Coverage-x4-7-additional-information a cov:ClauseCoverage ;
+    cov:clauseNumber "x4-7-additional-information" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:AncillaryChunk ;
+    rdfs:label "x4-7-additional-information coverage"@en .
+png:Coverage-x4-8-1-chunks a cov:ClauseCoverage ;
+    cov:clauseNumber "x4-8-1-chunks" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:Chunk ;
+    rdfs:label "x4-8-1-chunks coverage"@en .
+png:Coverage-x4-8-2-chunk-types a cov:ClauseCoverage ;
+    cov:clauseNumber "x4-8-2-chunk-types" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:ChunkType ;
+    rdfs:label "x4-8-2-chunk-types coverage"@en .
+png:Coverage-x4-9-apng-frame-based-animation a cov:ClauseCoverage ;
+    cov:clauseNumber "x4-9-apng-frame-based-animation" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:AnimationSequence ;
+    rdfs:label "x4-9-apng-frame-based-animation coverage"@en .
+png:Coverage-x4-9-1-structure a cov:ClauseCoverage ;
+    cov:clauseNumber "x4-9-1-structure" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:AnimationSequence ;
+    rdfs:label "x4-9-1-structure coverage"@en .
+png:Coverage-x4-9-2-sequence-numbers a cov:ClauseCoverage ;
+    cov:clauseNumber "x4-9-2-sequence-numbers" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:SequenceNumber ;
+    rdfs:label "x4-9-2-sequence-numbers coverage"@en .
+png:Coverage-x4-9-3-output-buffer a cov:ClauseCoverage ;
+    cov:clauseNumber "x4-9-3-output-buffer" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:OutputBuffer ;
+    rdfs:label "x4-9-3-output-buffer coverage"@en .
+png:Coverage-x4-9-4-canvas a cov:ClauseCoverage ;
+    cov:clauseNumber "x4-9-4-canvas" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:Canvas ;
+    rdfs:label "x4-9-4-canvas coverage"@en .
+png:Coverage-x4-10-error-handling a cov:ClauseCoverage ;
+    cov:clauseNumber "x4-10-error-handling" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:MalformedDatastream ;
+    rdfs:label "x4-10-error-handling coverage"@en .
+png:Coverage-x4-11-extensions a cov:ClauseCoverage ;
+    cov:clauseNumber "x4-11-extensions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Extension chunk types stay in the cited document png:pngExtensions. This leaf does not define those type codes, so this ontology does not declare them."@en ;
+    rdfs:label "x4-11-extensions coverage"@en .
+png:Coverage-x5-1-png-datastream a cov:ClauseCoverage ;
+    cov:clauseNumber "x5-1-png-datastream" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:Datastream ;
+    rdfs:label "x5-1-png-datastream coverage"@en .
+png:Coverage-3PNGsignature a cov:ClauseCoverage ;
+    cov:clauseNumber "3PNGsignature" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:Signature ;
+    rdfs:label "3PNGsignature coverage"@en .
+png:Coverage-x5-3-chunk-layout a cov:ClauseCoverage ;
+    cov:clauseNumber "x5-3-chunk-layout" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:Chunk ;
+    rdfs:label "x5-3-chunk-layout coverage"@en .
+png:Coverage-x5-4-chunk-naming-conventions a cov:ClauseCoverage ;
+    cov:clauseNumber "x5-4-chunk-naming-conventions" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:ChunkNamingConstraint ;
+    rdfs:label "x5-4-chunk-naming-conventions coverage"@en .
+png:Coverage-x5-5-crc-algorithm a cov:ClauseCoverage ;
+    cov:clauseNumber "x5-5-crc-algorithm" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The checksum value is png:ChunkChecksum. The register update is the polynomial in the cited documents png:iso3309 and png:v42. OWL 2 DL does not state that byte update as a class axiom."@en ;
+    rdfs:label "x5-5-crc-algorithm coverage"@en .
+png:Coverage-x5-6-chunk-ordering a cov:ClauseCoverage ;
+    cov:clauseNumber "x5-6-chunk-ordering" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:ChunkOrderingConstraint ;
+    rdfs:label "x5-6-chunk-ordering coverage"@en .
+png:Coverage-x5-7-1-general a cov:ClauseCoverage ;
+    cov:clauseNumber "x5-7-1-general" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf points at the extensions list png:pngExtensions. A registry lookup is not a class axiom. Public and private chunks are png:PublicChunk and png:PrivateChunk."@en ;
+    rdfs:label "x5-7-1-general coverage"@en .
+png:Coverage-x5-7-2-defining-public-chunks a cov:ClauseCoverage ;
+    cov:clauseNumber "x5-7-2-defining-public-chunks" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:PublicChunkPublicationConstraint ;
+    rdfs:label "x5-7-2-defining-public-chunks coverage"@en .
+png:Coverage-x5-7-3-defining-private-chunks a cov:ClauseCoverage ;
+    cov:clauseNumber "x5-7-3-defining-private-chunks" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:PrivateChunk ;
+    rdfs:label "x5-7-3-defining-private-chunks coverage"@en .
+png:Coverage-x5-8-private-field-values a cov:ClauseCoverage ;
+    cov:clauseNumber "x5-8-private-field-values" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Private field values are an open set of codes. OWL 2 DL is not given a closed enumeration for an open set. The chunk that carries a field is png:Chunk."@en ;
+    rdfs:label "x5-8-private-field-values coverage"@en .
+png:Coverage-x6-1-color-types-and-values a cov:ClauseCoverage ;
+    cov:clauseNumber "x6-1-color-types-and-values" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:ColorType ;
+    rdfs:label "x6-1-color-types-and-values coverage"@en .
+png:Coverage-x6-2-alpha-representation a cov:ClauseCoverage ;
+    cov:clauseNumber "x6-2-alpha-representation" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:AlphaSample ;
+    rdfs:label "x6-2-alpha-representation coverage"@en .
+png:Coverage-x7-1-integers-and-byte-order a cov:ClauseCoverage ;
+    cov:clauseNumber "x7-1-integers-and-byte-order" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:ByteOrder ;
+    rdfs:label "x7-1-integers-and-byte-order coverage"@en .
+png:Coverage-x7-2-scanlines a cov:ClauseCoverage ;
+    cov:clauseNumber "x7-2-scanlines" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:Scanline ;
+    rdfs:label "x7-2-scanlines coverage"@en .
+png:Coverage-x7-3-filtering a cov:ClauseCoverage ;
+    cov:clauseNumber "x7-3-filtering" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:FilterType ;
+    rdfs:label "x7-3-filtering coverage"@en .
+png:Coverage-introduction-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "introduction-4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This heading introduces interlacing. The methods are png:noInterlace and png:adam7. The heading adds no separate construct."@en ;
+    rdfs:label "introduction-4 coverage"@en .
+png:Coverage-x8-1-interlace-methods a cov:ClauseCoverage ;
+    cov:clauseNumber "x8-1-interlace-methods" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:InterlaceMethod ;
+    rdfs:label "x8-1-interlace-methods coverage"@en .
+png:Coverage-x9-1-filter-methods-and-filter-types a cov:ClauseCoverage ;
+    cov:clauseNumber "x9-1-filter-methods-and-filter-types" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:FilterMethod ;
+    rdfs:label "x9-1-filter-methods-and-filter-types coverage"@en .
+png:Coverage-x9-2-filter-types-for-filter-method-0 a cov:ClauseCoverage ;
+    cov:clauseNumber "x9-2-filter-types-for-filter-method-0" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:FilterType ;
+    rdfs:label "x9-2-filter-types-for-filter-method-0 coverage"@en .
+png:Coverage-x9-3-filter-type-3-average a cov:ClauseCoverage ;
+    cov:clauseNumber "x9-3-filter-type-3-average" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The filter is png:filterAverage. The predictor formula is arithmetic. OWL 2 DL does not state that formula as a class axiom."@en ;
+    rdfs:label "x9-3-filter-type-3-average coverage"@en .
+png:Coverage-x9-4-filter-type-4-paeth a cov:ClauseCoverage ;
+    cov:clauseNumber "x9-4-filter-type-4-paeth" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The filter is png:filterPaeth. The predictor is the cited note png:paeth1991. OWL 2 DL does not state that arithmetic as a class axiom."@en ;
+    rdfs:label "x9-4-filter-type-4-paeth coverage"@en .
+png:Coverage-x10-1-compression-method-0 a cov:ClauseCoverage ;
+    cov:clauseNumber "x10-1-compression-method-0" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:CompressionMethod ;
+    rdfs:label "x10-1-compression-method-0 coverage"@en .
+png:Coverage-x10-2-compression-of-the-sequence-of-filtered-scanlines a cov:ClauseCoverage ;
+    cov:clauseNumber "x10-2-compression-of-the-sequence-of-filtered-scanlines" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The method is png:deflateCompression. The bitstream is the cited document png:rfc1951 and the wrapper is png:rfc1950. OWL 2 DL does not restate that bitstream."@en ;
+    rdfs:label "x10-2-compression-of-the-sequence-of-filtered-scanlines coverage"@en .
+png:Coverage-x10-3-other-uses-of-compression a cov:ClauseCoverage ;
+    cov:clauseNumber "x10-3-other-uses-of-compression" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Other zlib uses name png:deflateCompression and the cited document png:rfc1950. OWL 2 DL does not restate those byte layouts."@en ;
+    rdfs:label "x10-3-other-uses-of-compression coverage"@en .
+png:Coverage-x11-1-general a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-1-general" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:Chunk ;
+    rdfs:label "x11-1-general coverage"@en .
+png:Coverage-x11-2-critical-chunks a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-2-critical-chunks" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:CriticalChunk ;
+    rdfs:label "x11-2-critical-chunks coverage"@en .
+png:Coverage-x11-2-1-ihdr-image-header a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-2-1-ihdr-image-header" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:IhdrChunk ;
+    rdfs:label "x11-2-1-ihdr-image-header coverage"@en .
+png:Coverage-x11-2-2-plte-palette a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-2-2-plte-palette" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:PlteChunk ;
+    rdfs:label "x11-2-2-plte-palette coverage"@en .
+png:Coverage-x11-2-3-idat-image-data a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-2-3-idat-image-data" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:IdatChunk ;
+    rdfs:label "x11-2-3-idat-image-data coverage"@en .
+png:Coverage-x11-2-4-iend-image-trailer a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-2-4-iend-image-trailer" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:IendChunk ;
+    rdfs:label "x11-2-4-iend-image-trailer coverage"@en .
+png:Coverage-x11-3-ancillary-chunks a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-3-ancillary-chunks" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:AncillaryChunk ;
+    rdfs:label "x11-3-ancillary-chunks coverage"@en .
+png:Coverage-x11-3-1-1-trns-transparency a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-3-1-1-trns-transparency" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:TrnsChunk ;
+    rdfs:label "x11-3-1-1-trns-transparency coverage"@en .
+png:Coverage-x11-3-2-1-chrm-primary-chromaticities-and-white-point a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-3-2-1-chrm-primary-chromaticities-and-white-point" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:ChrmChunk ;
+    rdfs:label "x11-3-2-1-chrm-primary-chromaticities-and-white-point coverage"@en .
+png:Coverage-x11-3-2-2-gama-image-gamma a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-3-2-2-gama-image-gamma" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:GamaChunk ;
+    rdfs:label "x11-3-2-2-gama-image-gamma coverage"@en .
+png:Coverage-x11-3-2-3-iccp-embedded-icc-profile a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-3-2-3-iccp-embedded-icc-profile" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:IccpChunk ;
+    rdfs:label "x11-3-2-3-iccp-embedded-icc-profile coverage"@en .
+png:Coverage-x11-3-2-4-sbit-significant-bits a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-3-2-4-sbit-significant-bits" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:SbitChunk ;
+    rdfs:label "x11-3-2-4-sbit-significant-bits coverage"@en .
+png:Coverage-srgb-standard-colour-space a cov:ClauseCoverage ;
+    cov:clauseNumber "srgb-standard-colour-space" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:SrgbChunk ;
+    rdfs:label "srgb-standard-colour-space coverage"@en .
+png:Coverage-x11-3-2-6-cicp-coding-independent-code-points-for-video-signal-type-identification a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-3-2-6-cicp-coding-independent-code-points-for-video-signal-type-identification" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:CicpChunk ;
+    rdfs:label "x11-3-2-6-cicp-coding-independent-code-points-for-video-signal-type-identification coverage"@en .
+png:Coverage-x11-3-2-7-mdcv-mastering-display-color-volume a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-3-2-7-mdcv-mastering-display-color-volume" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:MdcvChunk ;
+    rdfs:label "x11-3-2-7-mdcv-mastering-display-color-volume coverage"@en .
+png:Coverage-x11-3-2-8-clli-content-light-level-information a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-3-2-8-clli-content-light-level-information" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:ClliChunk ;
+    rdfs:label "x11-3-2-8-clli-content-light-level-information coverage"@en .
+png:Coverage-x11-3-3-textual-information a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-3-3-textual-information" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf (11.3.3 Textual information) states a byte procedure or editorial guidance. The datastream class is png:Datastream. OWL 2 DL does not order those steps as a class axiom."@en ;
+    rdfs:label "x11-3-3-textual-information coverage"@en .
+png:Coverage-x11-3-3-1-keywords-and-text-strings a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-3-3-1-keywords-and-text-strings" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:TextKeyword ;
+    rdfs:label "x11-3-3-1-keywords-and-text-strings coverage"@en .
+png:Coverage-x11-3-3-2-text-textual-data a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-3-3-2-text-textual-data" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:TextChunk ;
+    rdfs:label "x11-3-3-2-text-textual-data coverage"@en .
+png:Coverage-x11-3-3-3-ztxt-compressed-textual-data a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-3-3-3-ztxt-compressed-textual-data" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:ZtxtChunk ;
+    rdfs:label "x11-3-3-3-ztxt-compressed-textual-data coverage"@en .
+png:Coverage-x11-3-3-4-itxt-international-textual-data a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-3-3-4-itxt-international-textual-data" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:ItxtChunk ;
+    rdfs:label "x11-3-3-4-itxt-international-textual-data coverage"@en .
+png:Coverage-x11-3-4-1-bkgd-background-color a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-3-4-1-bkgd-background-color" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:BkgdChunk ;
+    rdfs:label "x11-3-4-1-bkgd-background-color coverage"@en .
+png:Coverage-x11-3-4-2-hist-image-histogram a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-3-4-2-hist-image-histogram" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:HistChunk ;
+    rdfs:label "x11-3-4-2-hist-image-histogram coverage"@en .
+png:Coverage-x11-3-4-3-phys-physical-pixel-dimensions a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-3-4-3-phys-physical-pixel-dimensions" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:PhysChunk ;
+    rdfs:label "x11-3-4-3-phys-physical-pixel-dimensions coverage"@en .
+png:Coverage-x11-3-4-4-splt-suggested-palette a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-3-4-4-splt-suggested-palette" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:SpltChunk ;
+    rdfs:label "x11-3-4-4-splt-suggested-palette coverage"@en .
+png:Coverage-x11-3-4-5-1-exif-general-recommendations a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-3-4-5-1-exif-general-recommendations" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:ExifChunk ;
+    rdfs:label "x11-3-4-5-1-exif-general-recommendations coverage"@en .
+png:Coverage-x11-3-4-5-2-exif-recommendations-for-decoders a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-3-4-5-2-exif-recommendations-for-decoders" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The chunk is png:ExifChunk. This leaf is decoder advice about the cited profile png:cipaDc008. OWL 2 DL does not state that advice as a class axiom."@en ;
+    rdfs:label "x11-3-4-5-2-exif-recommendations-for-decoders coverage"@en .
+png:Coverage-x11-3-4-5-3-exif-recommendations-for-encoders a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-3-4-5-3-exif-recommendations-for-encoders" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The chunk is png:ExifChunk. This leaf is encoder advice about the cited profile png:cipaDc008. OWL 2 DL does not state that advice as a class axiom."@en ;
+    rdfs:label "x11-3-4-5-3-exif-recommendations-for-encoders coverage"@en .
+png:Coverage-x11-3-5-1-time-image-last-modification-time a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-3-5-1-time-image-last-modification-time" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:TimeChunk ;
+    rdfs:label "x11-3-5-1-time-image-last-modification-time coverage"@en .
+png:Coverage-x11-3-6-1-actl-animation-control-chunk a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-3-6-1-actl-animation-control-chunk" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:ActlChunk ;
+    rdfs:label "x11-3-6-1-actl-animation-control-chunk coverage"@en .
+png:Coverage-x11-3-6-2-fctl-frame-control-chunk a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-3-6-2-fctl-frame-control-chunk" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:FctlChunk ;
+    rdfs:label "x11-3-6-2-fctl-frame-control-chunk coverage"@en .
+png:Coverage-x11-3-6-3-fdat-frame-data-chunk a cov:ClauseCoverage ;
+    cov:clauseNumber "x11-3-6-3-fdat-frame-data-chunk" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:FdatChunk ;
+    rdfs:label "x11-3-6-3-fdat-frame-data-chunk coverage"@en .
+png:Coverage-introduction-8 a cov:ClauseCoverage ;
+    cov:clauseNumber "introduction-8" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This heading introduces encoder guidance. The encoder is png:Encoder and the writing is png:Encoding. The heading adds no separate construct."@en ;
+    rdfs:label "introduction-8 coverage"@en .
+png:Coverage-x12-1-encoder-gamma-handling a cov:ClauseCoverage ;
+    cov:clauseNumber "x12-1-encoder-gamma-handling" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is encoder guidance. The encoder is png:Encoder and the writing is png:Encoding. OWL 2 DL does not order those steps as a class axiom."@en ;
+    rdfs:label "x12-1-encoder-gamma-handling coverage"@en .
+png:Coverage-x12-2-encoder-color-handling a cov:ClauseCoverage ;
+    cov:clauseNumber "x12-2-encoder-color-handling" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is encoder guidance. The encoder is png:Encoder and the writing is png:Encoding. OWL 2 DL does not order those steps as a class axiom."@en ;
+    rdfs:label "x12-2-encoder-color-handling coverage"@en .
+png:Coverage-x12-3-alpha-channel-creation a cov:ClauseCoverage ;
+    cov:clauseNumber "x12-3-alpha-channel-creation" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is encoder guidance. The encoder is png:Encoder and the writing is png:Encoding. OWL 2 DL does not order those steps as a class axiom."@en ;
+    rdfs:label "x12-3-alpha-channel-creation coverage"@en .
+png:Coverage-x12-4-sample-depth-scaling a cov:ClauseCoverage ;
+    cov:clauseNumber "x12-4-sample-depth-scaling" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is encoder guidance. The encoder is png:Encoder and the writing is png:Encoding. OWL 2 DL does not order those steps as a class axiom."@en ;
+    rdfs:label "x12-4-sample-depth-scaling coverage"@en .
+png:Coverage-x12-5-suggested-palettes a cov:ClauseCoverage ;
+    cov:clauseNumber "x12-5-suggested-palettes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is encoder guidance. The encoder is png:Encoder and the writing is png:Encoding. OWL 2 DL does not order those steps as a class axiom."@en ;
+    rdfs:label "x12-5-suggested-palettes coverage"@en .
+png:Coverage-x12-6-interlacing a cov:ClauseCoverage ;
+    cov:clauseNumber "x12-6-interlacing" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is encoder guidance. The encoder is png:Encoder and the writing is png:Encoding. OWL 2 DL does not order those steps as a class axiom."@en ;
+    rdfs:label "x12-6-interlacing coverage"@en .
+png:Coverage-x12-7-filter-selection a cov:ClauseCoverage ;
+    cov:clauseNumber "x12-7-filter-selection" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is encoder guidance. The encoder is png:Encoder and the writing is png:Encoding. OWL 2 DL does not order those steps as a class axiom."@en ;
+    rdfs:label "x12-7-filter-selection coverage"@en .
+png:Coverage-x12-8-compression a cov:ClauseCoverage ;
+    cov:clauseNumber "x12-8-compression" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is encoder guidance. The encoder is png:Encoder and the writing is png:Encoding. OWL 2 DL does not order those steps as a class axiom."@en ;
+    rdfs:label "x12-8-compression coverage"@en .
+png:Coverage-x12-9-text-chunk-processing a cov:ClauseCoverage ;
+    cov:clauseNumber "x12-9-text-chunk-processing" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is encoder guidance. The encoder is png:Encoder and the writing is png:Encoding. OWL 2 DL does not order those steps as a class axiom."@en ;
+    rdfs:label "x12-9-text-chunk-processing coverage"@en .
+png:Coverage-x12-10-1-use-of-private-chunks a cov:ClauseCoverage ;
+    cov:clauseNumber "x12-10-1-use-of-private-chunks" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is encoder guidance. The encoder is png:Encoder and the writing is png:Encoding. OWL 2 DL does not order those steps as a class axiom."@en ;
+    rdfs:label "x12-10-1-use-of-private-chunks coverage"@en .
+png:Coverage-x12-10-2-use-of-non-reserved-field-values a cov:ClauseCoverage ;
+    cov:clauseNumber "x12-10-2-use-of-non-reserved-field-values" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is encoder guidance. The encoder is png:Encoder and the writing is png:Encoding. OWL 2 DL does not order those steps as a class axiom."@en ;
+    rdfs:label "x12-10-2-use-of-non-reserved-field-values coverage"@en .
+png:Coverage-x12-10-3-ancillary-chunks a cov:ClauseCoverage ;
+    cov:clauseNumber "x12-10-3-ancillary-chunks" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is encoder guidance. The encoder is png:Encoder and the writing is png:Encoding. OWL 2 DL does not order those steps as a class axiom."@en ;
+    rdfs:label "x12-10-3-ancillary-chunks coverage"@en .
+png:Coverage-x13-png-decoders-and-viewers a cov:ClauseCoverage ;
+    cov:clauseNumber "x13-png-decoders-and-viewers" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:Decoder ;
+    rdfs:label "x13-png-decoders-and-viewers coverage"@en .
+png:Coverage-13Decoders-Errors a cov:ClauseCoverage ;
+    cov:clauseNumber "13Decoders.Errors" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:MalformedDatastream ;
+    rdfs:label "13Decoders-Errors coverage"@en .
+png:Coverage-x13-2-error-checking a cov:ClauseCoverage ;
+    cov:clauseNumber "x13-2-error-checking" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is decoder guidance. The decoder is png:Decoder and a failure situation is png:MalformedDatastream. OWL 2 DL does not order those steps as a class axiom."@en ;
+    rdfs:label "x13-2-error-checking coverage"@en .
+png:Coverage-x13-3-security-considerations a cov:ClauseCoverage ;
+    cov:clauseNumber "x13-3-security-considerations" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is decoder guidance. The decoder is png:Decoder and a failure situation is png:MalformedDatastream. OWL 2 DL does not order those steps as a class axiom."@en ;
+    rdfs:label "x13-3-security-considerations coverage"@en .
+png:Coverage-x13-4-privacy-considerations a cov:ClauseCoverage ;
+    cov:clauseNumber "x13-4-privacy-considerations" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is decoder guidance. The decoder is png:Decoder and a failure situation is png:MalformedDatastream. OWL 2 DL does not order those steps as a class axiom."@en ;
+    rdfs:label "x13-4-privacy-considerations coverage"@en .
+png:Coverage-x13-5-chunking a cov:ClauseCoverage ;
+    cov:clauseNumber "x13-5-chunking" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is decoder guidance. The decoder is png:Decoder and a failure situation is png:MalformedDatastream. OWL 2 DL does not order those steps as a class axiom."@en ;
+    rdfs:label "x13-5-chunking coverage"@en .
+png:Coverage-x13-6-pixel-dimensions a cov:ClauseCoverage ;
+    cov:clauseNumber "x13-6-pixel-dimensions" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:PixelDimension ;
+    rdfs:label "x13-6-pixel-dimensions coverage"@en .
+png:Coverage-x13-7-text-chunk-processing a cov:ClauseCoverage ;
+    cov:clauseNumber "x13-7-text-chunk-processing" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is decoder guidance. The decoder is png:Decoder and a failure situation is png:MalformedDatastream. OWL 2 DL does not order those steps as a class axiom."@en ;
+    rdfs:label "x13-7-text-chunk-processing coverage"@en .
+png:Coverage-x13-8-decompression a cov:ClauseCoverage ;
+    cov:clauseNumber "x13-8-decompression" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is decoder guidance. The decoder is png:Decoder and a failure situation is png:MalformedDatastream. OWL 2 DL does not order those steps as a class axiom."@en ;
+    rdfs:label "x13-8-decompression coverage"@en .
+png:Coverage-x13-9-filtering a cov:ClauseCoverage ;
+    cov:clauseNumber "x13-9-filtering" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is decoder guidance. The decoder is png:Decoder and a failure situation is png:MalformedDatastream. OWL 2 DL does not order those steps as a class axiom."@en ;
+    rdfs:label "x13-9-filtering coverage"@en .
+png:Coverage-x13-10-interlacing-and-progressive-display a cov:ClauseCoverage ;
+    cov:clauseNumber "x13-10-interlacing-and-progressive-display" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is decoder guidance. The decoder is png:Decoder and a failure situation is png:MalformedDatastream. OWL 2 DL does not order those steps as a class axiom."@en ;
+    rdfs:label "x13-10-interlacing-and-progressive-display coverage"@en .
+png:Coverage-x13-11-truecolor-image-handling a cov:ClauseCoverage ;
+    cov:clauseNumber "x13-11-truecolor-image-handling" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:PngImage ;
+    rdfs:label "x13-11-truecolor-image-handling coverage"@en .
+png:Coverage-x13-12-sample-depth-rescaling a cov:ClauseCoverage ;
+    cov:clauseNumber "x13-12-sample-depth-rescaling" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:SampleDepth ;
+    rdfs:label "x13-12-sample-depth-rescaling coverage"@en .
+png:Coverage-x13-13-decoder-gamma-handling a cov:ClauseCoverage ;
+    cov:clauseNumber "x13-13-decoder-gamma-handling" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is decoder guidance. The decoder is png:Decoder and a failure situation is png:MalformedDatastream. OWL 2 DL does not order those steps as a class axiom."@en ;
+    rdfs:label "x13-13-decoder-gamma-handling coverage"@en .
+png:Coverage-x13-14-decoder-color-handling a cov:ClauseCoverage ;
+    cov:clauseNumber "x13-14-decoder-color-handling" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is decoder guidance. The decoder is png:Decoder and a failure situation is png:MalformedDatastream. OWL 2 DL does not order those steps as a class axiom."@en ;
+    rdfs:label "x13-14-decoder-color-handling coverage"@en .
+png:Coverage-x13-15-background-color a cov:ClauseCoverage ;
+    cov:clauseNumber "x13-15-background-color" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:BkgdChunk ;
+    rdfs:label "x13-15-background-color coverage"@en .
+png:Coverage-x13-16-alpha-channel-processing a cov:ClauseCoverage ;
+    cov:clauseNumber "x13-16-alpha-channel-processing" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:AlphaSample ;
+    rdfs:label "x13-16-alpha-channel-processing coverage"@en .
+png:Coverage-x13-17-histogram-and-suggested-palette-usage a cov:ClauseCoverage ;
+    cov:clauseNumber "x13-17-histogram-and-suggested-palette-usage" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:HistChunk ;
+    rdfs:label "x13-17-histogram-and-suggested-palette-usage coverage"@en .
+png:Coverage-x14-1-additional-chunk-types a cov:ClauseCoverage ;
+    cov:clauseNumber "x14-1-additional-chunk-types" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Additional chunk types stay in png:pngExtensions. This leaf does not define a type code, so no further chunk class is declared."@en ;
+    rdfs:label "x14-1-additional-chunk-types coverage"@en .
+png:Coverage-x14-2-behavior-of-png-editors a cov:ClauseCoverage ;
+    cov:clauseNumber "x14-2-behavior-of-png-editors" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:Editor ;
+    rdfs:label "x14-2-behavior-of-png-editors coverage"@en .
+png:Coverage-x14-3-1-ordering-of-critical-chunks a cov:ClauseCoverage ;
+    cov:clauseNumber "x14-3-1-ordering-of-critical-chunks" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:ChunkOrderingConstraint ;
+    rdfs:label "x14-3-1-ordering-of-critical-chunks coverage"@en .
+png:Coverage-x14-3-2-ordering-of-ancillary-chunks a cov:ClauseCoverage ;
+    cov:clauseNumber "x14-3-2-ordering-of-ancillary-chunks" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:ChunkOrderingConstraint ;
+    rdfs:label "x14-3-2-ordering-of-ancillary-chunks coverage"@en .
+png:Coverage-x15-1-conformance a cov:ClauseCoverage ;
+    cov:clauseNumber "x15-1-conformance" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:ConformantDatastream ;
+    rdfs:label "x15-1-conformance coverage"@en .
+png:Coverage-x15-2-1-objectives a cov:ClauseCoverage ;
+    cov:clauseNumber "x15-2-1-objectives" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf states objectives. The conformance conditions are png:ConformantDatastream, png:ConformantEncoder, png:ConformantDecoder, and png:ConformantEditor. The objectives add no further condition."@en ;
+    rdfs:label "x15-2-1-objectives coverage"@en .
+png:Coverage-x15-2-2-scope a cov:ClauseCoverage ;
+    cov:clauseNumber "x15-2-2-scope" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf bounds the conformance clause. The conditions are the four conformant roles. The scope sentence adds no further class."@en ;
+    rdfs:label "x15-2-2-scope coverage"@en .
+png:Coverage-x15-3-1-conformance-of-png-datastreams a cov:ClauseCoverage ;
+    cov:clauseNumber "x15-3-1-conformance-of-png-datastreams" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:ConformantDatastream ;
+    rdfs:label "x15-3-1-conformance-of-png-datastreams coverage"@en .
+png:Coverage-x15-3-2-conformance-of-png-encoders a cov:ClauseCoverage ;
+    cov:clauseNumber "x15-3-2-conformance-of-png-encoders" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:ConformantEncoder ;
+    rdfs:label "x15-3-2-conformance-of-png-encoders coverage"@en .
+png:Coverage-x15-3-3-conformance-of-png-decoders a cov:ClauseCoverage ;
+    cov:clauseNumber "x15-3-3-conformance-of-png-decoders" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:ConformantDecoder ;
+    rdfs:label "x15-3-3-conformance-of-png-decoders coverage"@en .
+png:Coverage-x15-3-4-conformance-of-png-editors a cov:ClauseCoverage ;
+    cov:clauseNumber "x15-3-4-conformance-of-png-editors" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:ConformantEditor ;
+    rdfs:label "x15-3-4-conformance-of-png-editors coverage"@en .
+png:Coverage-A-Media-type a cov:ClauseCoverage ;
+    cov:clauseNumber "A-Media-type" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:imagePng ;
+    rdfs:label "A-Media-type coverage"@en .
+png:Coverage-a-2-image-apng a cov:ClauseCoverage ;
+    cov:clauseNumber "a-2-image-apng" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:imageApng ;
+    rdfs:label "a-2-image-apng coverage"@en .
+png:Coverage-newchunks a cov:ClauseCoverage ;
+    cov:clauseNumber "newchunks" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This annex is guidance for private type codes. png:PrivateChunk is the case bit. The annex does not assign a type code, so no further chunk class is declared."@en ;
+    rdfs:label "newchunks coverage"@en .
+png:Coverage-gammachromaticity a cov:ClauseCoverage ;
+    cov:clauseNumber "gammachromaticity" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Chromaticity and gamma values are png:ChrmChunk and png:GamaChunk. The annex walks numeric examples. OWL 2 DL does not state those examples as a class axiom."@en ;
+    rdfs:label "gammachromaticity coverage"@en .
+png:Coverage-samplecrc a cov:ClauseCoverage ;
+    cov:clauseNumber "samplecrc" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The checksum value is png:ChunkChecksum. This annex is a sample byte procedure. OWL 2 DL does not state that procedure as a class axiom."@en ;
+    rdfs:label "samplecrc coverage"@en .
+png:Coverage-introduction-10 a cov:ClauseCoverage ;
+    cov:clauseNumber "introduction-10" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This heading introduces online pointers. It defines no datastream construct."@en ;
+    rdfs:label "introduction-10 coverage"@en .
+png:Coverage-e-1-icc-profile-specifications a cov:ClauseCoverage ;
+    cov:clauseNumber "e-1-icc-profile-specifications" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf points at an external site or document. It defines no datastream construct. The publication is png:thirdEdition."@en ;
+    rdfs:label "e-1-icc-profile-specifications coverage"@en .
+png:Coverage-e-2-png-web-site a cov:ClauseCoverage ;
+    cov:clauseNumber "e-2-png-web-site" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf points at an external site or document. It defines no datastream construct. The publication is png:thirdEdition."@en ;
+    rdfs:label "e-2-png-web-site coverage"@en .
+png:Coverage-e-3-sample-implementation-and-test-images a cov:ClauseCoverage ;
+    cov:clauseNumber "e-3-sample-implementation-and-test-images" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf points at an external site or document. It defines no datastream construct. The publication is png:thirdEdition."@en ;
+    rdfs:label "e-3-sample-implementation-and-test-images coverage"@en .
+png:Coverage-changes-20250515 a cov:ClauseCoverage ;
+    cov:clauseNumber "changes-20250515" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is publication history. The edition in force is the 24 June 2025 recommendation, individual png:thirdEdition. The history does not add a class."@en ;
+    rdfs:label "changes-20250515 coverage"@en .
+png:Coverage-changes-20250313 a cov:ClauseCoverage ;
+    cov:clauseNumber "changes-20250313" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is publication history. The edition in force is the 24 June 2025 recommendation, individual png:thirdEdition. The history does not add a class."@en ;
+    rdfs:label "changes-20250313 coverage"@en .
+png:Coverage-changes-20250121-slash a cov:ClauseCoverage ;
+    cov:clauseNumber "changes-20250121/" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is publication history. The edition in force is the 24 June 2025 recommendation, individual png:thirdEdition. The history does not add a class."@en ;
+    rdfs:label "changes-20250121-slash coverage"@en .
+png:Coverage-changes-20240718 a cov:ClauseCoverage ;
+    cov:clauseNumber "changes-20240718" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is publication history. The edition in force is the 24 June 2025 recommendation, individual png:thirdEdition. The history does not add a class."@en ;
+    rdfs:label "changes-20240718 coverage"@en .
+png:Coverage-changes-20230921 a cov:ClauseCoverage ;
+    cov:clauseNumber "changes-20230921" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is publication history. The edition in force is the 24 June 2025 recommendation, individual png:thirdEdition. The history does not add a class."@en ;
+    rdfs:label "changes-20230921 coverage"@en .
+png:Coverage-changes-20230720 a cov:ClauseCoverage ;
+    cov:clauseNumber "changes-20230720" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is publication history. The edition in force is the 24 June 2025 recommendation, individual png:thirdEdition. The history does not add a class."@en ;
+    rdfs:label "changes-20230720 coverage"@en .
+png:Coverage-changes-20221025 a cov:ClauseCoverage ;
+    cov:clauseNumber "changes-20221025" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is publication history. The edition in force is the 24 June 2025 recommendation, individual png:thirdEdition. The history does not add a class."@en ;
+    rdfs:label "changes-20221025 coverage"@en .
+png:Coverage-changes-20031110 a cov:ClauseCoverage ;
+    cov:clauseNumber "changes-20031110" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is publication history. The edition in force is the 24 June 2025 recommendation, individual png:thirdEdition. The history does not add a class."@en ;
+    rdfs:label "changes-20031110 coverage"@en .
+png:Coverage-f-8-changes-between-first-and-second-editions a cov:ClauseCoverage ;
+    cov:clauseNumber "f-8-changes-between-first-and-second-editions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf is publication history. The edition in force is the 24 June 2025 recommendation, individual png:thirdEdition. The history does not add a class."@en ;
+    rdfs:label "f-8-changes-between-first-and-second-editions coverage"@en .
+png:Coverage-g-1-normative-references a cov:ClauseCoverage ;
+    cov:clauseNumber "g-1-normative-references" ;
+    cov:status "encoded" ;
+    cov:addressedBy png:PngSpecification ;
+    rdfs:label "g-1-normative-references coverage"@en .
+png:Coverage-g-2-informative-references a cov:ClauseCoverage ;
+    cov:clauseNumber "g-2-informative-references" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This leaf lists informative documents. Each one is a citation individual in ontology/references.ttl. None of them is a class."@en ;
+    rdfs:label "g-2-informative-references coverage"@en .

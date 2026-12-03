@@ -1,0 +1,111 @@
+@prefix png: <https://hiltonroscoe.com/ns/gufo/png#> .
+@prefix utf8: <https://hiltonroscoe.com/ns/gufo/utf8#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/png#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-PNG Third Edition competency questions"@en ;
+    rdfs:comment "Imports, one inferred chunk, the narrowed UTF-8 class, asserted disjointness, and one inconsistency probe."@en .
+
+png:cq-imports-gufo a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/png#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+png:cq-imports-markup a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/png#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+png:cq-imports-utf8 a cq:Question ;
+    cq:id "imports-utf8" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/png#> owl:imports <https://hiltonroscoe.com/ns/gufo/utf8#well-formedness> }
+        """ .
+
+png:cq-imports-levels a cq:Question ;
+    cq:id "imports-requirement-levels" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/png#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#requirement-levels> }
+        """ .
+
+png:cq-sample-ihdr a cq:Question ;
+    cq:id "sample-ihdr-is-chunk" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX png: <https://hiltonroscoe.com/ns/gufo/png#>
+        ASK { png:sampleIhdr a png:Chunk }
+        """ .
+
+png:cq-null-free a cq:Question ;
+    cq:id "null-free-narrows-utf8" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX png: <https://hiltonroscoe.com/ns/gufo/png#>
+        PREFIX utf8: <https://hiltonroscoe.com/ns/gufo/utf8#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK { png:NullFreeUtf8Text rdfs:subClassOf utf8:WellFormedUtf8Sequence }
+        """ .
+
+png:cq-disjoint-critical a cq:Question ;
+    cq:id "disjoint-critical-ancillary" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left png:CriticalChunk ;
+    cq:right png:AncillaryChunk .
+
+png:cq-disjoint-signature a cq:Question ;
+    cq:id "disjoint-signature-chunk" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left png:Signature ;
+    cq:right png:Chunk .
+
+png:cq-disjoint-images a cq:Question ;
+    cq:id "disjoint-reference-png-image" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left png:ReferenceImage ;
+    cq:right png:PngImage .
+
+png:cq-disjoint-text a cq:Question ;
+    cq:id "disjoint-language-utf8" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left png:LanguageTag ;
+    cq:right png:NullFreeUtf8Text .
+
+png:cq-both-kinds a cq:Question ;
+    cq:id "critical-and-ancillary" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix png: <https://hiltonroscoe.com/ns/gufo/png#> .
+        png:probeBothKinds a png:CriticalChunk, png:AncillaryChunk .
+        """ .

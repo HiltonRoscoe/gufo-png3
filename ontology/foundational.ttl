@@ -1,0 +1,605 @@
+@prefix png: <https://hiltonroscoe.com/ns/gufo/png#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix utf8: <https://hiltonroscoe.com/ns/gufo/utf8#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, written before any axiom. Edition: Portable Network Graphics
+# (PNG) Specification (Third Edition), W3C Recommendation 24 June 2025,
+# https://www.w3.org/TR/2025/REC-png-3-20250624/ . No corrigendum is in force.
+# The full table is docs/clause-map.md.
+#
+# Spine imports, in order:
+#   1. http://purl.org/nemo/gufo#
+#   2. https://hiltonroscoe.com/ns/gufo/markup#
+#   3. https://hiltonroscoe.com/ns/gufo/markup#requirement-levels
+#   4. https://hiltonroscoe.com/ns/gufo/utf8#well-formedness
+# The gate resolves imports from this document. Later modules repeat an import
+# only when they use that owner. This spine does not import the citation
+# vocabulary. Bibliographic individuals are ontology/references.ttl.
+#
+# T5, same construct. No owner axiom is false, and this ontology does not
+# declare a second requirement-level class. PNG capitalizes BCP 14 keywords
+# and cites RFC 2119 (March 1997) and RFC 8174 (May 2017). Those two dates are
+# the edition modeled by https://hiltonroscoe.com/ns/gufo/markup#requirement-levels .
+# This spine imports that module and uses markup:RequirementLevel and
+# markup:hasRequirementLevel.
+#
+# T5, narrowing. No owner axiom is false of png:NullFreeUtf8Text: every such
+# string is a well-formed UTF-8 sequence. The cited edition is RFC 3629,
+# November 2003. https://hiltonroscoe.com/ns/gufo/utf8# models RFC 3629,
+# November 2003. The text module subclasses utf8:WellFormedUtf8Sequence and
+# does not declare a second encoding form. A zero octet is excluded by a PNG
+# constraint; that octet test is not a datatype facet.
+#
+# T2. Cited edition "BCP 47, RFC 5646, September 2009". Modeled edition on
+# https://hiltonroscoe.com/ns/gufo/bcp47# is "RFC 5646, September 2009, and
+# RFC 4647, September 2006". The strings differ. Not an import. Not a subclass.
+# png:LanguageTag aligns with bcp47:LanguageTag in ontology/alignment.ttl.
+#
+# T4. Every other normative reference in clause G.1 has no ontology of that
+# edition on main. Citation only. No classes of those documents are declared
+# here. Wave-10 siblings are not imported. PNG Second Edition (10 November
+# 2003) is history, not a corrigendum, and markup:amends is not used.
+#
+# gUFO and markup are not reference-table rows. Publication, formal language,
+# constraint, violation, amends, and alignsWith stay in markup. alignsWith is
+# not redeclared. Element, attribute, and XML document are not classes here.
+# A datastream is not an XML document.
+
+<https://hiltonroscoe.com/ns/gufo/png#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#requirement-levels> ,
+                <https://hiltonroscoe.com/ns/gufo/utf8#well-formedness> ;
+    dc:title "gUFO-PNG Third Edition spine"@en ;
+    rdfs:comment """
+        Spine of the PNG Third Edition recommendation of 24 June 2025.
+        Reference rows are the comment above this ontology header, copied
+        from docs/clause-map.md, and they precede the class axioms.
+        Definitions are original wording. png:specQuote is unused.
+    """@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+png:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# ---------------------------------------------------------------------------
+# Publication and language
+# ---------------------------------------------------------------------------
+
+png:PngSpecification a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf markup:Recommendation ;
+    rdfs:label "PNG specification"@en ;
+    skos:definition "A W3C Recommendation that states the PNG datastream and the two image media types."@en ;
+    rdfs:comment "Particular: object, through markup:Recommendation. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "Introduction" ;
+    cov:clauseNumber "g-1-normative-references" .
+
+png:PngLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "PNG language"@en ;
+    skos:definition "The rule-set for a PNG datastream: signature, chunks, sample layout, and the closed sets of color, filter, interlace, and compression codes. The recommendation that states the rules is a separate object."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "Introduction" .
+
+# ---------------------------------------------------------------------------
+# Datastream, signature, chunk
+# ---------------------------------------------------------------------------
+
+png:Datastream a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ,
+        [ a owl:Restriction ;
+          owl:onProperty png:hasSignature ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass png:Signature ] ,
+        [ a owl:Restriction ;
+          owl:onProperty png:hasChunk ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass png:IhdrChunk ] ,
+        [ a owl:Restriction ;
+          owl:onProperty png:hasChunk ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass png:IendChunk ] ,
+        [ a owl:Restriction ;
+          owl:onProperty png:hasCompressionMethod ;
+          owl:hasValue png:deflateCompression ] ;
+    rdfs:label "PNG datastream"@en ;
+    skos:definition "A byte sequence that begins with the PNG signature and then a sequence of chunks, including one header and one trailer."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. A functional complex of a signature and chunks. Not an XML document."@en ;
+    cov:clauseNumber "1Scope" ;
+    cov:clauseNumber "3Defsandabbrevs" ;
+    cov:clauseNumber "x5-1-png-datastream" .
+
+png:StaticDatastream a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf png:Datastream ,
+        [ a owl:Restriction ;
+          owl:onProperty png:hasChunk ;
+          owl:someValuesFrom png:IdatChunk ] ;
+    owl:disjointWith png:AnimatedDatastream ;
+    rdfs:label "static PNG datastream"@en ;
+    skos:definition "A PNG datastream whose image is a single frame and whose pixel bytes are carried in image-data chunks."@en ;
+    rdfs:comment "Particular: object, through png:Datastream. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "x4-1-static-and-animated-images" .
+
+png:AnimatedDatastream a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf png:Datastream ,
+        [ a owl:Restriction ;
+          owl:onProperty png:hasChunk ;
+          owl:someValuesFrom png:ActlChunk ] ;
+    rdfs:label "animated PNG datastream"@en ;
+    skos:definition "A PNG datastream that carries an animation-control chunk and a sequence of frames."@en ;
+    rdfs:comment "Particular: object, through png:Datastream. Stereotype: gufo:SubKind. The animation type codes keep the private case bit."@en ;
+    cov:clauseNumber "x4-1-static-and-animated-images" ;
+    cov:clauseNumber "x4-9-apng-frame-based-animation" .
+
+png:Signature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    owl:disjointWith png:Chunk ;
+    rdfs:label "PNG signature"@en ;
+    skos:definition "The fixed eight-byte prefix that marks a PNG datastream. It is not a chunk."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind."@en ;
+    cov:clauseNumber "3PNGsignature" .
+
+png:Chunk a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "chunk"@en ;
+    skos:definition "A length, a four-byte type code, a data field, and a checksum, in that role inside a datastream."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. The base type categorized by png:ChunkType."@en ;
+    cov:clauseNumber "x4-6-5-chunking" ;
+    cov:clauseNumber "x4-8-1-chunks" ;
+    cov:clauseNumber "x5-3-chunk-layout" ;
+    cov:clauseNumber "x11-1-general" .
+
+png:ChunkType a owl:Class , gufo:Type ;
+    gufo:categorizes png:Chunk ;
+    rdfs:label "chunk type"@en ;
+    skos:definition "A higher-order type whose instances are the chunk classes. Each instance is also a subclass of png:Chunk."@en ;
+    rdfs:comment "Powertype. Stereotype: gufo:Type only. Not an endurant class. Instances are the punned chunk classes."@en ;
+    cov:clauseNumber "x4-8-2-chunk-types" .
+
+png:CriticalChunk a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf png:Chunk ;
+    owl:disjointWith png:AncillaryChunk ;
+    rdfs:label "critical chunk"@en ;
+    skos:definition "A chunk whose type code marks it as required for decoding the image. A decoder cannot skip it."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "x11-2-critical-chunks" .
+
+png:AncillaryChunk a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf png:Chunk ;
+    rdfs:label "ancillary chunk"@en ;
+    skos:definition "A chunk whose type code marks it as additional to the critical image data."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "x4-7-additional-information" ;
+    cov:clauseNumber "x11-3-ancillary-chunks" .
+
+png:PublicChunk a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf png:Chunk ;
+    owl:disjointWith png:PrivateChunk ;
+    rdfs:label "public chunk"@en ;
+    skos:definition "A chunk whose type code has the public case bit clear. The bit is the case of the second byte, not a second publication."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "x5-4-chunk-naming-conventions" .
+
+png:PrivateChunk a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf png:Chunk ;
+    rdfs:label "private-bit chunk"@en ;
+    skos:definition "A chunk whose type code has the private case bit set. A type code defined in this recommendation can still have that bit set."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind. The animation control codes are this case."@en ;
+    cov:clauseNumber "x5-7-3-defining-private-chunks" .
+
+png:SafeToCopyChunk a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf png:Chunk ;
+    owl:disjointWith png:UnsafeToCopyChunk ;
+    rdfs:label "safe-to-copy chunk"@en ;
+    skos:definition "A chunk whose type code has the safe-to-copy case bit set, so an editor may copy it without understanding the data."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "x5-4-chunk-naming-conventions" .
+
+png:UnsafeToCopyChunk a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf png:Chunk ;
+    rdfs:label "unsafe-to-copy chunk"@en ;
+    skos:definition "A chunk whose type code has the safe-to-copy case bit clear. An editor that does not understand it does not copy it across a change to critical data."@en ;
+    rdfs:comment "Particular: object, through png:Chunk. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "x5-4-chunk-naming-conventions" .
+
+# ---------------------------------------------------------------------------
+# Images. Three stages, different objects.
+# ---------------------------------------------------------------------------
+
+png:ReferenceImage a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    owl:disjointWith png:PngImage , png:DeliveredImage ;
+    rdfs:label "reference image"@en ;
+    skos:definition "The image an encoder takes as the source to be represented. It is not the sample array stored in the datastream."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind."@en ;
+    cov:clauseNumber "4Concepts.Sourceimage" .
+
+png:PngImage a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ,
+        [ a owl:Restriction ;
+          owl:onProperty png:hasColorType ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass png:ColorType ] ;
+    owl:disjointWith png:DeliveredImage ;
+    rdfs:label "PNG image"@en ;
+    skos:definition "The sample array after the reference image has been reduced to a PNG color type, sample depth, and optional alpha."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind."@en ;
+    cov:clauseNumber "x4-4-reference-image-to-png-image-transformation" ;
+    cov:clauseNumber "x4-5-png-image" .
+
+png:DeliveredImage a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "delivered image"@en ;
+    skos:definition "The image a decoder presents after reconstructing samples from the datastream. It is not the stored PNG image."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind."@en ;
+    cov:clauseNumber "x13-png-decoders-and-viewers" .
+
+png:IndexedImage a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf png:PngImage ,
+        [ a owl:Restriction ;
+          owl:onProperty png:hasColorType ;
+          owl:hasValue png:indexedColor ] ;
+    rdfs:label "indexed PNG image"@en ;
+    skos:definition "A PNG image whose samples are indices into a palette."@en ;
+    rdfs:comment "Particular: object, through png:PngImage. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "x4-4-2-indexing" .
+
+png:Scanline a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "scanline"@en ;
+    skos:definition "One row of samples of a PNG image, before or after filtering."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. Byte serialization of the row is recorded, not a second class."@en ;
+    cov:clauseNumber "x4-6-2-scanline-serialization" ;
+    cov:clauseNumber "x7-2-scanlines" .
+
+# ---------------------------------------------------------------------------
+# Closed codes
+# ---------------------------------------------------------------------------
+
+png:ColorType a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( png:greyscale png:truecolor png:indexedColor png:greyscaleAlpha png:truecolorAlpha )
+    ] ;
+    rdfs:label "color type"@en ;
+    skos:definition "One of the five sample layouts this recommendation defines. Codes outside that set are not color types."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Closed enumeration."@en ;
+    cov:clauseNumber "x4-3-color-spaces" ;
+    cov:clauseNumber "x6-1-color-types-and-values" .
+
+png:greyscale a owl:NamedIndividual , png:ColorType ;
+    rdfs:label "greyscale"@en .
+png:truecolor a owl:NamedIndividual , png:ColorType ;
+    rdfs:label "truecolor"@en .
+png:indexedColor a owl:NamedIndividual , png:ColorType ;
+    rdfs:label "indexed color"@en .
+png:greyscaleAlpha a owl:NamedIndividual , png:ColorType ;
+    rdfs:label "greyscale with alpha"@en .
+png:truecolorAlpha a owl:NamedIndividual , png:ColorType ;
+    rdfs:label "truecolor with alpha"@en .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( png:greyscale png:truecolor png:indexedColor png:greyscaleAlpha png:truecolorAlpha ) .
+
+png:InterlaceMethod a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( png:noInterlace png:adam7 ) ] ;
+    rdfs:label "interlace method"@en ;
+    skos:definition "Either no interlacing, or the seven-pass Adam7 pattern. The pass arithmetic is not this class."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "x8-1-interlace-methods" .
+
+png:noInterlace a owl:NamedIndividual , png:InterlaceMethod ;
+    rdfs:label "no interlace"@en .
+png:adam7 a owl:NamedIndividual , png:InterlaceMethod ;
+    rdfs:label "Adam7"@en .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( png:noInterlace png:adam7 ) .
+
+png:FilterMethod a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( png:adaptiveFiltering ) ] ;
+    rdfs:label "filter method"@en ;
+    skos:definition "The method that selects a filter type per scanline. Method 0 is the only method defined here."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "x9-1-filter-methods-and-filter-types" .
+
+png:adaptiveFiltering a owl:NamedIndividual , png:FilterMethod ;
+    rdfs:label "adaptive filter method 0"@en .
+
+png:FilterType a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( png:filterNone png:filterSub png:filterUp png:filterAverage png:filterPaeth )
+    ] ;
+    rdfs:label "filter type"@en ;
+    skos:definition "One of the five predictors method 0 may apply to a scanline. The predictor arithmetic is not this class."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "x4-6-3-filtering" ;
+    cov:clauseNumber "x7-3-filtering" ;
+    cov:clauseNumber "x9-2-filter-types-for-filter-method-0" .
+
+png:filterNone a owl:NamedIndividual , png:FilterType ;
+    rdfs:label "None filter"@en .
+png:filterSub a owl:NamedIndividual , png:FilterType ;
+    rdfs:label "Sub filter"@en .
+png:filterUp a owl:NamedIndividual , png:FilterType ;
+    rdfs:label "Up filter"@en .
+png:filterAverage a owl:NamedIndividual , png:FilterType ;
+    rdfs:label "Average filter"@en .
+png:filterPaeth a owl:NamedIndividual , png:FilterType ;
+    rdfs:label "Paeth filter"@en .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( png:filterNone png:filterSub png:filterUp png:filterAverage png:filterPaeth ) .
+
+png:CompressionMethod a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( png:deflateCompression ) ] ;
+    rdfs:label "compression method"@en ;
+    skos:definition "The method that compresses the filtered scanline sequence. Only deflate, inside a zlib wrapper, is defined."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The deflate bitstream is RFC 1951 and is not re-axiomatized."@en ;
+    cov:clauseNumber "x4-6-4-compression" ;
+    cov:clauseNumber "x10-1-compression-method-0" .
+
+png:deflateCompression a owl:NamedIndividual , png:CompressionMethod ;
+    rdfs:label "deflate compression method 0"@en .
+
+png:ByteOrder a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( png:networkByteOrder ) ] ;
+    rdfs:label "byte order"@en ;
+    skos:definition "The order of bytes in a multi-byte integer. PNG integers use network byte order."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "x7-1-integers-and-byte-order" .
+
+png:networkByteOrder a owl:NamedIndividual , png:ByteOrder ;
+    rdfs:label "network byte order"@en .
+
+png:MediaType a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [ a owl:Class ; owl:oneOf ( png:imagePng png:imageApng ) ] ;
+    rdfs:label "PNG media type"@en ;
+    skos:definition "One of the two media types this recommendation registers: the static image type and the animated image type."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Not an RFC 7303 XML media type."@en ;
+    cov:clauseNumber "A-Media-type" ;
+    cov:clauseNumber "a-2-image-apng" .
+
+png:imagePng a owl:NamedIndividual , png:MediaType ;
+    rdfs:label "image/png"@en .
+png:imageApng a owl:NamedIndividual , png:MediaType ;
+    rdfs:label "image/apng"@en .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( png:imagePng png:imageApng ) .
+
+# ---------------------------------------------------------------------------
+# Qualities
+# ---------------------------------------------------------------------------
+
+png:SampleDepth a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Quality ;
+    rdfs:label "sample depth"@en ;
+    skos:definition "The number of bits used for one sample in a PNG image."@en ;
+    rdfs:comment "Particular: quality. Stereotype: gufo:Kind. Allowed depths are a numeric limit, not a datatype facet."@en ;
+    cov:clauseNumber "x4-4-5-sample-depth-scaling" ;
+    cov:clauseNumber "x13-12-sample-depth-rescaling" .
+
+png:bitDepth a owl:DatatypeProperty ;
+    rdfs:subPropertyOf gufo:hasQualityValue ;
+    rdfs:domain png:SampleDepth ;
+    rdfs:range xsd:positiveInteger ;
+    rdfs:label "bit depth"@en ;
+    skos:definition "The integer magnitude of a sample depth."@en ;
+    cov:clauseNumber "x4-4-5-sample-depth-scaling" .
+
+png:AlphaSample a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Quality ;
+    rdfs:label "alpha sample"@en ;
+    skos:definition "A sample that records opacity separately from color. It inheres in a PNG image that uses an alpha layout."@en ;
+    rdfs:comment "Particular: quality. Stereotype: gufo:Kind."@en ;
+    cov:clauseNumber "x6-2-alpha-representation" ;
+    cov:clauseNumber "x13-16-alpha-channel-processing" .
+
+png:alphaValue a owl:DatatypeProperty ;
+    rdfs:subPropertyOf gufo:hasQualityValue ;
+    rdfs:domain png:AlphaSample ;
+    rdfs:range xsd:nonNegativeInteger ;
+    rdfs:label "alpha value"@en ;
+    skos:definition "The integer magnitude of an alpha sample."@en ;
+    cov:clauseNumber "x6-2-alpha-representation" .
+
+png:PixelDimension a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Quality ;
+    rdfs:label "pixel dimension"@en ;
+    skos:definition "A sample count along one axis of a PNG image. The upper bound is a numeric limit, not a datatype facet."@en ;
+    rdfs:comment "Particular: quality. Stereotype: gufo:Kind."@en ;
+    cov:clauseNumber "x13-6-pixel-dimensions" .
+
+png:sampleCount a owl:DatatypeProperty ;
+    rdfs:subPropertyOf gufo:hasQualityValue ;
+    rdfs:domain png:PixelDimension ;
+    rdfs:range xsd:positiveInteger ;
+    rdfs:label "sample count"@en ;
+    skos:definition "The integer magnitude of a pixel dimension."@en ;
+    cov:clauseNumber "x13-6-pixel-dimensions" .
+
+png:ImageWidth a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf png:PixelDimension ;
+    owl:disjointWith png:ImageHeight ;
+    rdfs:label "image width"@en ;
+    skos:definition "The pixel dimension along a scanline."@en ;
+    rdfs:comment "Particular: quality, through png:PixelDimension. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "x11-2-1-ihdr-image-header" .
+
+png:ImageHeight a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf png:PixelDimension ;
+    rdfs:label "image height"@en ;
+    skos:definition "The pixel dimension across scanlines."@en ;
+    rdfs:comment "Particular: quality, through png:PixelDimension. Stereotype: gufo:SubKind."@en ;
+    cov:clauseNumber "x11-2-1-ihdr-image-header" .
+
+png:ChunkChecksum a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Quality ;
+    rdfs:label "chunk checksum"@en ;
+    skos:definition "The checksum value carried in a chunk. The register update that computes it is a byte polynomial and is not this quality."@en ;
+    rdfs:comment "Particular: quality. Stereotype: gufo:Kind."@en ;
+    cov:clauseNumber "x5-3-chunk-layout" .
+
+png:checksumBits a owl:DatatypeProperty ;
+    rdfs:subPropertyOf gufo:hasQualityValue ;
+    rdfs:domain png:ChunkChecksum ;
+    rdfs:range xsd:nonNegativeInteger ;
+    rdfs:label "checksum bits"@en ;
+    skos:definition "The integer magnitude of a chunk checksum."@en ;
+    cov:clauseNumber "x5-3-chunk-layout" .
+
+png:inheresIn a owl:ObjectProperty ;
+    rdfs:subPropertyOf gufo:inheresIn ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( png:SampleDepth png:AlphaSample png:PixelDimension png:ChunkChecksum png:SequenceNumber png:FrameDelay ) ] ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( png:PngImage png:Chunk png:AnimationFrame ) ] ;
+    rdfs:label "inheres in"@en ;
+    skos:definition "Links a PNG quality to the image, chunk, or frame that bears it."@en ;
+    cov:clauseNumber "x4-5-png-image" .
+
+# ---------------------------------------------------------------------------
+# Events and the objects that run them
+# ---------------------------------------------------------------------------
+
+png:Encoder a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "PNG encoder"@en ;
+    skos:definition "A program or device that writes a PNG datastream from a reference image. The writing is a separate event."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind."@en ;
+    cov:clauseNumber "3Defsandabbrevs" .
+
+png:Decoder a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "PNG decoder"@en ;
+    skos:definition "A program or device that reads a PNG datastream and produces a delivered image. The reading is a separate event."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind."@en ;
+    cov:clauseNumber "3Defsandabbrevs" ;
+    cov:clauseNumber "13Decoders.Errors" .
+
+png:Editor a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "PNG editor"@en ;
+    skos:definition "A program or device that writes a new datastream from an existing one. The edit is a separate event."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind."@en ;
+    cov:clauseNumber "3Defsandabbrevs" ;
+    cov:clauseNumber "x14-2-behavior-of-png-editors" .
+
+png:Encoding a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "PNG encoding"@en ;
+    skos:definition "An event in which an encoder writes a datastream from a reference image."@en ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType."@en ;
+    cov:clauseNumber "x4-6-encoding-the-png-image" .
+
+png:Decoding a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "PNG decoding"@en ;
+    skos:definition "An event in which a decoder reconstructs a delivered image from a datastream."@en ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType."@en ;
+    cov:clauseNumber "x13-png-decoders-and-viewers" .
+
+png:Editing a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "PNG editing"@en ;
+    skos:definition "An event in which an editor writes a modified datastream."@en ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType."@en ;
+    cov:clauseNumber "x14-2-behavior-of-png-editors" .
+
+png:AlphaSeparation a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "alpha separation"@en ;
+    skos:definition "An event in which opacity is stored apart from color samples while a reference image becomes a PNG image."@en ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType."@en ;
+    cov:clauseNumber "x4-4-1-alpha-separation" .
+
+png:RgbMerging a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "RGB merging"@en ;
+    skos:definition "An event in which separate color channels are packed into one truecolor sample layout."@en ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType."@en ;
+    cov:clauseNumber "x4-4-3-rgb-merging" .
+
+png:AlphaCompaction a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "alpha compaction"@en ;
+    skos:definition "An event in which an alpha channel is reduced to a transparency chunk when the image allows that reduction."@en ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType."@en ;
+    cov:clauseNumber "x4-4-4-alpha-compaction" .
+
+# ---------------------------------------------------------------------------
+# Relations
+# ---------------------------------------------------------------------------
+
+png:hasSignature a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain png:Datastream ;
+    rdfs:range png:Signature ;
+    rdfs:label "has signature"@en ;
+    skos:definition "Links a datastream to its one signature."@en ;
+    cov:clauseNumber "3PNGsignature" .
+
+png:hasChunk a owl:ObjectProperty ;
+    rdfs:domain png:Datastream ;
+    rdfs:range png:Chunk ;
+    rdfs:label "has chunk"@en ;
+    skos:definition "Links a datastream to a chunk it contains. The property does not order the chunks."@en ;
+    cov:clauseNumber "x5-3-chunk-layout" .
+
+png:hasColorType a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain png:PngImage ;
+    rdfs:range png:ColorType ;
+    rdfs:label "has color type"@en ;
+    skos:definition "Links a PNG image to its one color type."@en ;
+    cov:clauseNumber "x6-1-color-types-and-values" .
+
+png:hasInterlaceMethod a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain png:PngImage ;
+    rdfs:range png:InterlaceMethod ;
+    rdfs:label "has interlace method"@en ;
+    skos:definition "Links a PNG image to its one interlace method."@en ;
+    cov:clauseNumber "x8-1-interlace-methods" .
+
+png:hasFilterMethod a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain png:PngImage ;
+    rdfs:range png:FilterMethod ;
+    rdfs:label "has filter method"@en ;
+    skos:definition "Links a PNG image to its one filter method."@en ;
+    cov:clauseNumber "x9-1-filter-methods-and-filter-types" .
+
+png:hasCompressionMethod a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain png:Datastream ;
+    rdfs:range png:CompressionMethod ;
+    rdfs:label "has compression method"@en ;
+    skos:definition "Links a datastream to its one compression method."@en ;
+    cov:clauseNumber "x10-1-compression-method-0" .
+
+png:carriesImage a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain png:Datastream ;
+    rdfs:range png:PngImage ;
+    rdfs:label "carries image"@en ;
+    skos:definition "Links a datastream to the PNG image whose samples it stores."@en ;
+    cov:clauseNumber "x5-1-png-datastream" .
+
+png:performs a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( png:Encoder png:Decoder png:Editor ) ] ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( png:Encoding png:Decoding png:Editing ) ] ;
+    rdfs:label "performs"@en ;
+    skos:definition "Links an encoder, decoder, or editor to an event it runs. The object is not the device."@en ;
+    cov:clauseNumber "x4-6-encoding-the-png-image" .

@@ -1,0 +1,113 @@
+@prefix png: <https://hiltonroscoe.com/ns/gufo/png#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix utf8: <https://hiltonroscoe.com/ns/gufo/utf8#> .
+@prefix bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom.
+# T5, same construct. Cited edition "RFC 2119, March 1997, and RFC 8174, May 2017".
+# https://hiltonroscoe.com/ns/gufo/markup#requirement-levels models that same edition
+# string. This module uses markup:RequirementLevel and markup:hasRequirementLevel.
+# It does not declare a second requirement-level class. markup:mustLevel is used
+# only where this recommendation capitalizes SHALL or MUST.
+# The three capitalized sentences are the public-chunk publication rule, the
+# cICP-before-palette rule, and the mDCV-before-palette rule.
+# Chunk order is an expressivity limit: OWL 2 DL has no sequence position.
+# The obligation is the constraint class, not a position axiom.
+
+<https://hiltonroscoe.com/ns/gufo/png#conformance> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/markup#requirement-levels> ;
+    dc:title "gUFO-PNG conformance"@en ;
+    rdfs:comment "Roles, malformed datastreams, and the capitalized obligations. The spine lists the same requirement-level import."@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+png:PngConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "PNG constraint"@en ;
+    skos:definition "A rule of this recommendation. It is the same rule for every datastream. It does not itself obtain or fail."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "x15-1-conformance" .
+
+png:ChunkNamingConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf png:PngConstraint ;
+    rdfs:label "chunk naming constraint"@en ;
+    skos:definition "The rule that a chunk type code is four bytes and that the case of those bytes marks the public, reserved, and safe-to-copy bits."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The case bits are the classes png:PublicChunk, png:PrivateChunk, png:SafeToCopyChunk, and png:UnsafeToCopyChunk."@en ;
+    cov:clauseNumber "x5-4-chunk-naming-conventions" .
+
+png:ChunkOrderingConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf png:PngConstraint ;
+    rdfs:label "chunk ordering constraint"@en ;
+    skos:definition "The rule that chunks of stated types stand in a stated order. OWL 2 DL has no sequence position, so the order is this rule rather than a position number."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    cov:clauseNumber "x5-6-chunk-ordering" ;
+    cov:clauseNumber "x14-3-1-ordering-of-critical-chunks" ;
+    cov:clauseNumber "x14-3-2-ordering-of-ancillary-chunks" .
+
+png:PublicChunkPublicationConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf png:PngConstraint ;
+    rdfs:label "public chunk publication constraint"@en ;
+    skos:definition "The rule that a proposed public chunk type is not used in public software or public datastreams until it has been defined as a public type."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The recommendation capitalizes SHALL for this rule."@en ;
+    cov:clauseNumber "x5-7-2-defining-public-chunks" .
+
+png:CicpPrecedesPalette a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf png:ChunkOrderingConstraint ;
+    rdfs:label "cICP precedes palette"@en ;
+    skos:definition "The rule that a coding-independent code point chunk stands before the palette and the image data. OWL 2 DL cannot place that chunk at a sequence index."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The recommendation capitalizes MUST for this rule."@en ;
+    cov:clauseNumber "x11-3-2-6-cicp-coding-independent-code-points-for-video-signal-type-identification" .
+
+png:MdcvPrecedesPalette a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf png:ChunkOrderingConstraint ;
+    rdfs:label "mDCV precedes palette"@en ;
+    skos:definition "The rule that a mastering-display color volume chunk stands before the palette and the image data. OWL 2 DL cannot place that chunk at a sequence index."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The recommendation capitalizes MUST for this rule."@en ;
+    cov:clauseNumber "x11-3-2-7-mdcv-mastering-display-color-volume" .
+
+png:MalformedDatastream a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    owl:disjointWith png:Datastream ;
+    rdfs:label "malformed datastream"@en ;
+    skos:definition "A situation in which a byte sequence fails a PNG constraint. The byte sequence that fails is not itself this situation."@en ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType."@en ;
+    cov:clauseNumber "x4-10-error-handling" ;
+    cov:clauseNumber "13Decoders.Errors" .
+
+png:ConformantDatastream a owl:Class , gufo:Role ;
+    rdfs:subClassOf png:Datastream ;
+    rdfs:label "conformant datastream"@en ;
+    skos:definition "A PNG datastream in its role of meeting the datastream conformance conditions. The same datastream remains a datastream when that role is not under discussion."@en ;
+    rdfs:comment "Particular: object, through png:Datastream. Stereotype: gufo:Role."@en ;
+    cov:clauseNumber "x15-1-conformance" ;
+    cov:clauseNumber "x15-3-1-conformance-of-png-datastreams" .
+
+png:ConformantEncoder a owl:Class , gufo:Role ;
+    rdfs:subClassOf png:Encoder ;
+    rdfs:label "conformant encoder"@en ;
+    skos:definition "An encoder in its role of meeting the encoder conformance conditions."@en ;
+    rdfs:comment "Particular: object, through png:Encoder. Stereotype: gufo:Role."@en ;
+    cov:clauseNumber "x15-3-2-conformance-of-png-encoders" .
+
+png:ConformantDecoder a owl:Class , gufo:Role ;
+    rdfs:subClassOf png:Decoder ;
+    rdfs:label "conformant decoder"@en ;
+    skos:definition "A decoder in its role of meeting the decoder conformance conditions."@en ;
+    rdfs:comment "Particular: object, through png:Decoder. Stereotype: gufo:Role."@en ;
+    cov:clauseNumber "x15-3-3-conformance-of-png-decoders" .
+
+png:ConformantEditor a owl:Class , gufo:Role ;
+    rdfs:subClassOf png:Editor ;
+    rdfs:label "conformant editor"@en ;
+    skos:definition "An editor in its role of meeting the editor conformance conditions."@en ;
+    rdfs:comment "Particular: object, through png:Editor. Stereotype: gufo:Role."@en ;
+    cov:clauseNumber "x15-3-4-conformance-of-png-editors" .

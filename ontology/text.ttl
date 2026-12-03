@@ -1,0 +1,97 @@
+@prefix png: <https://hiltonroscoe.com/ns/gufo/png#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix utf8: <https://hiltonroscoe.com/ns/gufo/utf8#> .
+@prefix bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any axiom.
+# T5, narrowing. Cited edition "RFC 3629, November 2003". The ontology
+# https://hiltonroscoe.com/ns/gufo/utf8#well-formedness models "RFC 3629, November 2003".
+# The strings match. png:NullFreeUtf8Text is a subclass of utf8:WellFormedUtf8Sequence.
+# This module does not declare a second UTF-8 encoding form. A zero octet is
+# excluded by png:NoZeroByteConstraint. That exclusion is not a datatype facet,
+# and the recommendation states it in lowercase, so the constraint has no
+# markup:mustLevel.
+# T2. Cited edition "RFC 5646, September 2009" (the BCP 47 entry). Modeled
+# edition on https://hiltonroscoe.com/ns/gufo/bcp47# is
+# "RFC 5646 (September 2009) and RFC 4647 (September 2006)". The strings differ.
+# Not an import. png:LanguageTag is not a subclass of bcp47:LanguageTag.
+# The alignment is ontology/alignment.ttl. An empty language tag is the absence
+# of png:hasLanguageTag, not a png:LanguageTag.
+# T4. tEXt and zTXt keywords are ISO/IEC 8859-1:1998. png:TextKeyword is a
+# keyword occurrence in a PNG chunk, not a class of that character set.
+# The printable range and the length of 1 to 79 octets are numeric limits,
+# not datatype facets. No character-set ontology is imported.
+
+<https://hiltonroscoe.com/ns/gufo/png#text> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/utf8#well-formedness> ;
+    dc:title "gUFO-PNG text chunks"@en ;
+    rdfs:comment "Text keywords, language tags, and null-free UTF-8. The spine lists the same UTF-8 import so the gate closure includes it. This module does not import BCP 47."@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+png:TextKeyword a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith png:LanguageTag ;
+    rdfs:label "text keyword"@en ;
+    skos:definition "A keyword occurrence in a text chunk. In a Latin-1 text chunk the octets are ISO/IEC 8859-1. The character set itself is the citation png:iso8859, not this class."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Length 1 to 79 is a numeric limit, not a datatype facet."@en ;
+    cov:clauseNumber "x11-3-3-1-keywords-and-text-strings" .
+
+png:LanguageTag a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith png:NullFreeUtf8Text ;
+    rdfs:label "language tag"@en ;
+    skos:definition "A BCP 47 language tag carried by an international text chunk when the tag is present. An empty tag means the language is unspecified, which is the absence of png:hasLanguageTag."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Same idea as bcp47:LanguageTag, aligned in ontology/alignment.ttl, not a subclass. IANA registry membership is not a second class."@en ;
+    cov:clauseNumber "x11-3-3-4-itxt-international-textual-data" .
+
+png:NullFreeUtf8Text a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf utf8:WellFormedUtf8Sequence , gufo:AbstractIndividual ;
+    rdfs:label "null-free UTF-8 text"@en ;
+    skos:definition "A well-formed UTF-8 sequence that contains no zero octet. International text and a translated keyword are this kind of sequence."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Narrows utf8:WellFormedUtf8Sequence. Does not declare another encoding form."@en ;
+    cov:clauseNumber "x11-3-3-4-itxt-international-textual-data" .
+
+png:NoZeroByteConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "no zero byte"@en ;
+    skos:definition "The rule that international text and a translated keyword contain no zero octet. The recommendation states that exclusion in lowercase, so this rule has no BCP 14 level."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The octet test is not a datatype facet."@en ;
+    cov:clauseNumber "x11-3-3-4-itxt-international-textual-data" .
+
+png:hasKeyword a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( png:TextChunk png:ZtxtChunk png:ItxtChunk ) ] ;
+    rdfs:range png:TextKeyword ;
+    rdfs:label "has keyword"@en ;
+    skos:definition "Links a text chunk to a keyword occurrence it carries."@en ;
+    cov:clauseNumber "x11-3-3-1-keywords-and-text-strings" .
+
+png:hasLanguageTag a owl:ObjectProperty ;
+    rdfs:domain png:ItxtChunk ;
+    rdfs:range png:LanguageTag ;
+    rdfs:label "has language tag"@en ;
+    skos:definition "Links an international text chunk to a language tag when one is present. Absence of the property is an unspecified language."@en ;
+    cov:clauseNumber "x11-3-3-4-itxt-international-textual-data" .
+
+png:hasUtf8Text a owl:ObjectProperty ;
+    rdfs:domain png:ItxtChunk ;
+    rdfs:range png:NullFreeUtf8Text ;
+    rdfs:label "has UTF-8 text"@en ;
+    skos:definition "Links an international text chunk to its null-free UTF-8 text."@en ;
+    cov:clauseNumber "x11-3-3-4-itxt-international-textual-data" .
+
+png:hasTranslatedKeyword a owl:ObjectProperty ;
+    rdfs:domain png:ItxtChunk ;
+    rdfs:range png:NullFreeUtf8Text ;
+    rdfs:label "has translated keyword"@en ;
+    skos:definition "Links an international text chunk to the translated keyword, which is null-free UTF-8."@en ;
+    cov:clauseNumber "x11-3-3-4-itxt-international-textual-data" .

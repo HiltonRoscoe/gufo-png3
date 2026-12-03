@@ -1,0 +1,11 @@
+{
+  "title": "PNG Third Edition",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "chunks": "chunks.ttl",
+    "text": "text.ttl",
+    "animation": "animation.ttl",
+    "conformance": "conformance.ttl",
+    "alignment": "alignment.ttl"
+  }
+}

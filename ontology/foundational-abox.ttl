@@ -1,0 +1,86 @@
+@prefix png: <https://hiltonroscoe.com/ns/gufo/png#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix utf8: <https://hiltonroscoe.com/ns/gufo/utf8#> .
+@prefix bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/png#abox> a owl:Ontology ;
+    dc:title "gUFO-PNG examples"@en ;
+    rdfs:comment "One static truecolor datastream. It is not indexed, not animated, and it carries one signature, one header, one image-data chunk, and one trailer. Property declarations below repeat the spine so this file is OWL 2 DL when loaded on its own. They are the same properties."@en .
+
+png:performs a owl:ObjectProperty .
+png:hasSignature a owl:ObjectProperty .
+png:hasChunk a owl:ObjectProperty .
+png:carriesImage a owl:ObjectProperty .
+png:hasColorType a owl:ObjectProperty .
+png:hasInterlaceMethod a owl:ObjectProperty .
+png:hasFilterMethod a owl:ObjectProperty .
+png:inheresIn a owl:ObjectProperty .
+png:bitDepth a owl:DatatypeProperty .
+markup:defines a owl:ObjectProperty .
+markup:hasRequirementLevel a owl:ObjectProperty .
+
+png:thirdEdition a png:PngSpecification , markup:HostSpecification ;
+    markup:defines png:pngLanguage ;
+    rdfs:label "PNG Third Edition"@en .
+
+png:pngLanguage a png:PngLanguage ;
+    rdfs:label "PNG language of the Third Edition"@en .
+
+png:sampleEncoder a png:Encoder , png:ConformantEncoder ;
+    png:performs png:sampleEncoding ;
+    rdfs:label "sample encoder"@en .
+
+png:sampleEncoding a png:Encoding ;
+    rdfs:label "sample encoding"@en .
+
+png:sampleDatastream a png:StaticDatastream , png:ConformantDatastream ;
+    png:hasSignature png:sampleSignature ;
+    png:hasChunk png:sampleIhdr , png:sampleIdat , png:sampleIend ;
+    png:carriesImage png:sampleImage ;
+    rdfs:label "sample static datastream"@en .
+
+png:sampleSignature a png:Signature ;
+    rdfs:label "sample signature"@en .
+
+png:sampleIhdr a png:IhdrChunk ;
+    rdfs:label "sample IHDR"@en .
+
+png:sampleIdat a png:IdatChunk ;
+    rdfs:label "sample IDAT"@en .
+
+png:sampleIend a png:IendChunk ;
+    rdfs:label "sample IEND"@en .
+
+png:sampleImage a png:PngImage ;
+    png:hasColorType png:truecolor ;
+    png:hasInterlaceMethod png:noInterlace ;
+    png:hasFilterMethod png:adaptiveFiltering ;
+    rdfs:label "sample truecolor image"@en .
+
+png:sampleDepth8 a png:SampleDepth ;
+    png:bitDepth "8"^^xsd:positiveInteger ;
+    png:inheresIn png:sampleImage ;
+    rdfs:label "sample depth 8"@en .
+
+png:publicChunkPublicationRule a png:PublicChunkPublicationConstraint ;
+    markup:hasRequirementLevel markup:mustLevel ;
+    rdfs:label "public chunk publication rule"@en .
+
+png:cicpPrecedesPaletteRule a png:CicpPrecedesPalette ;
+    markup:hasRequirementLevel markup:mustLevel ;
+    rdfs:label "cICP precedes palette rule"@en .
+
+png:mdcvPrecedesPaletteRule a png:MdcvPrecedesPalette ;
+    markup:hasRequirementLevel markup:mustLevel ;
+    rdfs:label "mDCV precedes palette rule"@en .
+
+png:noZeroByteRule a png:NoZeroByteConstraint ;
+    rdfs:label "no zero byte rule"@en .

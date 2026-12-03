@@ -1,0 +1,27 @@
+@prefix png: <https://hiltonroscoe.com/ns/gufo/png#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix utf8: <https://hiltonroscoe.com/ns/gufo/utf8#> .
+@prefix bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference row, before the alignment axiom.
+# T2. png:LanguageTag and bcp47:LanguageTag name the same idea.
+# Cited edition "RFC 5646, September 2009".
+# Modeled edition "RFC 5646 (September 2009) and RFC 4647 (September 2006)".
+# The strings differ, so this module does not import https://hiltonroscoe.com/ns/gufo/bcp47#
+# and png:LanguageTag is not a subclass of bcp47:LanguageTag.
+# alignsWith is markup:alignsWith. This module does not declare it.
+
+<https://hiltonroscoe.com/ns/gufo/png#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-PNG alignment"@en ;
+    rdfs:comment "Same-idea links whose edition strings do not match. This module imports markup so markup:alignsWith parses as that property. It does not import BCP 47 and it does not declare alignsWith."@en .
+
+png:LanguageTag markup:alignsWith bcp47:LanguageTag .
