@@ -1,0 +1,93 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix png: <https://hiltonroscoe.com/ns/gufo/png#> .
+
+# Decoder reading of interlaced passes. Not part of the reasoned ontology.
+
+<https://hiltonroscoe.com/ns/gufo/png#interlace-read-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "PNG interlace reading Event-B coverage"@en ;
+    rdfs:comment "Clause 13.10. The development is eventb/interlace-read/. Display style stays unresolved."@en .
+
+png:EventB-read-method a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x8-1-interlace-methods" ;
+    ebcov:status "context" ;
+    ebcov:subject png:InterlaceMethod ;
+    ebcov:rodinComponent "PngInterlace.buc" ;
+    ebcov:rodinElement "methods" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/png#InterlaceMethod; class: Transition; claim: partition of InterlaceMethod by noInterlace and adam7. Reading interlaced images uses the same two individuals. No reserved code is added."@en ;
+    rdfs:label "read method partition Event-B coverage"@en .
+
+png:EventB-read-pass a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x13-10-interlacing-and-progressive-display" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "PngInterlace.buc" ;
+    ebcov:rodinElement "Pass" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: Pass is pass1 through pass7. The leaf names no pass class. The seven constants are machine state and are not members of png:InterlaceMethod."@en ;
+    rdfs:label "read pass set Event-B coverage"@en .
+
+png:EventB-read-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x13-10-interlacing-and-progressive-display" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "PngInterlace.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is pending or placed. Machine state for placement of received passes. Not a gUFO class and not png:DeliveredImage."@en ;
+    rdfs:label "placement phase Event-B coverage"@en .
+
+png:EventB-place a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x13-10-interlacing-and-progressive-display" ;
+    ebcov:clauseNumber "x8-1-interlace-methods" ;
+    ebcov:status "machine" ;
+    ebcov:subject png:InterlaceMethod ;
+    ebcov:rodinComponent "InterlaceRead.bum" ;
+    ebcov:rodinElement "place" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "method∈InterlaceMethod" ;
+    ebcov:action "phase ≔ placed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Decoding; carrier: https://hiltonroscoe.com/ns/gufo/png#InterlaceMethod; class: Transition; claim: phase=pending and method∈InterlaceMethod, then phase ≔ placed. A decoder reads method 0 and Adam7. A reserved method code has no event. This after-state is placement of passes, which is not the reconstructed-scanline after-state. png:Decoder is the device, not this event."@en ;
+    rdfs:label "place Event-B coverage"@en .
+
+png:EventB-place-null a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x8-1-interlace-methods" ;
+    ebcov:clauseNumber "x13-10-interlacing-and-progressive-display" ;
+    ebcov:status "refinement" ;
+    ebcov:subject png:noInterlace ;
+    ebcov:rodinComponent "InterlaceRead_passes.bum" ;
+    ebcov:rodinElement "place_null" ;
+    ebcov:refines "place" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "method∈InterlaceMethod" ;
+    ebcov:guard "method=noInterlace" ;
+    ebcov:action "phase ≔ placed" ;
+    ebcov:action "placedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Decoding; carrier: https://hiltonroscoe.com/ns/gufo/png#noInterlace; class: Transition; claim: phase=pending and method=noInterlace, then phase ≔ placed and placedFlag ≔ TRUE. Method 0 places one reduced image."@en ;
+    rdfs:label "place method 0 Event-B coverage"@en .
+
+png:EventB-place-adam7 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x13-10-interlacing-and-progressive-display" ;
+    ebcov:clauseNumber "x8-1-interlace-methods" ;
+    ebcov:status "refinement" ;
+    ebcov:subject png:adam7 ;
+    ebcov:rodinComponent "InterlaceRead_passes.bum" ;
+    ebcov:rodinElement "place_adam7" ;
+    ebcov:refines "place" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "method∈InterlaceMethod" ;
+    ebcov:guard "method=adam7" ;
+    ebcov:guard "pass∈Pass" ;
+    ebcov:guard "emptyPass∈BOOL" ;
+    ebcov:action "phase ≔ placed" ;
+    ebcov:action "placedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Decoding; carrier: https://hiltonroscoe.com/ns/gufo/png#adam7; class: Transition; claim: phase=pending and method=adam7 and pass∈Pass and emptyPass∈BOOL, then phase ≔ placed and placedFlag ≔ TRUE. A decoder places each of the seven passes. An empty pass does not disable placement, and it contributes no filter-type byte. The coordinate loop is the recorded formula."@en ;
+    rdfs:label "place Adam7 Event-B coverage"@en .
+
+png:EventB-place-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x13-10-interlacing-and-progressive-display" ;
+    ebcov:status "refinement" ;
+    ebcov:subject png:InterlaceMethod ;
+    ebcov:rodinComponent "InterlaceRead_passes.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Decoding; carrier: https://hiltonroscoe.com/ns/gufo/png#InterlaceMethod; class: Transition; claim: phase=placed exactly when placedFlag is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "placement gluing invariant"@en .

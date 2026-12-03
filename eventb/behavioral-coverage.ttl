@@ -1,0 +1,207 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix png: <https://hiltonroscoe.com/ns/gufo/png#> .
+
+# Sentences from decoding, filtering, and interlacing that stay out of a machine.
+# Not part of the reasoned ontology. The spine does not import this document.
+
+<https://hiltonroscoe.com/ns/gufo/png#behavioral-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "PNG decoding, filtering, and interlacing Event-B notes"@en ;
+    rdfs:comment "Formulas the Event-B fragment cannot state, choices with no single after-state, and classes that stay in the ontology. Machine rows live beside each development."@en .
+
+png:EventB-filter-enum a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-2-filter-types-for-filter-method-0" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject png:FilterType ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/png#FilterType; class: Classification; claim: equivalent to the five individuals filterNone, filterSub, filterUp, filterAverage, and filterPaeth. The closed enumeration stays an OWL oneOf. The reconstruction machine copies those individuals and does not restate the class axiom."@en ;
+    rdfs:label "filter type enumeration Event-B coverage"@en .
+
+png:EventB-filter-method-enum a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-1-filter-methods-and-filter-types" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject png:FilterMethod ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/png#FilterMethod; class: Classification; claim: equivalent to adaptiveFiltering, and png:hasFilterMethod is functional. One method for every reduced image of an interlaced image is that functional link. The machines guard on the same individual."@en ;
+    rdfs:label "filter method enumeration Event-B coverage"@en .
+
+png:EventB-interlace-enum a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x8-1-interlace-methods" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject png:InterlaceMethod ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/png#InterlaceMethod; class: Classification; claim: equivalent to noInterlace and adam7, and png:hasInterlaceMethod is functional. The pass machines copy those two individuals. The class axiom stays in the spine."@en ;
+    rdfs:label "interlace method enumeration Event-B coverage"@en .
+
+png:EventB-compression-enum a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x10-1-compression-method-0" ;
+    ebcov:clauseNumber "x4-6-4-compression" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject png:CompressionMethod ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/png#CompressionMethod; class: Classification; claim: equivalent to deflateCompression, and png:hasCompressionMethod is functional. The method code is not a phase. The deflate bitstream is a separate sentence."@en ;
+    rdfs:label "compression method enumeration Event-B coverage"@en .
+
+png:EventB-signature-disjoint a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3PNGsignature" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject png:Signature ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/png#Signature; class: Classification; claim: png:Signature is disjoint from png:Chunk. The eight-byte prefix is not a chunk. The byte codes are a separate sentence."@en ;
+    rdfs:label "signature disjoint Event-B coverage"@en .
+
+png:EventB-malformed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x4-10-error-handling" ;
+    ebcov:clauseNumber "13Decoders.Errors" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject png:MalformedDatastream ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/png#MalformedDatastream; class: Classification; claim: subclass of a violation situation and disjoint from png:Datastream. A failure situation is not a phase. The admission machine does not reclassify it."@en ;
+    rdfs:label "malformed situation Event-B coverage"@en .
+
+png:EventB-decoder-object a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x13-png-decoders-and-viewers" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject png:Decoder ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Decoding; carrier: https://hiltonroscoe.com/ns/gufo/png#Decoder; class: Classification; claim: png:Decoder is a device and png:Decoding is the event a device performs. The machines do not identify the device with the event."@en ;
+    rdfs:label "decoder and decoding Event-B coverage"@en .
+
+png:EventB-pixel-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x7-2-scanlines" ;
+    ebcov:clauseNumber "x8-1-interlace-methods" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject png:Scanline ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/png#Scanline; class: Shape; claim: pixels sit left to right and scanlines sit top to bottom. That order produces no new value. Sample packing width is a separate formula."@en ;
+    rdfs:label "scanline order Event-B coverage"@en .
+
+png:EventB-chunk-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x5-3-chunk-layout" ;
+    ebcov:clauseNumber "x5-6-chunk-ordering" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject png:Chunk ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/png#Chunk; class: Shape; claim: a datastream is a signature followed by chunks. png:hasChunk does not order the chunks. The order produces no value the fragment can assign."@en ;
+    rdfs:label "chunk order Event-B coverage"@en .
+
+png:EventB-recon-none a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-2-filter-types-for-filter-method-0" ;
+    ebcov:status "recorded" ;
+    ebcov:subject png:filterNone ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Decoding; carrier: https://hiltonroscoe.com/ns/gufo/png#filterNone; class: Transition; claim: a filtered byte, then the same byte as the reconstructed byte. The formula is rejected: this family's Event-B fragment has no integer operators. reconstruct_none records that type None was reconstructed and does not copy the byte."@en ;
+    rdfs:label "None byte formula Event-B coverage"@en .
+
+png:EventB-recon-sub a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-2-filter-types-for-filter-method-0" ;
+    ebcov:status "recorded" ;
+    ebcov:subject png:filterSub ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Decoding; carrier: https://hiltonroscoe.com/ns/gufo/png#filterSub; class: Transition; claim: a filtered byte and the reconstructed byte to its left, then their sum. The formula is rejected: this family's Event-B fragment has no integer operators. reconstruct_sub does not add the bytes."@en ;
+    rdfs:label "Sub byte formula Event-B coverage"@en .
+
+png:EventB-recon-up a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-2-filter-types-for-filter-method-0" ;
+    ebcov:status "recorded" ;
+    ebcov:subject png:filterUp ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Decoding; carrier: https://hiltonroscoe.com/ns/gufo/png#filterUp; class: Transition; claim: a filtered byte and the reconstructed byte above, then their sum. The formula is rejected: this family's Event-B fragment has no integer operators. reconstruct_up stores the line and does not add the bytes."@en ;
+    rdfs:label "Up byte formula Event-B coverage"@en .
+
+png:EventB-recon-average a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-3-filter-type-3-average" ;
+    ebcov:status "recorded" ;
+    ebcov:subject png:filterAverage ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Decoding; carrier: https://hiltonroscoe.com/ns/gufo/png#filterAverage; class: Transition; claim: a filtered byte and the two neighbour bytes, then the filtered byte plus the floor of their half-sum. The formula is rejected: this family's Event-B fragment has no integer operators. The sum is at least nine bits in the edition, which this fragment cannot state."@en ;
+    rdfs:label "Average byte formula Event-B coverage"@en .
+
+png:EventB-recon-paeth a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-4-filter-type-4-paeth" ;
+    ebcov:status "recorded" ;
+    ebcov:subject png:filterPaeth ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Decoding; carrier: https://hiltonroscoe.com/ns/gufo/png#filterPaeth; class: Transition; claim: a filtered byte and the three neighbour bytes, then the filtered byte plus the Paeth predictor. The formula is rejected: this family's Event-B fragment has no integer operators. The cited predictor article is not an imported class."@en ;
+    rdfs:label "Paeth byte formula Event-B coverage"@en .
+
+png:EventB-modulo a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-2-filter-types-for-filter-method-0" ;
+    ebcov:status "recorded" ;
+    ebcov:subject png:FilterType ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Decoding; carrier: https://hiltonroscoe.com/ns/gufo/png#FilterType; class: Transition; claim: each filter sum, then the same sum modulo 256. The formula is rejected: this family's Event-B fragment has no integer operators. Inputs and outputs fit in a byte only by that arithmetic, which the machines do not compute."@en ;
+    rdfs:label "modulo 256 Event-B coverage"@en .
+
+png:EventB-zero-neighbour a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-2-filter-types-for-filter-method-0" ;
+    ebcov:status "recorded" ;
+    ebcov:subject png:Scanline ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Decoding; carrier: https://hiltonroscoe.com/ns/gufo/png#Scanline; class: Transition; claim: a missing left-hand byte or a missing prior scanline, then the zero byte. The formula is rejected: this family's Event-B fragment has no integer operators. The first scanline of a reduced image is that case. priorLine starts absent and becomes stored, and the zero value itself is not assigned."@en ;
+    rdfs:label "zero neighbour Event-B coverage"@en .
+
+png:EventB-filter-choice a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x12-7-filter-selection" ;
+    ebcov:clauseNumber "x9-1-filter-methods-and-filter-types" ;
+    ebcov:status "recorded" ;
+    ebcov:subject png:FilterType ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Encoding; carrier: https://hiltonroscoe.com/ns/gufo/png#FilterType; class: Undetermined; claim: unresolved. The edition leaves the choice of filter type for each scanline to the encoder and describes more than one heuristic. apply takes the chosen type as a parameter and does not select it."@en ;
+    rdfs:label "filter selection Event-B coverage"@en .
+
+png:EventB-pass-coordinates a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x4-6-1-pass-extraction" ;
+    ebcov:clauseNumber "x8-1-interlace-methods" ;
+    ebcov:clauseNumber "x13-10-interlacing-and-progressive-display" ;
+    ebcov:status "recorded" ;
+    ebcov:subject png:adam7 ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Encoding; carrier: https://hiltonroscoe.com/ns/gufo/png#adam7; class: Transition; claim: a pass index, then that pass's starting row, starting column, and row and column increments, including the eight-by-eight pattern. The formula is rejected: this family's Event-B fragment has no integer operators. extract_adam7 and place_adam7 are enabled for each of the seven passes and do not compute coordinates."@en ;
+    rdfs:label "Adam7 coordinates Event-B coverage"@en .
+
+png:EventB-display-style a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x13-10-interlacing-and-progressive-display" ;
+    ebcov:status "recorded" ;
+    ebcov:subject png:adam7 ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Decoding; carrier: https://hiltonroscoe.com/ns/gufo/png#adam7; class: Undetermined; claim: unresolved. A viewer may expand each received pixel to a rectangle or paint only the received pixel. The edition gives both and does not choose. place does not pick a display style."@en ;
+    rdfs:label "progressive display Event-B coverage"@en .
+
+png:EventB-signature-bytes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3PNGsignature" ;
+    ebcov:status "recorded" ;
+    ebcov:subject png:Signature ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/png#Signature; class: Transition; claim: the first eight bytes, then the eight hexadecimal codes that identify a PNG datastream. The formula is rejected: this family's Event-B fragment has no integer literals. png:Signature stays the prefix class and is not given a second byte class."@en ;
+    rdfs:label "signature bytes Event-B coverage"@en .
+
+png:EventB-signature-accept a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3PNGsignature" ;
+    ebcov:clauseNumber "x13-2-error-checking" ;
+    ebcov:status "recorded" ;
+    ebcov:subject png:Signature ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Decoding; carrier: https://hiltonroscoe.com/ns/gufo/png#Signature; class: Transition; claim: the eight bytes are the signature, then the remainder is admitted as a PNG datastream. Two machine rows already formalize other after-states of this event, reconstructed scanlines and placed passes, so this after-state is not forced into either machine. The eight codes are the previous sentence."@en ;
+    rdfs:label "signature admission Event-B coverage"@en .
+
+png:EventB-inflate a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x13-8-decompression" ;
+    ebcov:clauseNumber "x10-1-compression-method-0" ;
+    ebcov:clauseNumber "x4-6-4-compression" ;
+    ebcov:status "recorded" ;
+    ebcov:subject png:deflateCompression ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Decoding; carrier: https://hiltonroscoe.com/ns/gufo/png#deflateCompression; class: Transition; claim: method 0 bytes, then the filtered scanline sequence. Two machine rows already formalize other after-states of this event, reconstructed scanlines and placed passes, so inflation is not a third machine. The bitstream that produces those bytes is the next sentence."@en ;
+    rdfs:label "inflation after-state Event-B coverage"@en .
+
+png:EventB-zlib a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x10-1-compression-method-0" ;
+    ebcov:clauseNumber "x13-8-decompression" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported. The zlib wrapper and the deflate blocks, including window size and the absence of a preset dictionary, are RFC 1950 and RFC 1951. The closure of https://hiltonroscoe.com/ns/gufo/png# is that document, http://purl.org/nemo/gufo#, https://hiltonroscoe.com/ns/gufo/markup#, https://hiltonroscoe.com/ns/gufo/markup#requirement-levels, and https://hiltonroscoe.com/ns/gufo/utf8#well-formedness. None of those documents declares a zlib carrier. png:deflateCompression stays the method individual."@en ;
+    rdfs:label "zlib bitstream Event-B coverage"@en .
+
+png:EventB-idat-boundary a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x13-8-decompression" ;
+    ebcov:clauseNumber "x11-2-3-idat-image-data" ;
+    ebcov:status "recorded" ;
+    ebcov:subject png:Scanline ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Decoding; carrier: https://hiltonroscoe.com/ns/gufo/png#Scanline; class: Transition; claim: an IDAT boundary, then the same decompression phase, because the boundary is not a scanline boundary. Two machine rows already formalize other after-states of this event, so this sentence is not a third machine. A deflate block is the zlib carrier, which is not imported."@en ;
+    rdfs:label "IDAT boundary Event-B coverage"@en .
+
+png:EventB-recovery a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x4-10-error-handling" ;
+    ebcov:clauseNumber "13Decoders.Errors" ;
+    ebcov:status "recorded" ;
+    ebcov:subject png:MalformedDatastream ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/png#MalformedDatastream; class: Undetermined; claim: unresolved. The edition says to recover when possible and otherwise fail gracefully, and it does not choose one after-state. admit is enabled only for an acceptable case and does not choose the recovery."@en ;
+    rdfs:label "error recovery Event-B coverage"@en .
+
+png:EventB-sample-packing a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x7-2-scanlines" ;
+    ebcov:status "recorded" ;
+    ebcov:subject png:Scanline ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Decoding; carrier: https://hiltonroscoe.com/ns/gufo/png#Scanline; class: Transition; claim: samples packed at a bit depth, then the byte sequence a filter sees. The formula is rejected: this family's Event-B fragment has no integer or bit operators. png:SampleDepth stays a quality. The filter machines start from that byte sequence and do not pack it."@en ;
+    rdfs:label "sample packing Event-B coverage"@en .

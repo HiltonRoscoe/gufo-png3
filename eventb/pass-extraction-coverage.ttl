@@ -1,0 +1,94 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix png: <https://hiltonroscoe.com/ns/gufo/png#> .
+
+# Encoder pass extraction. Not part of the reasoned ontology.
+
+<https://hiltonroscoe.com/ns/gufo/png#pass-extraction-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "PNG pass extraction Event-B coverage"@en ;
+    rdfs:comment "Clause 8.1 extraction while encoding. The development is eventb/pass-extraction/. Coordinates stay recorded."@en .
+
+png:EventB-pass-method a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x8-1-interlace-methods" ;
+    ebcov:status "context" ;
+    ebcov:subject png:InterlaceMethod ;
+    ebcov:rodinComponent "PngPass.buc" ;
+    ebcov:rodinElement "methods" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/png#InterlaceMethod; class: Transition; claim: partition of InterlaceMethod by noInterlace and adam7. The two constants are the ontology individuals. A reserved method code is not in the set."@en ;
+    rdfs:label "interlace method partition Event-B coverage"@en .
+
+png:EventB-pass-set a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x8-1-interlace-methods" ;
+    ebcov:clauseNumber "x4-6-1-pass-extraction" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "PngPass.buc" ;
+    ebcov:rodinElement "Pass" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: Pass is pass1 through pass7. Adam7 names seven passes. The closure has no pass class, so the seven constants are machine state. They are not members of png:InterlaceMethod."@en ;
+    rdfs:label "Adam7 pass set Event-B coverage"@en .
+
+png:EventB-pass-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x4-6-1-pass-extraction" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "PngPass.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is pending or extracted. Machine state for extraction. Not a gUFO class."@en ;
+    rdfs:label "extraction phase Event-B coverage"@en .
+
+png:EventB-extract a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x8-1-interlace-methods" ;
+    ebcov:clauseNumber "x4-6-1-pass-extraction" ;
+    ebcov:status "machine" ;
+    ebcov:subject png:InterlaceMethod ;
+    ebcov:rodinComponent "PassExtraction.bum" ;
+    ebcov:rodinElement "extract" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "method∈InterlaceMethod" ;
+    ebcov:action "phase ≔ extracted" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Encoding; carrier: https://hiltonroscoe.com/ns/gufo/png#InterlaceMethod; class: Transition; claim: phase=pending and method∈InterlaceMethod, then phase ≔ extracted. Extraction is enabled for method 0 and for Adam7. Any other method code has no event. png:Encoder is the device, not this event. png:hasInterlaceMethod stays functional."@en ;
+    rdfs:label "extract Event-B coverage"@en .
+
+png:EventB-extract-null a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x8-1-interlace-methods" ;
+    ebcov:status "refinement" ;
+    ebcov:subject png:noInterlace ;
+    ebcov:rodinComponent "PassExtraction_passes.bum" ;
+    ebcov:rodinElement "extract_null" ;
+    ebcov:refines "extract" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "method∈InterlaceMethod" ;
+    ebcov:guard "method=noInterlace" ;
+    ebcov:action "phase ≔ extracted" ;
+    ebcov:action "extractedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Encoding; carrier: https://hiltonroscoe.com/ns/gufo/png#noInterlace; class: Transition; claim: phase=pending and method=noInterlace, then phase ≔ extracted and extractedFlag ≔ TRUE. Method 0 extracts one reduced image, in scanline order. The order of pixels inside a scanline is a shape and stays in the ontology."@en ;
+    rdfs:label "extract method 0 Event-B coverage"@en .
+
+png:EventB-extract-adam7 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x8-1-interlace-methods" ;
+    ebcov:clauseNumber "x4-6-1-pass-extraction" ;
+    ebcov:clauseNumber "x13-10-interlacing-and-progressive-display" ;
+    ebcov:status "refinement" ;
+    ebcov:subject png:adam7 ;
+    ebcov:rodinComponent "PassExtraction_passes.bum" ;
+    ebcov:rodinElement "extract_adam7" ;
+    ebcov:refines "extract" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "method∈InterlaceMethod" ;
+    ebcov:guard "method=adam7" ;
+    ebcov:guard "pass∈Pass" ;
+    ebcov:guard "emptyPass∈BOOL" ;
+    ebcov:action "phase ≔ extracted" ;
+    ebcov:action "extractedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Encoding; carrier: https://hiltonroscoe.com/ns/gufo/png#adam7; class: Transition; claim: phase=pending and method=adam7 and pass∈Pass and emptyPass∈BOOL, then phase ≔ extracted and extractedFlag ≔ TRUE. Adam7 extraction is enabled for each of the seven passes. An empty pass does not disable the event. The row and column increments are the recorded formula."@en ;
+    rdfs:label "extract Adam7 Event-B coverage"@en .
+
+png:EventB-extract-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x8-1-interlace-methods" ;
+    ebcov:status "refinement" ;
+    ebcov:subject png:InterlaceMethod ;
+    ebcov:rodinComponent "PassExtraction_passes.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Encoding; carrier: https://hiltonroscoe.com/ns/gufo/png#InterlaceMethod; class: Transition; claim: phase=extracted exactly when extractedFlag is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "extraction gluing invariant"@en .

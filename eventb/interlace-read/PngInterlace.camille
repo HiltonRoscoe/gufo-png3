@@ -1,0 +1,37 @@
+context PngInterlace /* Clause 13.10. InterlaceMethod copies png:noInterlace and png:adam7. Pass and Phase are machine state. Pass is not a third interlace method. */
+
+sets
+  InterlaceMethod /* png:noInterlace and png:adam7 only. */
+  Pass /* The seven Adam7 passes. Not an OWL class. */
+  Phase /* Pending or placed. Not an OWL class. */
+
+constants
+  noInterlace
+  adam7
+  pass1
+  pass2
+  pass3
+  pass4
+  pass5
+  pass6
+  pass7
+  pending
+  placed
+
+axioms
+  @ty_noInterlace noInterlace∈InterlaceMethod
+  @ty_adam7 adam7∈InterlaceMethod
+  @ty_pass1 pass1∈Pass
+  @ty_pass2 pass2∈Pass
+  @ty_pass3 pass3∈Pass
+  @ty_pass4 pass4∈Pass
+  @ty_pass5 pass5∈Pass
+  @ty_pass6 pass6∈Pass
+  @ty_pass7 pass7∈Pass
+  @ty_pending pending∈Phase
+  @ty_placed placed∈Phase
+  @methods partition(InterlaceMethod,{noInterlace},{adam7}) /* The two defined interlace methods. No reserved code. */
+  @passes partition(Pass,{pass1},{pass2},{pass3},{pass4},{pass5},{pass6},{pass7}) /* Adam7 transmits seven passes. */
+  @phases partition(Phase,{pending},{placed}) /* Before the decoder places passes, or after they are placed. */
+
+end

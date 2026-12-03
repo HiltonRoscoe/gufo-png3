@@ -1,0 +1,37 @@
+context PngFilterApply /* Clause 9.1 and 9.2, encoder direction. The same five filter types and the one filter method. Phase is machine state. */
+
+sets
+  FilterType /* png:filterNone, png:filterSub, png:filterUp, png:filterAverage, png:filterPaeth. No sixth type. */
+  FilterMethod /* png:adaptiveFiltering only. */
+  Occupancy /* Empty or nonempty. Not an OWL class. */
+  Phase /* Pending or filtered. Not an OWL class. */
+
+constants
+  filterNone
+  filterSub
+  filterUp
+  filterAverage
+  filterPaeth
+  adaptiveFiltering
+  nonempty
+  empty
+  pending
+  filtered
+
+axioms
+  @ty_filterNone filterNone∈FilterType
+  @ty_filterSub filterSub∈FilterType
+  @ty_filterUp filterUp∈FilterType
+  @ty_filterAverage filterAverage∈FilterType
+  @ty_filterPaeth filterPaeth∈FilterType
+  @ty_adaptive adaptiveFiltering∈FilterMethod
+  @ty_nonempty nonempty∈Occupancy
+  @ty_empty empty∈Occupancy
+  @ty_pending pending∈Phase
+  @ty_filtered filtered∈Phase
+  @filterTypes partition(FilterType,{filterNone},{filterSub},{filterUp},{filterAverage},{filterPaeth}) /* Exactly the five types of filter method 0. */
+  @filterMethods partition(FilterMethod,{adaptiveFiltering}) /* Method 0 is the only defined filter method. */
+  @occupancy partition(Occupancy,{nonempty},{empty}) /* A scanline carries samples, or it does not. */
+  @phases partition(Phase,{pending},{filtered}) /* Before the filter type is applied, or after the scanline is filtered. */
+
+end

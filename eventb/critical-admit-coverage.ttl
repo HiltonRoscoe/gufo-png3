@@ -1,0 +1,72 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix png: <https://hiltonroscoe.com/ns/gufo/png#> .
+
+# Admission when no unknown critical chunk is present.
+# Not part of the reasoned ontology. The conformance document does not
+# import the spine, so this development does not name a spine class.
+
+<https://hiltonroscoe.com/ns/gufo/png#critical-admit-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "PNG critical-chunk admission Event-B coverage"@en ;
+    rdfs:comment "Clause 13.1 and 13.2. The development is eventb/critical-admit/. The situation type stays in the conformance module."@en .
+
+png:EventB-critical-case a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "13Decoders.Errors" ;
+    ebcov:clauseNumber "x13-2-error-checking" ;
+    ebcov:status "context" ;
+    ebcov:subject png:MalformedDatastream ;
+    ebcov:rodinComponent "PngCritical.buc" ;
+    ebcov:rodinElement "ChunkCase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: ChunkCase is acceptable or unknownCritical. The closure of https://hiltonroscoe.com/ns/gufo/png#conformance does not declare the chunk classes, so the two cases are machine state. png:MalformedDatastream stays a situation type and is not a phase."@en ;
+    rdfs:label "critical case Event-B coverage"@en .
+
+png:EventB-critical-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x4-10-error-handling" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "PngCritical.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is pending or admitted. Machine state for the critical-chunk check. Not a gUFO class."@en ;
+    rdfs:label "admission phase Event-B coverage"@en .
+
+png:EventB-admit a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "13Decoders.Errors" ;
+    ebcov:clauseNumber "x13-2-error-checking" ;
+    ebcov:clauseNumber "x4-10-error-handling" ;
+    ebcov:status "machine" ;
+    ebcov:subject png:MalformedDatastream ;
+    ebcov:rodinComponent "CriticalAdmit.bum" ;
+    ebcov:rodinElement "admit" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "chunkCase∈ChunkCase" ;
+    ebcov:guard "chunkCase=acceptable" ;
+    ebcov:action "phase ≔ admitted" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=pending and chunkCase=acceptable, then phase ≔ admitted. Admission is enabled only when the case is acceptable. An unknown critical chunk has no event. An unknown ancillary chunk is not that case. The closure of https://hiltonroscoe.com/ns/gufo/png#conformance does not declare an event class, so the occurrence is not named from outside that closure. How a critical fault is reported remains a separate sentence."@en ;
+    rdfs:label "admit Event-B coverage"@en .
+
+png:EventB-admit-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "13Decoders.Errors" ;
+    ebcov:clauseNumber "x13-2-error-checking" ;
+    ebcov:status "refinement" ;
+    ebcov:subject png:MalformedDatastream ;
+    ebcov:rodinComponent "CriticalAdmit_flag.bum" ;
+    ebcov:rodinElement "admit" ;
+    ebcov:refines "admit" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "chunkCase∈ChunkCase" ;
+    ebcov:guard "chunkCase=acceptable" ;
+    ebcov:action "phase ≔ admitted" ;
+    ebcov:action "admittedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=pending and chunkCase=acceptable, then phase ≔ admitted and admittedFlag ≔ TRUE. The concrete admission records the flag. The acceptable guard is not weakened, and unknownCritical still has no event."@en ;
+    rdfs:label "admit refinement Event-B coverage"@en .
+
+png:EventB-admit-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "13Decoders.Errors" ;
+    ebcov:status "refinement" ;
+    ebcov:subject png:MalformedDatastream ;
+    ebcov:rodinComponent "CriticalAdmit_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase=admitted exactly when admittedFlag is TRUE. phase is retained, so the equality is a gluing invariant. The flag is not png:MalformedDatastream."@en ;
+    rdfs:label "admission gluing invariant"@en .

@@ -1,0 +1,154 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix png: <https://hiltonroscoe.com/ns/gufo/png#> .
+
+# Encoder application of one filter type to one nonempty scanline.
+# Not part of the reasoned ontology. The spine does not import this document
+# or the vocabulary.
+
+<https://hiltonroscoe.com/ns/gufo/png#filter-apply-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "PNG filter application Event-B coverage"@en ;
+    rdfs:comment "Clause 9.1 and 9.2 in the encoder direction. The development is eventb/filter-apply/. The encoder's choice among the five types is a separate undetermined sentence."@en .
+
+png:EventB-apply-type a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-2-filter-types-for-filter-method-0" ;
+    ebcov:status "context" ;
+    ebcov:subject png:FilterType ;
+    ebcov:rodinComponent "PngFilterApply.buc" ;
+    ebcov:rodinElement "filterTypes" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/png#FilterType; class: Transition; claim: partition of FilterType by the same five individuals. Applying a filter does not extend the enumeration."@en ;
+    rdfs:label "apply type partition Event-B coverage"@en .
+
+png:EventB-apply-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-1-filter-methods-and-filter-types" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "PngFilterApply.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is pending or filtered. Machine state for one scanline. Not a gUFO class."@en ;
+    rdfs:label "apply phase Event-B coverage"@en .
+
+png:EventB-apply a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-1-filter-methods-and-filter-types" ;
+    ebcov:clauseNumber "x9-2-filter-types-for-filter-method-0" ;
+    ebcov:clauseNumber "x7-3-filtering" ;
+    ebcov:clauseNumber "x4-6-3-filtering" ;
+    ebcov:status "machine" ;
+    ebcov:subject png:FilterType ;
+    ebcov:rodinComponent "FilterApply.bum" ;
+    ebcov:rodinElement "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "kind∈FilterType" ;
+    ebcov:guard "occupancy∈Occupancy" ;
+    ebcov:guard "occupancy=nonempty" ;
+    ebcov:guard "method∈FilterMethod" ;
+    ebcov:guard "method=adaptiveFiltering" ;
+    ebcov:action "phase ≔ filtered" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Encoding; carrier: https://hiltonroscoe.com/ns/gufo/png#FilterType; class: Transition; claim: phase=pending and kind∈FilterType and occupancy=nonempty and method=adaptiveFiltering, then phase ≔ filtered. Once a type is given, method 0 filters a nonempty scanline. An empty scanline has no event. Which of the five types the encoder selects is a separate sentence. png:Encoder is the device, not this event."@en ;
+    rdfs:label "apply Event-B coverage"@en .
+
+png:EventB-apply-none a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-2-filter-types-for-filter-method-0" ;
+    ebcov:status "refinement" ;
+    ebcov:subject png:filterNone ;
+    ebcov:rodinComponent "FilterApply_types.bum" ;
+    ebcov:rodinElement "apply_none" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "kind∈FilterType" ;
+    ebcov:guard "occupancy∈Occupancy" ;
+    ebcov:guard "occupancy=nonempty" ;
+    ebcov:guard "method∈FilterMethod" ;
+    ebcov:guard "method=adaptiveFiltering" ;
+    ebcov:guard "kind=filterNone" ;
+    ebcov:action "phase ≔ filtered" ;
+    ebcov:action "filteredFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Encoding; carrier: https://hiltonroscoe.com/ns/gufo/png#filterNone; class: Transition; claim: phase=pending and kind=filterNone and occupancy=nonempty and method=adaptiveFiltering, then phase ≔ filtered and filteredFlag ≔ TRUE. Type None is applied as given. The byte copy is the recorded formula."@en ;
+    rdfs:label "apply None Event-B coverage"@en .
+
+png:EventB-apply-sub a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-2-filter-types-for-filter-method-0" ;
+    ebcov:status "refinement" ;
+    ebcov:subject png:filterSub ;
+    ebcov:rodinComponent "FilterApply_types.bum" ;
+    ebcov:rodinElement "apply_sub" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "kind∈FilterType" ;
+    ebcov:guard "occupancy∈Occupancy" ;
+    ebcov:guard "occupancy=nonempty" ;
+    ebcov:guard "method∈FilterMethod" ;
+    ebcov:guard "method=adaptiveFiltering" ;
+    ebcov:guard "kind=filterSub" ;
+    ebcov:action "phase ≔ filtered" ;
+    ebcov:action "filteredFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Encoding; carrier: https://hiltonroscoe.com/ns/gufo/png#filterSub; class: Transition; claim: phase=pending and kind=filterSub and occupancy=nonempty and method=adaptiveFiltering, then phase ≔ filtered and filteredFlag ≔ TRUE. Type Sub is applied as given. The difference from the left-hand byte is the recorded formula."@en ;
+    rdfs:label "apply Sub Event-B coverage"@en .
+
+png:EventB-apply-up a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-2-filter-types-for-filter-method-0" ;
+    ebcov:status "refinement" ;
+    ebcov:subject png:filterUp ;
+    ebcov:rodinComponent "FilterApply_types.bum" ;
+    ebcov:rodinElement "apply_up" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "kind∈FilterType" ;
+    ebcov:guard "occupancy∈Occupancy" ;
+    ebcov:guard "occupancy=nonempty" ;
+    ebcov:guard "method∈FilterMethod" ;
+    ebcov:guard "method=adaptiveFiltering" ;
+    ebcov:guard "kind=filterUp" ;
+    ebcov:action "phase ≔ filtered" ;
+    ebcov:action "filteredFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Encoding; carrier: https://hiltonroscoe.com/ns/gufo/png#filterUp; class: Transition; claim: phase=pending and kind=filterUp and occupancy=nonempty and method=adaptiveFiltering, then phase ≔ filtered and filteredFlag ≔ TRUE. Type Up is applied as given. The difference from the byte above is the recorded formula."@en ;
+    rdfs:label "apply Up Event-B coverage"@en .
+
+png:EventB-apply-average a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-3-filter-type-3-average" ;
+    ebcov:status "refinement" ;
+    ebcov:subject png:filterAverage ;
+    ebcov:rodinComponent "FilterApply_types.bum" ;
+    ebcov:rodinElement "apply_average" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "kind∈FilterType" ;
+    ebcov:guard "occupancy∈Occupancy" ;
+    ebcov:guard "occupancy=nonempty" ;
+    ebcov:guard "method∈FilterMethod" ;
+    ebcov:guard "method=adaptiveFiltering" ;
+    ebcov:guard "kind=filterAverage" ;
+    ebcov:action "phase ≔ filtered" ;
+    ebcov:action "filteredFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Encoding; carrier: https://hiltonroscoe.com/ns/gufo/png#filterAverage; class: Transition; claim: phase=pending and kind=filterAverage and occupancy=nonempty and method=adaptiveFiltering, then phase ≔ filtered and filteredFlag ≔ TRUE. Type Average is applied as given. The floor formula is the recorded sentence."@en ;
+    rdfs:label "apply Average Event-B coverage"@en .
+
+png:EventB-apply-paeth a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-4-filter-type-4-paeth" ;
+    ebcov:status "refinement" ;
+    ebcov:subject png:filterPaeth ;
+    ebcov:rodinComponent "FilterApply_types.bum" ;
+    ebcov:rodinElement "apply_paeth" ;
+    ebcov:refines "apply" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "kind∈FilterType" ;
+    ebcov:guard "occupancy∈Occupancy" ;
+    ebcov:guard "occupancy=nonempty" ;
+    ebcov:guard "method∈FilterMethod" ;
+    ebcov:guard "method=adaptiveFiltering" ;
+    ebcov:guard "kind=filterPaeth" ;
+    ebcov:action "phase ≔ filtered" ;
+    ebcov:action "filteredFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Encoding; carrier: https://hiltonroscoe.com/ns/gufo/png#filterPaeth; class: Transition; claim: phase=pending and kind=filterPaeth and occupancy=nonempty and method=adaptiveFiltering, then phase ≔ filtered and filteredFlag ≔ TRUE. Type Paeth is applied as given. The predictor is the recorded sentence."@en ;
+    rdfs:label "apply Paeth Event-B coverage"@en .
+
+png:EventB-apply-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-1-filter-methods-and-filter-types" ;
+    ebcov:status "refinement" ;
+    ebcov:subject png:FilterType ;
+    ebcov:rodinComponent "FilterApply_types.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Encoding; carrier: https://hiltonroscoe.com/ns/gufo/png#FilterType; class: Transition; claim: phase=filtered exactly when filteredFlag is TRUE. phase is retained, so the equality is a gluing invariant."@en ;
+    rdfs:label "apply gluing invariant"@en .

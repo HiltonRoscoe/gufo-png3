@@ -1,0 +1,21 @@
+context PngCritical /* Clause 13.1. ChunkCase and Phase are machine state. They are not png:MalformedDatastream and they are not chunk classes. The conformance document does not import those chunk classes. */
+
+sets
+  ChunkCase /* Acceptable, or an unknown critical chunk. Not an OWL enumeration. */
+  Phase /* Pending or admitted. Not an OWL class. */
+
+constants
+  acceptable
+  unknownCritical
+  pending
+  admitted
+
+axioms
+  @ty_acceptable acceptable∈ChunkCase
+  @ty_unknown unknownCritical∈ChunkCase
+  @ty_pending pending∈Phase
+  @ty_admitted admitted∈Phase
+  @cases partition(ChunkCase,{acceptable},{unknownCritical}) /* An unknown ancillary chunk stays in acceptable. Only an unknown critical chunk is the other case. */
+  @phases partition(Phase,{pending},{admitted}) /* Before the critical-chunk check, or after admission. */
+
+end

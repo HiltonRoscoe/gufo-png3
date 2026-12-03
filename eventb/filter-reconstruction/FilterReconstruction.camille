@@ -1,0 +1,34 @@
+machine FilterReconstruction /* Abstract reconstruction during png:Decoding. The byte functions are not formulas of this machine. png:Decoder is the device, not this event. */
+
+sees PngFilter
+
+variables
+  phase /* Reconstruction phase of one scanline. */
+  priorLine /* Whether a decoded scanline is kept for the next line. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_prior priorLine∈Prior
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_prior priorLine ≔ absent
+  end
+
+  event reconstruct /* Nonempty scanline, method 0, one of the five types. An empty scanline has no filter byte and no event. */
+  any kind occupancy method
+  where
+  @grd_phase phase=pending
+  @grd_kind kind∈FilterType
+  @grd_occupancy occupancy∈Occupancy
+  @grd_nonempty occupancy=nonempty
+  @grd_method method∈FilterMethod
+  @grd_method0 method=adaptiveFiltering
+  then
+  @act_phase phase ≔ reconstructed
+  @act_prior priorLine ≔ stored
+  end
+
+end

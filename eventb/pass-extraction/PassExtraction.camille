@@ -1,0 +1,26 @@
+machine PassExtraction /* Abstract pass extraction during png:Encoding. A method outside the two defined methods has no event. */
+
+sees PngPass
+
+variables
+  phase /* Extraction phase of one image. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event extract /* Method 0 or Adam7. */
+  any method
+  where
+  @grd_phase phase=pending
+  @grd_method method∈InterlaceMethod
+  then
+  @act_phase phase ≔ extracted
+  end
+
+end

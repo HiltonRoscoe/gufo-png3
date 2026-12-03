@@ -1,0 +1,111 @@
+machine FilterReconstruction_types /* One concrete event for each filter type. reversed records that reconstruction happened. It is not a byte and not a sixth type. */
+
+refines FilterReconstruction
+
+sees PngFilter
+
+variables
+  phase /* Retained from FilterReconstruction. */
+  priorLine /* Retained from FilterReconstruction. */
+  reversed /* The scanline was reconstructed. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_prior priorLine∈Prior
+  @typing_reversed reversed∈BOOL
+  @glue phase=reconstructed⇔reversed=TRUE /* Gluing invariant. The reconstructed phase is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_prior priorLine ≔ absent
+  @init_reversed reversed ≔ FALSE
+  end
+
+  event reconstruct_none /* Filter type None. Reconstruction is enabled. The byte copy is a separate sentence. */
+  refines reconstruct
+  any kind occupancy method
+  where
+  @grd_phase phase=pending
+  @grd_kind kind∈FilterType
+  @grd_occupancy occupancy∈Occupancy
+  @grd_nonempty occupancy=nonempty
+  @grd_method method∈FilterMethod
+  @grd_method0 method=adaptiveFiltering
+  @grd_none kind=filterNone
+  then
+  @act_phase phase ≔ reconstructed
+  @act_prior priorLine ≔ stored
+  @act_reversed reversed ≔ TRUE
+  end
+
+  event reconstruct_sub /* Filter type Sub. The left-hand byte is a separate sentence. */
+  refines reconstruct
+  any kind occupancy method
+  where
+  @grd_phase phase=pending
+  @grd_kind kind∈FilterType
+  @grd_occupancy occupancy∈Occupancy
+  @grd_nonempty occupancy=nonempty
+  @grd_method method∈FilterMethod
+  @grd_method0 method=adaptiveFiltering
+  @grd_sub kind=filterSub
+  then
+  @act_phase phase ≔ reconstructed
+  @act_prior priorLine ≔ stored
+  @act_reversed reversed ≔ TRUE
+  end
+
+  event reconstruct_up /* Filter type Up. The prior scanline is stored by the action, not computed here. */
+  refines reconstruct
+  any kind occupancy method
+  where
+  @grd_phase phase=pending
+  @grd_kind kind∈FilterType
+  @grd_occupancy occupancy∈Occupancy
+  @grd_nonempty occupancy=nonempty
+  @grd_method method∈FilterMethod
+  @grd_method0 method=adaptiveFiltering
+  @grd_up kind=filterUp
+  then
+  @act_phase phase ≔ reconstructed
+  @act_prior priorLine ≔ stored
+  @act_reversed reversed ≔ TRUE
+  end
+
+  event reconstruct_average /* Filter type Average. The floor division is a separate sentence. */
+  refines reconstruct
+  any kind occupancy method
+  where
+  @grd_phase phase=pending
+  @grd_kind kind∈FilterType
+  @grd_occupancy occupancy∈Occupancy
+  @grd_nonempty occupancy=nonempty
+  @grd_method method∈FilterMethod
+  @grd_method0 method=adaptiveFiltering
+  @grd_average kind=filterAverage
+  then
+  @act_phase phase ≔ reconstructed
+  @act_prior priorLine ≔ stored
+  @act_reversed reversed ≔ TRUE
+  end
+
+  event reconstruct_paeth /* Filter type Paeth. The predictor is a separate sentence. */
+  refines reconstruct
+  any kind occupancy method
+  where
+  @grd_phase phase=pending
+  @grd_kind kind∈FilterType
+  @grd_occupancy occupancy∈Occupancy
+  @grd_nonempty occupancy=nonempty
+  @grd_method method∈FilterMethod
+  @grd_method0 method=adaptiveFiltering
+  @grd_paeth kind=filterPaeth
+  then
+  @act_phase phase ≔ reconstructed
+  @act_prior priorLine ≔ stored
+  @act_reversed reversed ≔ TRUE
+  end
+
+end

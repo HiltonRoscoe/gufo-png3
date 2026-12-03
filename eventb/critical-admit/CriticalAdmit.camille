@@ -1,0 +1,27 @@
+machine CriticalAdmit /* Admission is enabled only for an acceptable case. An unknown critical chunk has no event. png:MalformedDatastream stays a situation type. */
+
+sees PngCritical
+
+variables
+  phase /* Whether the datastream has been admitted. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event admit /* Unknown critical chunks do not enable admission. */
+  any chunkCase
+  where
+  @grd_phase phase=pending
+  @grd_case chunkCase∈ChunkCase
+  @grd_ok chunkCase=acceptable
+  then
+  @act_phase phase ≔ admitted
+  end
+
+end
