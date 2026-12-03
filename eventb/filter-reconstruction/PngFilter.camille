@@ -1,0 +1,43 @@
+context PngFilter /* Clause 9.2. FilterType and FilterMethod copy the ontology enumerations. Occupancy, Phase, and Prior are machine state. They are not gUFO classes. */
+
+sets
+  FilterType /* png:filterNone, png:filterSub, png:filterUp, png:filterAverage, png:filterPaeth. No sixth type. */
+  FilterMethod /* png:adaptiveFiltering only. */
+  Occupancy /* Empty or nonempty. Not an OWL class. */
+  Phase /* Pending or reconstructed. Not an OWL class. */
+  Prior /* Absent or stored. Not an OWL class. */
+
+constants
+  filterNone
+  filterSub
+  filterUp
+  filterAverage
+  filterPaeth
+  adaptiveFiltering
+  nonempty
+  empty
+  pending
+  reconstructed
+  absent
+  stored
+
+axioms
+  @ty_filterNone filterNone∈FilterType
+  @ty_filterSub filterSub∈FilterType
+  @ty_filterUp filterUp∈FilterType
+  @ty_filterAverage filterAverage∈FilterType
+  @ty_filterPaeth filterPaeth∈FilterType
+  @ty_adaptive adaptiveFiltering∈FilterMethod
+  @ty_nonempty nonempty∈Occupancy
+  @ty_empty empty∈Occupancy
+  @ty_pending pending∈Phase
+  @ty_reconstructed reconstructed∈Phase
+  @ty_absent absent∈Prior
+  @ty_stored stored∈Prior
+  @filterTypes partition(FilterType,{filterNone},{filterSub},{filterUp},{filterAverage},{filterPaeth}) /* Exactly the five types of filter method 0. */
+  @filterMethods partition(FilterMethod,{adaptiveFiltering}) /* Method 0 is the only defined filter method. */
+  @occupancy partition(Occupancy,{nonempty},{empty}) /* A scanline carries samples, or it does not. */
+  @phases partition(Phase,{pending},{reconstructed}) /* Before reconstruction, or after the original bytes are restored. */
+  @priors partition(Prior,{absent},{stored}) /* No decoded scanline is stored yet, or one is. */
+
+end

@@ -38,6 +38,16 @@ ontology/extracted-manifest.txt
 ontology/provisions.tsv
 cq/foundational-cq.ttl
 docs/clause-map.md
+eventb/                        Camille refinements and coverage rows
+skills/eventb-spec-reading/
 ```
 
-This repository is ontology only. It has no Event-B machines.
+## Event-B
+
+Camille text under `eventb/` is the behavioral source. The Rodin job translates it and discharges the proof obligations. A Rodin save is not committed. The ontology modules do not import the Event-B coverage vocabulary.
+
+`eventb/filter-reconstruction/` is decoder reconstruction of one nonempty scanline. It is enabled only for filter method 0 and one of the five filter types, and it stores the reconstructed line. `eventb/filter-apply/` is the encoder applying one of those types. The byte formulas are recorded; this fragment has no integer operators.
+
+`eventb/pass-extraction/` is encoder extraction for method 0 and for each Adam7 pass, including an empty pass. `eventb/interlace-read/` is the decoder reading those same methods. The pass coordinates are recorded.
+
+`eventb/critical-admit/` admits a datastream only when no critical fault is present. An unknown critical chunk has no admission event. Recovery versus a hard stop has no single after-state and is recorded.

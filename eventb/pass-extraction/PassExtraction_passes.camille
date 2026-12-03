@@ -1,0 +1,49 @@
+machine PassExtraction_passes /* Method 0 extracts one reduced image. Adam7 is enabled for each of the seven passes, including an empty pass. */
+
+refines PassExtraction
+
+sees PngPass
+
+variables
+  phase /* Retained from PassExtraction. */
+  extractedFlag /* Extraction finished. Not an interlace method. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag extractedFlag∈BOOL
+  @glue phase=extracted⇔extractedFlag=TRUE /* Gluing invariant. The extracted phase is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_flag extractedFlag ≔ FALSE
+  end
+
+  event extract_null /* Interlace method 0. One reduced image. */
+  refines extract
+  any method
+  where
+  @grd_phase phase=pending
+  @grd_method method∈InterlaceMethod
+  @grd_null method=noInterlace
+  then
+  @act_phase phase ≔ extracted
+  @act_flag extractedFlag ≔ TRUE
+  end
+
+  event extract_adam7 /* Interlace method 1. Empty passes stay enabled. */
+  refines extract
+  any method pass emptyPass
+  where
+  @grd_phase phase=pending
+  @grd_method method∈InterlaceMethod
+  @grd_adam method=adam7
+  @grd_pass pass∈Pass
+  @grd_empty emptyPass∈BOOL
+  then
+  @act_phase phase ≔ extracted
+  @act_flag extractedFlag ≔ TRUE
+  end
+
+end

@@ -1,0 +1,26 @@
+machine InterlaceRead /* Abstract interlace reading during png:Decoding. A method outside the two defined methods has no event. */
+
+sees PngInterlace
+
+variables
+  phase /* Placement phase of one image. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event place /* Method 0 or Adam7. Decoders read both. */
+  any method
+  where
+  @grd_phase phase=pending
+  @grd_method method∈InterlaceMethod
+  then
+  @act_phase phase ≔ placed
+  end
+
+end

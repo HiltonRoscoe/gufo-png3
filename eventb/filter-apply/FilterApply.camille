@@ -1,0 +1,30 @@
+machine FilterApply /* Abstract filtering during png:Encoding. The chosen type is a parameter. Which type an encoder prefers is not this event. */
+
+sees PngFilterApply
+
+variables
+  phase /* Filter phase of one scanline. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event apply /* Nonempty scanline, method 0, one of the five types. An empty scanline has no filter byte and no event. */
+  any kind occupancy method
+  where
+  @grd_phase phase=pending
+  @grd_kind kind∈FilterType
+  @grd_occupancy occupancy∈Occupancy
+  @grd_nonempty occupancy=nonempty
+  @grd_method method∈FilterMethod
+  @grd_method0 method=adaptiveFiltering
+  then
+  @act_phase phase ≔ filtered
+  end
+
+end

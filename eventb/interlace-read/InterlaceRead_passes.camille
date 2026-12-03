@@ -1,0 +1,49 @@
+machine InterlaceRead_passes /* Method 0 places one reduced image. Adam7 is enabled for each of the seven passes, including an empty pass. */
+
+refines InterlaceRead
+
+sees PngInterlace
+
+variables
+  phase /* Retained from InterlaceRead. */
+  placedFlag /* The passes were placed. Not an interlace method. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag placedFlag∈BOOL
+  @glue phase=placed⇔placedFlag=TRUE /* Gluing invariant. The placed phase is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_flag placedFlag ≔ FALSE
+  end
+
+  event place_null /* Interlace method 0. One reduced image. */
+  refines place
+  any method
+  where
+  @grd_phase phase=pending
+  @grd_method method∈InterlaceMethod
+  @grd_null method=noInterlace
+  then
+  @act_phase phase ≔ placed
+  @act_flag placedFlag ≔ TRUE
+  end
+
+  event place_adam7 /* Interlace method 1. Empty passes stay enabled. */
+  refines place
+  any method pass emptyPass
+  where
+  @grd_phase phase=pending
+  @grd_method method∈InterlaceMethod
+  @grd_adam method=adam7
+  @grd_pass pass∈Pass
+  @grd_empty emptyPass∈BOOL
+  then
+  @act_phase phase ≔ placed
+  @act_flag placedFlag ≔ TRUE
+  end
+
+end

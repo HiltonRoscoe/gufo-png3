@@ -1,0 +1,103 @@
+machine FilterApply_types /* One concrete event for each filter type. filteredFlag records that the filter was applied. */
+
+refines FilterApply
+
+sees PngFilterApply
+
+variables
+  phase /* Retained from FilterApply. */
+  filteredFlag /* The scanline was filtered. Not a byte and not a sixth type. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag filteredFlag∈BOOL
+  @glue phase=filtered⇔filteredFlag=TRUE /* Gluing invariant. The filtered phase is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_flag filteredFlag ≔ FALSE
+  end
+
+  event apply_none /* Filter type None. */
+  refines apply
+  any kind occupancy method
+  where
+  @grd_phase phase=pending
+  @grd_kind kind∈FilterType
+  @grd_occupancy occupancy∈Occupancy
+  @grd_nonempty occupancy=nonempty
+  @grd_method method∈FilterMethod
+  @grd_method0 method=adaptiveFiltering
+  @grd_none kind=filterNone
+  then
+  @act_phase phase ≔ filtered
+  @act_flag filteredFlag ≔ TRUE
+  end
+
+  event apply_sub /* Filter type Sub. */
+  refines apply
+  any kind occupancy method
+  where
+  @grd_phase phase=pending
+  @grd_kind kind∈FilterType
+  @grd_occupancy occupancy∈Occupancy
+  @grd_nonempty occupancy=nonempty
+  @grd_method method∈FilterMethod
+  @grd_method0 method=adaptiveFiltering
+  @grd_sub kind=filterSub
+  then
+  @act_phase phase ≔ filtered
+  @act_flag filteredFlag ≔ TRUE
+  end
+
+  event apply_up /* Filter type Up. */
+  refines apply
+  any kind occupancy method
+  where
+  @grd_phase phase=pending
+  @grd_kind kind∈FilterType
+  @grd_occupancy occupancy∈Occupancy
+  @grd_nonempty occupancy=nonempty
+  @grd_method method∈FilterMethod
+  @grd_method0 method=adaptiveFiltering
+  @grd_up kind=filterUp
+  then
+  @act_phase phase ≔ filtered
+  @act_flag filteredFlag ≔ TRUE
+  end
+
+  event apply_average /* Filter type Average. */
+  refines apply
+  any kind occupancy method
+  where
+  @grd_phase phase=pending
+  @grd_kind kind∈FilterType
+  @grd_occupancy occupancy∈Occupancy
+  @grd_nonempty occupancy=nonempty
+  @grd_method method∈FilterMethod
+  @grd_method0 method=adaptiveFiltering
+  @grd_average kind=filterAverage
+  then
+  @act_phase phase ≔ filtered
+  @act_flag filteredFlag ≔ TRUE
+  end
+
+  event apply_paeth /* Filter type Paeth. */
+  refines apply
+  any kind occupancy method
+  where
+  @grd_phase phase=pending
+  @grd_kind kind∈FilterType
+  @grd_occupancy occupancy∈Occupancy
+  @grd_nonempty occupancy=nonempty
+  @grd_method method∈FilterMethod
+  @grd_method0 method=adaptiveFiltering
+  @grd_paeth kind=filterPaeth
+  then
+  @act_phase phase ≔ filtered
+  @act_flag filteredFlag ≔ TRUE
+  end
+
+end

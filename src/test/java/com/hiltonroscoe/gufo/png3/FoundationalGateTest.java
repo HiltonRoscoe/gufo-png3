@@ -71,7 +71,7 @@ class FoundationalGateTest {
         assertTrue(spine.contains("<https://hiltonroscoe.com/ns/gufo/utf8#well-formedness>"));
         assertTrue(spine.contains("<https://hiltonroscoe.com/ns/gufo/markup#requirement-levels>"));
         assertFalse(spine.contains("owl:imports <https://hiltonroscoe.com/ns/gufo/bcp47#>"));
-        assertFalse(Files.exists(ROOT.resolve("eventb")));
+        assertNoRodinSave(ROOT.resolve("eventb"));
 
         var editions = editionFiles();
         String clauses = Files.readString(ROOT.resolve("ontology/clauses.ttl"), StandardCharsets.UTF_8);
@@ -114,6 +114,21 @@ class FoundationalGateTest {
                 List.of(Bundled.gufoShapes()), cqs, coverage);
         var result = gate.run();
         assertTrue(result.passed(), result.report());
+    }
+
+    private static void assertNoRodinSave(Path eventb) throws Exception {
+        if (!Files.isDirectory(eventb)) {
+            return;
+        }
+        try (Stream<Path> walk = Files.walk(eventb)) {
+            var saves = walk.filter(Files::isRegularFile).filter(path -> {
+                String name = path.getFileName().toString();
+                return name.endsWith(".buc") || name.endsWith(".bum") || name.endsWith(".bpr")
+                        || name.endsWith(".bps") || name.endsWith(".bpo")
+                        || name.endsWith(".bcm") || name.endsWith(".bcc");
+            }).map(Path::toString).toList();
+            assertTrue(saves.isEmpty(), "Rodin save is not source: " + saves);
+        }
     }
 
     private static int domainClassCount(List<Path> files) {

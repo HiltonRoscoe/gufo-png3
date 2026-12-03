@@ -1,0 +1,194 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix png: <https://hiltonroscoe.com/ns/gufo/png#> .
+
+# Decoder reconstruction of one nonempty scanline.
+# Not part of the reasoned ontology. The spine does not import this document
+# or the vocabulary. The vocabulary is
+# https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/png#filter-reconstruction-eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "PNG filter reconstruction Event-B coverage"@en ;
+    rdfs:comment "Clause 9.2 reconstruction and the stored prior scanline from clause 13.9. The development is eventb/filter-reconstruction/."@en .
+
+png:EventB-filter-type a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-2-filter-types-for-filter-method-0" ;
+    ebcov:clauseNumber "x4-6-3-filtering" ;
+    ebcov:clauseNumber "x7-3-filtering" ;
+    ebcov:status "context" ;
+    ebcov:subject png:FilterType ;
+    ebcov:rodinComponent "PngFilter.buc" ;
+    ebcov:rodinElement "FilterType" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/png#FilterType; class: Transition; claim: FilterType is the carrier of the five type constants. The constants are the ontology individuals and no other. The byte functions are not members of this set."@en ;
+    rdfs:label "filter type carrier Event-B coverage"@en .
+
+png:EventB-filter-types a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-2-filter-types-for-filter-method-0" ;
+    ebcov:status "context" ;
+    ebcov:subject png:FilterType ;
+    ebcov:rodinComponent "PngFilter.buc" ;
+    ebcov:rodinElement "filterTypes" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/png#FilterType; class: Transition; claim: partition of FilterType by filterNone, filterSub, filterUp, filterAverage, and filterPaeth. The machine does not add, drop, or rename a type. png:hasFilterMethod stays a functional link."@en ;
+    rdfs:label "filter type partition Event-B coverage"@en .
+
+png:EventB-filter-method a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-1-filter-methods-and-filter-types" ;
+    ebcov:status "context" ;
+    ebcov:subject png:FilterMethod ;
+    ebcov:rodinComponent "PngFilter.buc" ;
+    ebcov:rodinElement "FilterMethod" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/png#FilterMethod; class: Transition; claim: FilterMethod contains only adaptiveFiltering. A reserved method code is not in the set, so reconstruction has no event for it."@en ;
+    rdfs:label "filter method carrier Event-B coverage"@en .
+
+png:EventB-filter-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-2-filter-types-for-filter-method-0" ;
+    ebcov:clauseNumber "x13-9-filtering" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "PngFilter.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase is pending or reconstructed. Machine state for one scanline. Not a gUFO class and not a filter type."@en ;
+    rdfs:label "reconstruction phase Event-B coverage"@en .
+
+png:EventB-filter-prior a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x13-9-filtering" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "PngFilter.buc" ;
+    ebcov:rodinElement "Prior" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: priorLine is absent or stored. Clause 13.9 names no class for the stored scanline. The carrier is introduced here. It is not a second scanline class."@en ;
+    rdfs:label "stored scanline Event-B coverage"@en .
+
+png:EventB-reconstruct a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-2-filter-types-for-filter-method-0" ;
+    ebcov:clauseNumber "x9-1-filter-methods-and-filter-types" ;
+    ebcov:clauseNumber "x4-6-3-filtering" ;
+    ebcov:clauseNumber "x7-3-filtering" ;
+    ebcov:clauseNumber "x13-9-filtering" ;
+    ebcov:status "machine" ;
+    ebcov:subject png:FilterType ;
+    ebcov:rodinComponent "FilterReconstruction.bum" ;
+    ebcov:rodinElement "reconstruct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "kind∈FilterType" ;
+    ebcov:guard "occupancy∈Occupancy" ;
+    ebcov:guard "occupancy=nonempty" ;
+    ebcov:guard "method∈FilterMethod" ;
+    ebcov:guard "method=adaptiveFiltering" ;
+    ebcov:action "phase ≔ reconstructed" ;
+    ebcov:action "priorLine ≔ stored" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Decoding; carrier: https://hiltonroscoe.com/ns/gufo/png#FilterType; class: Transition; claim: phase=pending and kind∈FilterType and occupancy=nonempty and method=adaptiveFiltering, then phase ≔ reconstructed and priorLine ≔ stored. Reconstruction is enabled for a nonempty scanline whose filter method is method 0 and whose filter type is one of the five. An empty scanline has no filter byte and no event. The decoded line is stored because the next line may refer to it. The byte functions are separate sentences. png:Decoder is the device, not this event."@en ;
+    rdfs:label "reconstruct Event-B coverage"@en .
+
+png:EventB-reconstruct-none a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-2-filter-types-for-filter-method-0" ;
+    ebcov:status "refinement" ;
+    ebcov:subject png:filterNone ;
+    ebcov:rodinComponent "FilterReconstruction_types.bum" ;
+    ebcov:rodinElement "reconstruct_none" ;
+    ebcov:refines "reconstruct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "kind∈FilterType" ;
+    ebcov:guard "occupancy∈Occupancy" ;
+    ebcov:guard "occupancy=nonempty" ;
+    ebcov:guard "method∈FilterMethod" ;
+    ebcov:guard "method=adaptiveFiltering" ;
+    ebcov:guard "kind=filterNone" ;
+    ebcov:action "phase ≔ reconstructed" ;
+    ebcov:action "priorLine ≔ stored" ;
+    ebcov:action "reversed ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Decoding; carrier: https://hiltonroscoe.com/ns/gufo/png#filterNone; class: Transition; claim: phase=pending and kind=filterNone and occupancy=nonempty and method=adaptiveFiltering, then phase ≔ reconstructed and priorLine ≔ stored and reversed ≔ TRUE. Type None stays one of the five. The copy of the filtered byte is the recorded formula."@en ;
+    rdfs:label "reconstruct None Event-B coverage"@en .
+
+png:EventB-reconstruct-sub a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-2-filter-types-for-filter-method-0" ;
+    ebcov:status "refinement" ;
+    ebcov:subject png:filterSub ;
+    ebcov:rodinComponent "FilterReconstruction_types.bum" ;
+    ebcov:rodinElement "reconstruct_sub" ;
+    ebcov:refines "reconstruct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "kind∈FilterType" ;
+    ebcov:guard "occupancy∈Occupancy" ;
+    ebcov:guard "occupancy=nonempty" ;
+    ebcov:guard "method∈FilterMethod" ;
+    ebcov:guard "method=adaptiveFiltering" ;
+    ebcov:guard "kind=filterSub" ;
+    ebcov:action "phase ≔ reconstructed" ;
+    ebcov:action "priorLine ≔ stored" ;
+    ebcov:action "reversed ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Decoding; carrier: https://hiltonroscoe.com/ns/gufo/png#filterSub; class: Transition; claim: phase=pending and kind=filterSub and occupancy=nonempty and method=adaptiveFiltering, then phase ≔ reconstructed and priorLine ≔ stored and reversed ≔ TRUE. Type Sub stays one of the five. The sum with the left-hand byte is the recorded formula."@en ;
+    rdfs:label "reconstruct Sub Event-B coverage"@en .
+
+png:EventB-reconstruct-up a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-2-filter-types-for-filter-method-0" ;
+    ebcov:clauseNumber "x13-9-filtering" ;
+    ebcov:status "refinement" ;
+    ebcov:subject png:filterUp ;
+    ebcov:rodinComponent "FilterReconstruction_types.bum" ;
+    ebcov:rodinElement "reconstruct_up" ;
+    ebcov:refines "reconstruct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "kind∈FilterType" ;
+    ebcov:guard "occupancy∈Occupancy" ;
+    ebcov:guard "occupancy=nonempty" ;
+    ebcov:guard "method∈FilterMethod" ;
+    ebcov:guard "method=adaptiveFiltering" ;
+    ebcov:guard "kind=filterUp" ;
+    ebcov:action "phase ≔ reconstructed" ;
+    ebcov:action "priorLine ≔ stored" ;
+    ebcov:action "reversed ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Decoding; carrier: https://hiltonroscoe.com/ns/gufo/png#filterUp; class: Transition; claim: phase=pending and kind=filterUp and occupancy=nonempty and method=adaptiveFiltering, then phase ≔ reconstructed and priorLine ≔ stored and reversed ≔ TRUE. Type Up stays one of the five. The sum with the byte above is the recorded formula."@en ;
+    rdfs:label "reconstruct Up Event-B coverage"@en .
+
+png:EventB-reconstruct-average a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-2-filter-types-for-filter-method-0" ;
+    ebcov:clauseNumber "x9-3-filter-type-3-average" ;
+    ebcov:status "refinement" ;
+    ebcov:subject png:filterAverage ;
+    ebcov:rodinComponent "FilterReconstruction_types.bum" ;
+    ebcov:rodinElement "reconstruct_average" ;
+    ebcov:refines "reconstruct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "kind∈FilterType" ;
+    ebcov:guard "occupancy∈Occupancy" ;
+    ebcov:guard "occupancy=nonempty" ;
+    ebcov:guard "method∈FilterMethod" ;
+    ebcov:guard "method=adaptiveFiltering" ;
+    ebcov:guard "kind=filterAverage" ;
+    ebcov:action "phase ≔ reconstructed" ;
+    ebcov:action "priorLine ≔ stored" ;
+    ebcov:action "reversed ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Decoding; carrier: https://hiltonroscoe.com/ns/gufo/png#filterAverage; class: Transition; claim: phase=pending and kind=filterAverage and occupancy=nonempty and method=adaptiveFiltering, then phase ≔ reconstructed and priorLine ≔ stored and reversed ≔ TRUE. Type Average stays one of the five. The floor of the neighbour sum is the recorded formula."@en ;
+    rdfs:label "reconstruct Average Event-B coverage"@en .
+
+png:EventB-reconstruct-paeth a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-2-filter-types-for-filter-method-0" ;
+    ebcov:clauseNumber "x9-4-filter-type-4-paeth" ;
+    ebcov:status "refinement" ;
+    ebcov:subject png:filterPaeth ;
+    ebcov:rodinComponent "FilterReconstruction_types.bum" ;
+    ebcov:rodinElement "reconstruct_paeth" ;
+    ebcov:refines "reconstruct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "kind∈FilterType" ;
+    ebcov:guard "occupancy∈Occupancy" ;
+    ebcov:guard "occupancy=nonempty" ;
+    ebcov:guard "method∈FilterMethod" ;
+    ebcov:guard "method=adaptiveFiltering" ;
+    ebcov:guard "kind=filterPaeth" ;
+    ebcov:action "phase ≔ reconstructed" ;
+    ebcov:action "priorLine ≔ stored" ;
+    ebcov:action "reversed ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Decoding; carrier: https://hiltonroscoe.com/ns/gufo/png#filterPaeth; class: Transition; claim: phase=pending and kind=filterPaeth and occupancy=nonempty and method=adaptiveFiltering, then phase ≔ reconstructed and priorLine ≔ stored and reversed ≔ TRUE. Type Paeth stays one of the five. The predictor is the recorded formula, and the cited book is not an imported class."@en ;
+    rdfs:label "reconstruct Paeth Event-B coverage"@en .
+
+png:EventB-reconstruct-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "x9-2-filter-types-for-filter-method-0" ;
+    ebcov:status "refinement" ;
+    ebcov:subject png:FilterType ;
+    ebcov:rodinComponent "FilterReconstruction_types.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/png#Decoding; carrier: https://hiltonroscoe.com/ns/gufo/png#FilterType; class: Transition; claim: phase=reconstructed exactly when reversed is TRUE. phase is retained, so the equality is a gluing invariant. reversed is not a filter type."@en ;
+    rdfs:label "reconstruction gluing invariant"@en .

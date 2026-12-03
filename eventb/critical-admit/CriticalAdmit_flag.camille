@@ -1,0 +1,35 @@
+machine CriticalAdmit_flag /* The flag records admission. The acceptable guard is not weakened. */
+
+refines CriticalAdmit
+
+sees PngCritical
+
+variables
+  phase /* Retained from CriticalAdmit. */
+  admittedFlag /* The datastream was admitted. Not a situation type. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag admittedFlag∈BOOL
+  @glue phase=admitted⇔admittedFlag=TRUE /* Gluing invariant. The admitted phase is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_flag admittedFlag ≔ FALSE
+  end
+
+  event admit /* Same guard as the abstract admission. */
+  refines admit
+  any chunkCase
+  where
+  @grd_phase phase=pending
+  @grd_case chunkCase∈ChunkCase
+  @grd_ok chunkCase=acceptable
+  then
+  @act_phase phase ≔ admitted
+  @act_flag admittedFlag ≔ TRUE
+  end
+
+end
